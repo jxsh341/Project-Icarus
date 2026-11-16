@@ -28,7 +28,15 @@ MN9_L = spec.MN9_L
 
 @dataclass
 class RouteStructure:
-    """Structural route facts about one cue candidate, computed from the snapshot."""
+    """Structural route facts about one cue candidate, computed from the snapshot.
+
+    The route semantics follow scripts/phase2_pool_prefilter.py EXACTLY:
+      leg-1 : positive out-edges from the cue's members onto 1-hop targets
+      leg-2 : the POSITIVE weight of a target's edge INTO MN9_L
+              (i.e. W[:, MN9_L], INCOMING to the readout -- NOT MN9_L's
+              outgoing edges, which is what the pre-remediation code read)
+      strong: a target whose leg-2 >= STRONG_LEG2 (20)
+    """
     leg2_max: float
     strong_leg2_target_count: int
     coincident_leg1: float
@@ -64,34 +72,54 @@ def route_structure(
             if v > 0:
                 leg1_targets[j] = leg1_targets.get(j, 0.0) + float(v)
 
-    # leg-2: positive weight of each target into MN9_L
+    # leg-2: the POSITIVE weight of each target's edge INTO MN9_L.
+    #
+    # F-1 FIX (2026-11-16). The pre-remediation code read
+    # matrix.indptr[mn9_i], i.e. MN9_L's OUTGOING edges. A leg-2 ROUTE INTO
+    # the readout is the INCOMING direction: W[:, MN9_L], exactly as
+    # scripts/phase2_pool_prefilter.py computes it. Reading the wrong
+    # direction returned leg2_max = 3.0 for every candidate and made the
+    # structural screen admit everything.
     mn9_i = idx.get(MN9_L)
     leg2: dict[int, float] = {}
     if mn9_i is not None:
-        start, end = matrix.indptr[mn9_i], matrix.indptr[mn9_i + 1]
-        for j, v in zip(matrix.indices[start:end], matrix.data[start:end]):
+        column = matrix.tocsc()[:, mn9_i].tocoo()
+        for r, v in zip(column.row, column.data):
             if v > 0:
-                leg2[j] = float(v)
+                leg2[int(r)] = float(v)
 
-    strong = {t: w for t, w in leg2.items() if w >= spec.STRONG_LEG2}
-    leg2_max = max(leg2.values()) if leg2 else 0.0
+    # CRITICAL SCOPING (F-1 fix, second correction): leg-2 is only meaningful
+    # for targets the cue can ACTUALLY REACH, i.e. the cue's own leg-1
+    # targets. Phase 2 restricts into_mn9 to those targets:
+    #     strong = {t: into_mn9[t] for t in per_target_leg1
+    #                if into_mn9.get(t, 0.0) >= STRONG}
+    # Reading leg-2 over ALL incoming neurons to MN9_L instead (without the
+    # leg-1 scoping) gives every candidate the same 96 -- the strongest
+    # incoming edge to MN9_L, which most cues cannot reach.
+    strong = {t: leg2[t] for t in leg1_targets
+              if leg2.get(t, 0.0) >= spec.STRONG_LEG2}
+    # Phase 2 semantics: max_leg2 is taken over the STRONG routes only.
+    leg2_max = max(strong.values()) if strong else 0.0
     coincident_leg1 = 0.0
     leg1_surplus = 0.0
     if strong:
         # coincident leg-1: the summed positive leg-1 weight of the cue's members
-        # onto the strongest-leg-2 target
-        best_target = max(strong, key=lambda t: strong[t])
-        coincident_leg1 = leg1_targets.get(best_target, 0.0)
+        # onto the target(s) carrying the maximum leg-2
+        max_leg2 = leg2_max
+        coincident_leg1 = max(
+            (leg1_targets.get(t, 0.0) for t, w in strong.items() if w == max_leg2),
+            default=0.0)
         leg1_surplus = coincident_leg1 - spec.KICK_FIRE
 
     out_deg = 0
-    in_deg = 0
     for i in member_idx:
         out_deg += int(matrix.indptr[i + 1] - matrix.indptr[i])
-    for b in cue_bodies:
-        if b in idx:
-            i = idx[b]
-            in_deg += 0  # in-degree computed by the caller via CSC transpose
+    # RL-3 FIX (2026-11-16): in-degree was hardcoded 0. It is computable from
+    # the frozen snapshot via the CSC transpose (the column's non-zeros).
+    in_deg = 0
+    csc = matrix.tocsc()
+    for i in member_idx:
+        in_deg += int(csc.indptr[i + 1] - csc.indptr[i])
     target_diversity = len(leg1_targets)
 
     return RouteStructure(

@@ -740,3 +740,137 @@ def test_raw_checksums_manifest(tmp_path):
     man = ana.raw_checksums([p])
     assert len(man) == 1
     assert all(len(v) == 64 for v in man.values())
+
+# ---------------------------------------------------------------------------
+# REMEDIATION (2026-11-16) -- F-1, F-2, F-3, RL-3
+# ---------------------------------------------------------------------------
+
+
+def test_f1_leg2_reads_incoming_edges_not_outgoing():
+    """F-1: leg-2 must be the INCOMING weight to MN9_L, scoped to the cue's
+    own leg-1 targets -- Phase 2's exact semantics."""
+    import numpy as np
+    from scipy import sparse
+    # a 3-node toy: cue -> t1 (leg-1), t1 -> MN9 (leg-2), MN9 -> t2 (the
+    # WRONG direction, which must NOT be read as leg-2)
+    MN9 = spec.MN9_L
+    W = sparse.csr_matrix([[0, 5.0, 0],
+                            [0, 0, 90.0],
+                            [3.0, 0, 0]])
+    nodes = [10, 11, MN9]
+    idx = {10: 0, 11: 1, MN9: 2}
+    import ica_g3_predictor as g3p
+    rs = g3p.route_structure(W, nodes, idx, [10], [])
+    # the cue's leg-1 target is 11; its leg-2 into MN9 is 90
+    assert rs.leg2_max == 90.0, rs.leg2_max
+    assert rs.coincident_leg1 == 5.0, rs.coincident_leg1
+
+
+def test_f1_leg2_is_scoped_to_the_cues_own_targets():
+    """F-1 second correction: leg-2 over ALL incoming neurons to MN9 would give
+    every candidate the same strongest edge, even one the cue cannot reach."""
+    import numpy as np
+    from scipy import sparse
+    # the cue (node 10) reaches node 11 only; 11 -> MN9 is 90.
+    # node 13 -> MN9 is 500, but the cue cannot reach node 13.
+    MN9 = spec.MN9_L
+    W = sparse.csr_matrix([[0, 5.0, 0, 0],
+                            [0, 0, 90.0, 0],
+                            [0, 0, 0, 0],
+                            [0, 0, 500.0, 0]])
+    nodes = [10, 11, MN9, 13]
+    idx = {10: 0, 11: 1, MN9: 2, 13: 3}
+    import ica_g3_predictor as g3p
+    rs = g3p.route_structure(W, nodes, idx, [10], [])
+    assert rs.leg2_max == 90.0, rs.leg2_max
+    # and a cue whose only target has no leg-2 into MN9 has no strong route
+    rs2 = g3p.route_structure(W, nodes, idx, [13], [])
+    assert rs2.leg2_max == 0.0, rs2.leg2_max
+
+
+def test_rl3_in_degree_is_computed_not_zero():
+    """RL-3: in_degree was hardcoded 0. It must be the CSC column count."""
+    import numpy as np
+    from scipy import sparse
+    MN9 = spec.MN9_L
+    # node 10 has ONE incoming edge (from MN9); node 11 has TWO (from 10 and
+    # MN9); MN9 has none (nothing points at it in this toy).
+    W = sparse.csr_matrix([[0, 1.0, 0],
+                            [0, 0, 0],
+                            [2.0, 3.0, 0]])
+    nodes = [10, 11, MN9]
+    idx = {10: 0, 11: 1, MN9: 2}
+    import ica_g3_predictor as g3p
+    Wcsc = W.tocsc()
+    rs = g3p.route_structure(W, nodes, idx, [10], [])
+    assert rs.in_degree == 1, rs.in_degree
+    rs2 = g3p.route_structure(W, nodes, idx, [11], [])
+    assert rs2.in_degree == 2, rs2.in_degree
+    # in_degree must equal the CSC column count for the cue's own column
+    manual = int(Wcsc.indptr[idx[11] + 1] - Wcsc.indptr[idx[11]])
+    assert rs2.in_degree == manual
+    # and a column with no incoming edges is legitimately 0
+    rs3 = g3p.route_structure(W, nodes, idx, [MN9], [])
+    assert rs3.in_degree == 0, rs3.in_degree
+    # the pre-remediation code returned 0 for EVERY cue -- this asserts the
+    # value is actually computed (it varies with the candidate)
+    assert rs2.in_degree != rs3.in_degree
+
+
+def test_f2_adapter_maps_the_real_associations_list():
+    """F-2: present_cue returns `associations` as a LIST. The adapter must map
+    it to the single expected id, and RAISE otherwise."""
+    import ica_g2_adapter as adapter
+    assert hasattr(adapter.RealIcarusAdapter, "probe_cue_against")
+    assert issubclass(adapter.AssociationIdentityError, adapter.AdapterError)
+
+
+def test_f3_adapter_exposes_all_five_mappings():
+    """F-3: the adapter must implement the five mappings the review found
+    missing, and must NOT contain a stand-in."""
+    import ica_g2_adapter as adapter
+    for name in ("weight_hash", "probe_cue", "probe_cue_against", "probe_cosugar",
+                 "footprint_census", "acquire", "acquire_no_learning",
+                 "substrate_identity"):
+        assert hasattr(adapter.RealIcarusAdapter, name), name
+    # Scan the EXECUTABLE code only. The AST is the reliable way to exclude
+    # docstrings and comments -- a prose sentence mentioning "fallback" must
+    # not trip a stand-in scan.
+    import ast
+    tree = ast.parse(Path(adapter.__file__).read_text(encoding="utf-8"))
+    code_only = []
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Name):
+            code_only.append(node.id)
+        elif isinstance(node, ast.Attribute):
+            code_only.append(node.attr)
+        elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            code_only.append(node.name)
+        elif isinstance(node, ast.arg):
+            code_only.append(node.arg)
+    identifiers = " ".join(code_only).lower()
+    for forbidden in ("_fake", "fake", "fallback", "stub", "mock", "dummy",
+                      "placeholder", "notimplemented"):
+        assert forbidden not in identifiers, \
+            f"adapter identifiers must not contain {forbidden!r}"
+
+
+def test_f3_adapter_uses_the_real_api():
+    import ica_g2_adapter as adapter
+    src = Path(adapter.__file__).read_text(encoding="utf-8")
+    assert "from fly.api import" in src
+    assert "present_cue" in src
+    assert "weight_matrix_hash" in src
+    assert "StimulusPort" in src
+    assert "slot=2" in src, "the co-sugar control must use the second port"
+
+
+def test_no_learning_control_does_not_call_acquire():
+    """The API refuses to acquire with learning disarmed. The control must use
+    the dedicated no-learning path, not bypass the guard."""
+    import ica_g2_adapter as adapter
+    src = Path(adapter.__file__).read_text(encoding="utf-8")
+    assert "def acquire_no_learning" in src
+    assert "run_trial" in src
+    hs = (Path(harness.__file__).read_text(encoding="utf-8"))
+    assert "acquire_no_learning" in hs

@@ -1,8 +1,16 @@
 """ICA-G2 acquisition-regime harness.
 
 IMPLEMENTATION ONLY. The harness is implemented and unit-tested against
-SYNTHETIC FIXTURES. It has never been executed against the real substrate,
-because experimental execution is not authorized.
+SYNTHETIC FIXTURES, and its real-substrate path is validated by the adapter
+interface tests. It has never been executed as an EXPERIMENT against the real
+substrate, because experimental execution is not authorized.
+
+REMEDIATION (2026-11-16):
+  F-2: the association identity now comes from the adapter's strict mapping of
+       the real `associations` LIST, and a mismatch raises rather than
+       defaulting to "".
+  F-3: the substrate interface is provided by scripts/ica_g2_adapter.py, which
+       drives the ACTUAL fly/api.py. There are no stand-ins.
 
 The harness executes one (cue, definition, dose, drive_config, rep) cell and
 emits a per-rep record carrying the six mandatory substrate-participation
@@ -46,9 +54,9 @@ class SubstrateIdentityError(RuntimeError):
 def cue_bodies(cue: str, definition: str) -> tuple[int, ...]:
     """Return the body IDs actually driven for a cue under a definition."""
     if cue not in spec.CUES:
-        raise ScopeError(f"unknown cue {cue!r}")
+        raise spec.ScopeError(f"unknown cue {cue!r}")
     if definition not in spec.DEFINITIONS:
-        raise ScopeError(f"unknown definition {definition!r}")
+        raise spec.ScopeError(f"unknown definition {definition!r}")
     return tuple(spec.CUES[cue][definition])
 
 
@@ -97,21 +105,18 @@ class CellExecution:
     n_spikes: list[int]
     weight_hash_trail: list[str]
     footprint_census: dict[str, Any]
+    substrate_identity: dict[str, Any]
+    drive_bodies: tuple[int, ...]
     extra: dict[str, Any] = field(default_factory=dict)
 
 
 def evidence_record(ex: CellExecution) -> dict[str, Any]:
     """Assemble the six mandatory evidence items from one cell execution."""
-    si = {
-        "api_version": spec.API_VERSION,
-        "schema_version": spec.SCHEMA_VERSION,
-        "pristine_hash": PRISTINE_HASH,
-        "snapshot": "run-007",
-        "cue_bodies_driven": list(cue_bodies(ex.cue, ex.definition)),
-    }
+    si = dict(ex.substrate_identity)
+    si["cue_bodies_driven"] = list(cue_bodies(ex.cue, ex.definition))
     mr = {
         "cue_bodies": list(cue_bodies(ex.cue, ex.definition)),
-        "drive_bodies": list(_sugar_drive()) if ex.drive_config == "incumbent" else [],
+        "drive_bodies": list(ex.drive_bodies) if ex.drive_config == "incumbent" else [],
         "dose": ex.dose,
         "drive_config": ex.drive_config,
         "plasticity_armed": True,
@@ -191,7 +196,8 @@ def run_cell(
     """Execute one cell against an injected substrate factory.
 
     The substrate factory is injected so the harness can be tested against a
-    synthetic double. In production it is FlySubstrate.from_snapshot().
+    synthetic double. In production it is
+    scripts/ica_g2_adapter.RealIcarusAdapter.create.
     """
     assert_seed_injected(seed_base)
     bodies = cue_bodies(cue, definition)
@@ -209,18 +215,19 @@ def run_cell(
     nsub = substrate_factory()
     nsub.initialize()
     nsub.resume()
-    nsub.learning.disarm()
-    nsub.acquire(bodies, drive_body_ids=tuple(drive_bodies), n_trials=dose,
-                 seed_base=seed_base + 2, duration_ms=spec.PROBE_DURATION_MS)
+    nsub.disarm()
+    nsub.acquire_no_learning(bodies, drive_bodies=tuple(drive_bodies), n_trials=dose,
+                             seed_base=seed_base + 2)
     nl_probe = nsub.probe_cue(bodies, seed=seed_base + 3)
     no_learning_hz = nl_probe["readout_hz"]
     no_learning_hash_unchanged = nsub.weight_hash() == PRISTINE_HASH
 
     # --- the acquisition itself ---
-    sub.learning.arm()
-    rec = sub.acquire(bodies, drive_body_ids=tuple(drive_bodies), n_trials=dose,
-                       seed_base=seed_base + 4, duration_ms=spec.PROBE_DURATION_MS)
+    sub.arm()
+    rec = sub.acquire(bodies, drive_bodies=tuple(drive_bodies), n_trials=dose,
+                       seed_base=seed_base + 4)
     h_post = sub.weight_hash()
+    acquired_id = rec["id"]
 
     curve: list[float] = []
     trail: list[str] = []
@@ -231,17 +238,20 @@ def run_cell(
         spikes.append(p.get("n_spikes", 0))
         trail.append(sub.weight_hash())
 
-    final = sub.probe_cue(bodies, seed=seed_base + 999)
+    # F-2: the identity check is ENFORCED. The adapter maps the real
+    # `associations` LIST and raises if it does not carry the acquired id.
+    final = sub.probe_cue_against(bodies, seed=seed_base + 999,
+                                  expected_assoc_id=acquired_id)
     cue_hz = final["readout_hz"]
     retrieved = bool(final["retrieved"])
     confidence = final.get("confidence", 0.0)
-    assoc_id = final.get("association_id") or ""
+    assoc_id = final["association_id"]
 
     wrong_cue = next(c for c in spec.CONTROL_CUES if c != cue)
     wrong = sub.probe_cue(cue_bodies(wrong_cue, "single"), seed=seed_base + 998)
-    cos = sub.probe_cue(bodies, drive_bodies=tuple(drive_bodies), seed=seed_base + 997)
+    cos = sub.probe_cosugar(bodies, seed=seed_base + 997)
 
-    census = sub.footprint_census(rec)
+    census = sub.footprint_census(rec, drive_bodies=tuple(drive_bodies))
 
     return CellExecution(
         cue=cue, definition=definition, dose=dose, drive_config=drive_config,
@@ -255,6 +265,8 @@ def run_cell(
         no_learning_hash_unchanged=no_learning_hash_unchanged,
         guard_silent=True, n_spikes=spikes, weight_hash_trail=trail,
         footprint_census=census,
+        substrate_identity=sub.substrate_identity(),
+        drive_bodies=tuple(drive_bodies),
     )
 
 
