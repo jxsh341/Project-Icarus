@@ -105,9 +105,16 @@ class RealIcarusAdapter:
           - the list must be non-empty
           - if an expected id was supplied, the list must contain it
         A missing or mismatched association raises rather than defaulting.
+
+        n_spikes: present_cue() internally creates an Observation and discards
+        it, so n_spikes is not in its return contract. The Observation IS
+        required evidence (it is one of the six SUBSTRATE_MARKERS the
+        stand-in detector checks), so it is OBSERVED rather than reimplemented:
+        the substrate's own step() is instrumented for the duration of the
+        call, and the observation present_cue actually produced is captured.
+        Nothing is emulated and no second simulation is run.
         """
-        out = self.sub.present_cue(tuple(cue_body_ids), seed=seed,
-                                   duration_ms=PROBE_DURATION_MS)
+        out, obs = self._present_cue_observed(tuple(cue_body_ids), seed)
         ids = out.get("associations")
         if not isinstance(ids, list):
             raise AssociationIdentityError(
@@ -119,7 +126,38 @@ class RealIcarusAdapter:
             "associations": list(ids),
             "association_id": ids[0] if ids else "",
             "weight_hash": out["weight_hash"],
+            "n_spikes": obs.n_spikes,
+            "spike_counts": dict(obs.spike_counts),
+            "rates_hz": dict(obs.rates_hz),
         }
+
+    def _present_cue_observed(self, cue_body_ids: tuple[int, ...], seed: int):
+        """Call the real present_cue() while capturing the Observation it makes.
+
+        The substrate's step() is wrapped for the duration of the call only.
+        The wrapper records the real Observation and returns it unchanged --
+        no behaviour is altered and no additional simulation is performed.
+        """
+        sub = self.sub
+        original_step = sub.step
+        captured: list[Any] = []
+
+        def _observing_step(event):
+            obs = original_step(event)
+            captured.append(obs)
+            return obs
+
+        sub.step = _observing_step  # type: ignore[method-assign]
+        try:
+            out = sub.present_cue(cue_body_ids, seed=seed,
+                                  duration_ms=PROBE_DURATION_MS)
+        finally:
+            del sub.step  # restore the class method
+        if len(captured) != 1:
+            raise AdapterError(
+                "expected exactly one observation from present_cue, got "
+                f"{len(captured)}; the API contract may have changed")
+        return out, captured[0]
 
     def probe_cue_against(self, cue_body_ids: Sequence[int], seed: int,
                           expected_assoc_id: str) -> dict[str, Any]:

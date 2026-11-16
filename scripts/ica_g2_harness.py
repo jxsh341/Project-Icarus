@@ -235,7 +235,8 @@ def run_cell(
     for i, point in enumerate(spec_probe_points(dose)):
         p = sub.probe_cue(bodies, seed=seed_base + 100 + i)
         curve.append(p["readout_hz"])
-        spikes.append(p.get("n_spikes", 0))
+        # NO silent default: a missing n_spikes is a defect, not a zero.
+        spikes.append(p["n_spikes"])
         trail.append(sub.weight_hash())
 
     # F-2: the identity check is ENFORCED. The adapter maps the real

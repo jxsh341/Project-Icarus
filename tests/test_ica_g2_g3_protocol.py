@@ -874,3 +874,27 @@ def test_no_learning_control_does_not_call_acquire():
     assert "run_trial" in src
     hs = (Path(harness.__file__).read_text(encoding="utf-8"))
     assert "acquire_no_learning" in hs
+
+def test_n_spikes_is_never_silently_defaulted():
+    """The harness must not default n_spikes to 0. present_cue() discards the
+    Observation it creates, so the adapter must OBSERVE the real one. A
+    defaulted 0 is exactly the 'fixed value across reps' signature the
+    stand-in detector looks for."""
+    hs = Path(harness.__file__).read_text(encoding="utf-8")
+    assert 'spikes.append(p["n_spikes"])' in hs
+    assert 'p.get("n_spikes", 0)' not in hs
+    import ica_g2_adapter as adapter
+    src = Path(adapter.__file__).read_text(encoding="utf-8")
+    assert "_present_cue_observed" in src
+    assert '"n_spikes": obs.n_spikes' in src
+
+
+def test_adapter_observes_the_real_observation_without_resimulating():
+    """The observation capture must wrap the substrate's own step() for the
+    duration of the call, and restore it afterwards."""
+    import ica_g2_adapter as adapter
+    src = Path(adapter.__file__).read_text(encoding="utf-8")
+    assert "original_step = sub.step" in src
+    assert "sub.step = _observing_step" in src
+    assert "del sub.step" in src, "the class method must be restored"
+    assert "expected exactly one observation" in src
