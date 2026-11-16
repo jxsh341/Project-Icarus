@@ -68,3 +68,14 @@ results/phase7p3/*
 !results/phase7p4/
 results/phase7p4/*
 !results/phase7p4/P4_VERDICT.json
+
+# ICA-G2/G3 (Workstream 1) -- the reviewable record is the verdict JSON plus
+# the raw-artefact checksum manifest. The per-level pattern is required because
+# gitignore negations do NOT descend into an ignored directory: without it the
+# raw artefacts would be unrecoverable, exactly as the n=8 execution's were.
+!results/ica_g2_g3/
+results/ica_g2_g3/*
+!results/ica_g2_g3/G2_VERDICT.json
+!results/ica_g2_g3/G3_VERDICT.json
+!results/ica_g2_g3/raw_checksums.json
+!results/ica_g2_g3/launcher_manifest.json

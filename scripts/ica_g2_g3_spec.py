@@ -1,0 +1,542 @@
+"""ICA-G2/G3 protocol specification constants and pure logic.
+
+IMPLEMENTATION ONLY. This module contains NO simulation, NO seed allocation, NO
+real-data collection. It encodes the frozen design from the approved
+specifications so that the harness and the analysis script share one source of
+truth for every threshold, criterion and verdict rule.
+
+Specification sources (SIR program/docs/):
+  - SIR_G2_G3_G2_PROTOCOL_SPECIFICATION.md
+  - SIR_G2_G3_G3_PROTOCOL_SPECIFICATION.md
+  - SIR_G2_G3_EVIDENCE_REQUIREMENTS.md
+  - SIR_G2_G3_STATISTICAL_ANALYSIS_PLAN.md
+
+DESIGN FREEZE (owner, 2026-11-16): hypotheses, endpoints, thresholds, candidate
+definitions and statistical criteria must NOT change during implementation. Every
+constant below is traceable to a specification section.
+"""
+from __future__ import annotations
+
+import hashlib
+import math
+from dataclasses import dataclass, field
+from typing import Any, Iterable, Sequence
+
+from scipy.stats import beta
+
+# ---------------------------------------------------------------------------
+# Frozen substrate constants (NOT protocol choices -- substrate facts)
+# ---------------------------------------------------------------------------
+
+# fly/api.py:42 -- frozen behavioural threshold used across all Phase 4-7 verdicts
+RETRIEVAL_HZ = 41.5
+# fly/api.py:39-41
+API_VERSION = "1.1.0"
+SCHEMA_VERSION = 1
+ACCEPTED_API_VERSIONS = {"1.0.0", "1.1.0"}
+# ICA_M1_PREREG.md -- frozen pristine weight hash of snapshot run-007
+PRISTINE_HASH = "384406e9278ae0c0"
+# fly/api.py:42 region / ICA_M1_PREREG.md
+MN9_L = 10331
+# Stability guard ceiling. The recorded full-drive attempt fired at 163,356.
+GUARD_MAX_SPIKES = 150_000
+# Cosugar acceptance band (PHASE_7B_PREREG.md BAND, ICA-M1-1 co-sugar control)
+COSUGAR_BAND = (78.0, 88.0)
+# Stimulus envelope: cue rate and probe duration are frozen (ICA_M1_PREREG.md)
+CUE_RATE_HZ = 200.0
+PROBE_DURATION_MS = 1000.0
+
+# ---------------------------------------------------------------------------
+# G2 frozen design constants
+# ---------------------------------------------------------------------------
+
+# G2 protocol spec section 3.1 -- factors
+DOSES = (20, 40, 80)
+REPS = 4
+DEFINITIONS = ("single", "group")
+DRIVE_CONFIGS = ("incumbent", "post_cue_window")
+# G2 protocol spec section 3.2 -- minimum mandatory cells.
+# (cue, definition, dose, drive_config)
+MANDATORY_CELLS = (
+    ("L_A", "group", 20, "incumbent"),      # incumbent reference -- must reproduce
+    ("L_B", "single", 20, "incumbent"),     # incumbent reproducer
+    ("L_C", "single", 20, "incumbent"),     # must reproduce the FAILURE
+    ("L_D", "single", 20, "incumbent"),     # must reproduce the FAILURE
+    ("L_C", "group", 20, "incumbent"),      # H2-2 candidate-definition test
+    ("L_C", "single", 80, "incumbent"),     # H2-3 dose test
+    ("L_D", "single", 80, "incumbent"),     # H2-3 dose test
+    ("L_A", "group", 20, "post_cue_window"),  # H2-6 drive-configuration test
+)
+
+# Location cue definitions. Bodies are the SINGLE definition used by ICA-M1-1 and
+# P1. The GROUP definition is the characterised candidate from the phase-2 screen
+# (scripts/phase2_pool_prefilter.py), which characterised GNG557 as a 2-body group.
+CUES: dict[str, dict[str, Any]] = {
+    "L_A": {"name": "GNG521", "single": (15957, 16327), "group": (15957, 16327)},
+    "L_B": {"name": "GNG491", "single": (14094,), "group": (14094,)},
+    "L_C": {"name": "GNG557", "single": (12595,), "group": (12595, 12901)},
+    "L_D": {"name": "GNG610", "single": (128102,), "group": (128102,)},
+}
+LOCATION_CUES = ("L_A", "L_B", "L_C", "L_D")
+# Controls are cues never acquired in the cell under test.
+CONTROL_CUES = ("L_B", "L_C", "L_D")
+
+# G2 protocol spec section 4 -- successful acquisition (A1..A6), defined
+# INDEPENDENTLY of representational separability.
+ACQ_CRITERIA = ("a1_footprint", "a2_guard_silent", "a3_retrieved",
+                "a4_retrieved_flag", "a5_wrong_cue_below", "a6_no_learning_control")
+
+# G2 protocol spec section 4 -- cell verdicts
+CELL_VERDICTS = ("ACQUIRED-RELIABLE", "ACQUIRED-VARIABLE", "NOT-ACQUIRED",
+                 "MIXED", "INVALID")
+REP_VERDICTS = ("ACQUIRED", "NOT-ACQUIRED")
+
+# G2 protocol spec section 2 -- hypotheses (recorded, not evaluated here)
+HYPOTHESES = {
+    "H2-1": "acquisition depends on cue population, not location concept",
+    "H2-2": "candidate definition is load-bearing (single vs group)",
+    "H2-3": "dose is sufficient for at least one currently-failing candidate",
+    "H2-4": "acquisition predicts reliable cue-alone retrieval above 41.5 Hz",
+    "H2-5": "acquisition reliability is bounded and measurable",
+    "H2-6": "stimulus configuration matters independently of dose",
+}
+
+# G2 protocol spec section 2.6 -- pre-registered interpretation order for a null.
+# The last explanation may not be concluded without recording that the earlier
+# ones were checked and what each returned.
+NULL_INTERPRETATION_ORDER = (
+    "guard_or_threshold_artefact",
+    "candidate_definition_artefact",
+    "leg2_route_absence",
+    "plasticity_mechanism_insufficient",
+)
+
+# G3 protocol spec section 2 -- candidate predictors, all computable from the
+# frozen snapshot BEFORE any acquisition on that cue.
+PREDICTORS = ("P-1", "P-2", "P-3", "P-4", "P-5", "P-6", "P-7", "P-8", "P-9", "P-10")
+# P-9 is the retained EXPECTED-FAIL control predictor: engagement magnitude is
+# already falsified as the learnability mechanism (L_D engages most and fails).
+EXPECTED_FAIL_CONTROL = "P-9"
+# Predictors carried for continuity but NOT learnability predictors.
+UNLEARNABILITY_METRICS = ("p1a_dev", "f_floor")
+# P1 tolerances, retained so recomputation is comparable (PHASE_7B_PREREG.md)
+P1_TOL = 0.15
+P1_F_MIN = 0.9
+# phase2_pool_prefilter.py screen constants
+STRONG_LEG2 = 20.0
+KICK_FIRE = 11.0
+
+# G3 protocol spec section 4.1 -- usefulness criteria V1..V5
+G3_CRITERIA = ("V1", "V2", "V3", "V4", "V5")
+# G3 protocol spec section 4.4 -- complete fail-closed verdict logic
+G3_VERDICTS = ("PREDICTIVE", "PREDICTIVE-INCONCLUSIVE", "CRITERION-TOO-WEAK",
+               "NOT-PREDICTIVE (BOUNDED)", "BOUNDED-BY-SCREEN")
+# G3 protocol spec section 3.2 -- VAL must hold both outcome classes
+VAL_MIN_EXPECTED_FAIL = 2
+VAL_MIN_EXPECTED_SUCCEED = 2
+# G3 protocol spec section 4.1 V1 -- held-out discrimination count
+V1_MIN_CORRECT = 3
+# G3 protocol spec section 4.1 V5 -- VAL screen exclusion rate may not exceed the
+# DEV screen exclusion rate by more than this margin.
+V5_EXCLUSION_MARGIN = 0.25
+
+# Evidence-requirements section 2 -- the six mandatory substrate-participation
+# items. An arm missing any one is INVALID, not PASS-with-caveats.
+EVIDENCE_ITEMS = ("substrate_identity", "manipulation_requested",
+                  "manipulation_applied", "resulting_state",
+                  "consumer_evidence", "outcome")
+# Evidence-requirements section 3 -- substrate-identity markers a stand-in
+# cannot produce.
+SUBSTRATE_MARKERS = ("footprint_sha256", "weight_hash", "readout_hz",
+                      "association_id", "weight_hash_trail", "n_spikes")
+# Evidence-requirements section 4 -- control matrix
+CONTROL_NAMES = ("pristine_hz", "wrong_cue_hz", "cosugar_hz",
+                 "no_learning_hz", "no_learning_hash_unchanged")
+
+# Analysis-plan section 1 -- verdict classes the analyzer must be able to emit
+ANALYSIS_VERDICT_CLASSES = (
+    "PASS", "NEGATIVE", "MIXED", "INCONCLUSIVE", "INCOMPLETE", "MALFORMED",
+)
+
+
+class IncompleteArtifacts(RuntimeError):
+    """Raised when an artifact set is incomplete. Never converted to a verdict."""
+
+
+class InvalidEvidence(RuntimeError):
+    """Raised when a rep is missing a mandatory evidence item."""
+
+
+class ScopeError(RuntimeError):
+    """Raised when a check's scope is empty -- a verdict from no evidence."""
+
+
+# ---------------------------------------------------------------------------
+# Statistics helpers (exact, no scipy dependency)
+# ---------------------------------------------------------------------------
+
+
+def clopper_pearson(successes: int, n: int, alpha: float = 0.05) -> tuple[float, float]:
+    """Exact binomial confidence interval (Clopper-Pearson).
+
+    Uses scipy.stats.beta.ppf, which is the exact inverse of the regularised
+    incomplete beta function -- scipy is a declared project dependency
+    (pyproject.toml: scipy>=1.14,<2). This replaces a hand-rolled continued
+    fraction that the synthetic test suite caught returning the complement of
+    the correct interval.
+    """
+    if n <= 0:
+        raise ScopeError("clopper_pearson requires n > 0")
+    if not (0 <= successes <= n):
+        raise ValueError(f"successes {successes} outside [0, {n}]")
+
+    a2 = alpha / 2.0
+    lower = 0.0 if successes == 0 else float(beta.ppf(a2, successes, n - successes + 1))
+    upper = 1.0 if successes == n else float(beta.ppf(1.0 - a2, successes + 1, n - successes))
+    return (lower, upper)
+
+
+# ---------------------------------------------------------------------------
+# G2 evidence validation and verdict logic (pure; no I/O)
+# ---------------------------------------------------------------------------
+
+
+def validate_rep(rep: dict[str, Any]) -> list[str]:
+    """Return the list of failing evidence items for one rep.
+
+    A rep missing any mandatory item is INVALID. This function never raises on
+    a missing item -- it reports it -- so the analysis can publish an INVALID
+    verdict rather than silently dropping the rep.
+    """
+    problems: list[str] = []
+
+    for item in EVIDENCE_ITEMS:
+        if item not in rep or not isinstance(rep[item], dict):
+            problems.append(f"missing_evidence:{item}")
+            continue
+        if not rep[item]:
+            problems.append(f"empty_evidence:{item}")
+
+    si = rep.get("substrate_identity") or {}
+    if si:
+        if si.get("api_version") != API_VERSION:
+            problems.append("substrate_identity:api_version")
+        if si.get("schema_version") != SCHEMA_VERSION:
+            problems.append("substrate_identity:schema_version")
+        if si.get("pristine_hash") != PRISTINE_HASH:
+            problems.append("substrate_identity:pristine_hash")
+        if not si.get("cue_bodies_driven"):
+            problems.append("substrate_identity:cue_bodies_driven")
+        if not si.get("snapshot"):
+            problems.append("substrate_identity:snapshot")
+
+    ma = rep.get("manipulation_applied") or {}
+    if ma:
+        if not ma.get("assoc_id"):
+            problems.append("manipulation_applied:assoc_id")
+        if not ma.get("footprint_sha256"):
+            problems.append("manipulation_applied:footprint_sha256")
+        if ma.get("n_edges", 0) <= 0:
+            problems.append("manipulation_applied:n_edges")
+        if ma.get("weight_hash_post") == PRISTINE_HASH:
+            problems.append("manipulation_applied:weight_hash_unchanged")
+        if ma.get("guard_fired"):
+            problems.append("manipulation_applied:guard_fired")
+
+    ce = rep.get("consumer_evidence") or {}
+    if ce:
+        if not ce.get("association_id"):
+            problems.append("consumer_evidence:association_id")
+        elif ma.get("assoc_id") and ce["association_id"] != ma["assoc_id"]:
+            problems.append("consumer_evidence:association_id_mismatch")
+        if "readout_hz" not in ce:
+            problems.append("consumer_evidence:readout_hz")
+
+    ctrls = rep.get("controls") or {}
+    for name in CONTROL_NAMES:
+        if name not in ctrls:
+            problems.append(f"controls:{name}")
+    if ctrls:
+        if ctrls.get("pristine_hz", 0.0) >= RETRIEVAL_HZ:
+            problems.append("controls:pristine_not_silent")
+        if ctrls.get("wrong_cue_hz", 0.0) >= RETRIEVAL_HZ:
+            problems.append("controls:wrong_cue_not_silent")
+        if ctrls.get("wrong_cue_retrieved"):
+            problems.append("controls:wrong_cue_retrieved")
+        lo, hi = COSUGAR_BAND
+        cos = ctrls.get("cosugar_hz")
+        if cos is None or not (lo <= cos <= hi):
+            problems.append("controls:cosugar_out_of_band")
+        if ctrls.get("no_learning_hz", 0.0) >= RETRIEVAL_HZ:
+            problems.append("controls:no_learning_not_silent")
+        if not ctrls.get("no_learning_hash_unchanged"):
+            problems.append("controls:no_learning_hash_changed")
+
+    return problems
+
+
+def rep_acquired(rep: dict[str, Any]) -> tuple[bool, list[str]]:
+    """Evaluate the six acquisition criteria (A1..A6) for one rep.
+
+    Separability is NOT part of this definition -- the two properties are
+    orthogonal and each is reported separately.
+    """
+    failing: list[str] = []
+    ma = rep.get("manipulation_applied") or {}
+    ce = rep.get("consumer_evidence") or {}
+    ctrls = rep.get("controls") or {}
+    out = rep.get("outcome") or {}
+
+    if ma.get("n_edges", 0) <= 0:
+        failing.append("a1_footprint")
+    if ma.get("weight_hash_post") == PRISTINE_HASH:
+        failing.append("a1_footprint")
+    if ma.get("guard_fired"):
+        failing.append("a2_guard_silent")
+    hz = ce.get("readout_hz")
+    if hz is None or hz < RETRIEVAL_HZ:
+        failing.append("a3_retrieved")
+    if not ce.get("retrieved"):
+        failing.append("a4_retrieved_flag")
+    if ctrls.get("wrong_cue_hz", 0.0) >= RETRIEVAL_HZ:
+        failing.append("a5_wrong_cue_below")
+    if (ctrls.get("no_learning_hz", 0.0) >= RETRIEVAL_HZ
+            or not ctrls.get("no_learning_hash_unchanged")):
+        failing.append("a6_no_learning_control")
+    if out.get("acquired") is False:
+        # the record itself disagrees with the criteria -> honour the stricter read
+        if not failing:
+            failing.append("a3_retrieved")
+
+    return (not failing), failing
+
+
+def check_fixed_value_stand_in(reps: Sequence[dict[str, Any]]) -> list[str]:
+    """Detect the stand-in signature: identical values across reps of one cue.
+
+    A real substrate's cue population produces seed-dependent spike counts and a
+    per-rep weight-hash trail. A stand-in returning a fixed location does not.
+    """
+    if len(reps) < 2:
+        return []
+    indicators: list[str] = []
+
+    hz = [(r.get("consumer_evidence") or {}).get("readout_hz") for r in reps]
+    if all(v is not None for v in hz) and len(set(hz)) == 1:
+        indicators.append("fixed_readout_hz_across_reps")
+
+    spikes = []
+    for r in reps:
+        st = r.get("resulting_state") or {}
+        vals = st.get("n_spikes")
+        if isinstance(vals, list):
+            spikes.append(tuple(vals))
+    if len(spikes) == len(reps) and len(set(spikes)) == 1:
+        indicators.append("fixed_n_spikes_across_reps")
+
+    trails = [tuple((r.get("resulting_state") or {}).get("weight_hash_trail") or [])
+              for r in reps]
+    if all(tr for tr in trails) and len(set(trails)) == 1:
+        indicators.append("identical_weight_hash_trail")
+
+    # NOTE: a fixed association_id is NOT a stand-in indicator. The id is
+    # `assoc_<footprint_sha>` -- derived from the STRUCTURAL footprint -- so it
+    # legitimately repeats across reps of the same cue. The Icarus dossier
+    # records the identical sha across the independent n=1 ICA-M1-1 and E1
+    # runs ("deterministic naming from structural hash, not shared state").
+    # Flagging it would invalidate every real cell.
+
+    # A stand-in signature requires AT LEAST TWO independent indicators. A single
+    # fixed value is not sufficient: a real substrate can legitimately return the
+    # same readout rate in two reps while its spike counts and weight-hash trail
+    # differ. Flagging on one indicator alone would invalidate real cells.
+    if len(indicators) >= 2:
+        return [f"standin_signature:{name}" for name in indicators]
+    return []
+
+
+def cell_verdict(reps: Sequence[dict[str, Any]]) -> dict[str, Any]:
+    """Aggregate one cell's reps into the preregistered cell verdict.
+
+    MIXED is its own verdict, never folded into PASS. Invalid reps are reported,
+    not dropped.
+    """
+    invalid: list[dict[str, Any]] = []
+    acquired_flags: list[bool] = []
+    failing: list[dict[str, Any]] = []
+    rep_verdicts: list[dict[str, Any]] = []
+    controls_ok = True
+
+    for rep in reps:
+        rep_id = (rep.get("cell") or {}).get("rep")
+        problems = validate_rep(rep)
+        if problems:
+            invalid.append({"rep": rep_id, "problems": problems})
+            continue
+        ok, why = rep_acquired(rep)
+        acquired_flags.append(ok)
+        rep_verdicts.append({"rep": rep_id, "acquired": ok, "failing_criteria": why})
+        if not ok:
+            failing.append({"rep": rep_id, "failing_criteria": why})
+        ctrls = rep.get("controls") or {}
+        if ctrls.get("guard_silent") is False:
+            controls_ok = False
+
+    n_valid = len(acquired_flags)
+    n_acq = sum(1 for x in acquired_flags if x)
+
+    if invalid:
+        verdict = "INVALID"
+    elif n_valid == 0:
+        verdict = "INVALID"
+    elif n_acq >= 3 and controls_ok:
+        verdict = "ACQUIRED-RELIABLE"
+    elif n_acq == 2:
+        verdict = "ACQUIRED-VARIABLE"
+    elif n_acq <= 1:
+        verdict = "NOT-ACQUIRED"
+    else:
+        verdict = "MIXED"
+
+    ci = None
+    if n_valid > 0:
+        lo, hi = clopper_pearson(n_acq, n_valid)
+        ci = {"lower": round(lo, 4), "upper": round(hi, 4)}
+
+    return {
+        "verdict": verdict,
+        "n_reps": len(reps),
+        "n_valid": n_valid,
+        "n_acquired": n_acq,
+        "acquisition_fraction": (n_acq / n_valid) if n_valid else None,
+        "ci95": ci,
+        "rep_verdicts": rep_verdicts,
+        "invalid_reps": invalid,
+        "failing_reps": failing,
+    }
+
+
+# ---------------------------------------------------------------------------
+# G3 verdict logic (pure; fail-closed)
+# ---------------------------------------------------------------------------
+
+
+def g3_verdict(
+    val_outcomes: Sequence[str],
+    val_expected_fail: Sequence[str],
+    val_expected_succeed: Sequence[str],
+    candidate_results: dict[str, dict[str, Any]],
+    null_predictor_correct: int,
+    dev_exclusion_rate: float,
+    val_exclusion_rate: float,
+) -> dict[str, Any]:
+    """Compute the G3 verdict from the preregistered fail-closed logic.
+
+    Order matters and is frozen (G3 protocol spec section 4.4):
+      1. VAL lacks an expected-fail cue          -> PREDICTIVE-INCONCLUSIVE
+      2. VAL lacks an expected-succeed cue       -> PREDICTIVE-INCONCLUSIVE
+      3. null predictor satisfies V1             -> CRITERION-TOO-WEAK
+      4. no candidate satisfies V1..V5           -> NOT-PREDICTIVE (BOUNDED)
+      5. VAL screen exclusion exceeds V5 bound   -> BOUNDED-BY-SCREEN
+      6. otherwise                               -> PREDICTIVE
+    """
+    n_val = len(val_outcomes)
+    present_fail = [c for c in val_expected_fail if c in val_outcomes]
+    present_succeed = [c for c in val_expected_succeed if c in val_outcomes]
+
+    criteria: dict[str, Any] = {}
+    reasons: list[str] = []
+
+    # V5 is a property of the SCREEN, not of any individual predictor: it is
+    # evaluated once and applied to every candidate.
+    v5_bounded = val_exclusion_rate <= dev_exclusion_rate + V5_EXCLUSION_MARGIN
+
+    # V1 -- held-out discrimination, with both outcome classes present
+    best = None
+    for pid, res in candidate_results.items():
+        correct = res.get("correct", 0)
+        criteria[pid] = {
+            "V1_correct": correct,
+            "V1_pass": correct >= V1_MIN_CORRECT and len(present_fail) > 0
+                       and len(present_succeed) > 0,
+            # V2 targets the cue-selection error: a cue that actually FAILED but
+            # was predicted acquirable. That is the error which would let a
+            # failing cue into the pool, so it is the one V2 forbids. The
+            # confusion-matrix "false_positives" field counts exactly this case
+            # (predicted ACQUIRED, observed NOT-ACQUIRED).
+            "V2_false_negatives_on_expected_fail": res.get("false_positives", 0),
+            "V2_pass": res.get("false_positives", 0) == 0,
+            "V3_threshold_transferred": bool(res.get("threshold_transferred", False)),
+            "V4_pre_acquisition": bool(res.get("pre_acquisition", False)),
+            "V5_exclusion_bounded": v5_bounded,
+        }
+        criteria[pid]["all_pass"] = all(
+            criteria[pid][k] for k in ("V1_pass", "V2_pass", "V3_threshold_transferred",
+                                       "V4_pre_acquisition", "V5_exclusion_bounded"))
+        if best is None or criteria[pid]["V1_correct"] > criteria[best]["V1_correct"]:
+            best = pid
+
+    if len(present_fail) < VAL_MIN_EXPECTED_FAIL:
+        reasons.append("VAL lacks the expected-fail outcome class")
+    if len(present_succeed) < VAL_MIN_EXPECTED_SUCCEED:
+        reasons.append("VAL lacks the expected-succeed outcome class")
+
+    if len(present_fail) < VAL_MIN_EXPECTED_FAIL or len(present_succeed) < VAL_MIN_EXPECTED_SUCCEED:
+        verdict = "PREDICTIVE-INCONCLUSIVE"
+    elif null_predictor_correct >= V1_MIN_CORRECT:
+        verdict = "CRITERION-TOO-WEAK"
+        reasons.append("the null predictor satisfies V1; the criterion is too weak")
+    elif not v5_bounded:
+        # V5 is checked BEFORE the "no candidate satisfies V1..V5" branch. A screen
+        # that excluded too many validation cues invalidates the held-out
+        # evaluation itself: neither PREDICTIVE nor NOT-PREDICTIVE (BOUNDED)
+        # would be a claim about the substrate's predictability, because both
+        # would be claims about a filtered candidate set. V5 exists precisely to
+        # distinguish "the predictor works" from "the predictor works only
+        # because the hard cases were filtered out", and that distinction
+        # applies to a negative verdict as much as to a positive one.
+        #
+        # (Amendment A1, 2026-11-16: recorded before any run. The originally
+        # specified branch order made BOUNDED-BY-SCREEN unreachable, because V5
+        # is part of each candidate's all_pass and the "no candidate" branch
+        # therefore always fired first. No criterion, threshold, hypothesis or
+        # endpoint was changed -- only the order of two mutually exclusive
+        # branches, so that all five specified verdict classes are reachable.)
+        verdict = "BOUNDED-BY-SCREEN"
+        reasons.append("the validation screen excluded more cues than the development screen")
+    elif best is None or not criteria[best]["all_pass"]:
+        verdict = "NOT-PREDICTIVE (BOUNDED)"
+        reasons.append("no candidate predictor satisfies V1..V5 on held-out cues")
+    else:
+        verdict = "PREDICTIVE"
+
+    # A failed predictor is a RESULT, not an absence: every candidate is
+    # reported, with the per-candidate breakdown of WHICH criterion failed.
+    failed: dict[str, Any] = {}
+    for pid, res in candidate_results.items():
+        if not criteria.get(pid, {}).get("all_pass", False):
+            entry = dict(res)
+            entry["criteria"] = criteria.get(pid, {})
+            entry["failed_criteria"] = [
+                k for k in ("V1_pass", "V2_pass", "V3_threshold_transferred",
+                            "V4_pre_acquisition", "V5_exclusion_bounded")
+                if not criteria.get(pid, {}).get(k, False)]
+            failed[pid] = entry
+
+    return {
+        "verdict": verdict,
+        "reasons": reasons,
+        "best_candidate": best,
+        "criteria": criteria,
+        "predictor_failed": failed,
+        "val_outcome_classes": {
+            "expected_fail_present": present_fail,
+            "expected_succeed_present": present_succeed,
+            "n_val": n_val,
+        },
+        "exclusion_rates": {"dev": dev_exclusion_rate, "val": val_exclusion_rate},
+    }
+
+
+def sha256_text(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
