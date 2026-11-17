@@ -898,3 +898,147 @@ def test_adapter_observes_the_real_observation_without_resimulating():
     assert "sub.step = _observing_step" in src
     assert "del sub.step" in src, "the class method must be restored"
     assert "expected exactly one observation" in src
+
+# ---------------------------------------------------------------------------
+# EXPERIMENTAL PACKAGE (2026-11-16) -- split + seed manifest
+# ---------------------------------------------------------------------------
+
+
+def test_package_generator_does_not_read_its_own_output():
+    """The eligibility decision must be a pure function of the frozen snapshot
+    and the HISTORICAL record. If the generator reads back its own split file,
+    every candidate it names becomes 'previously measured' and the eligible
+    set collapses -- the generator poisons its own input."""
+    import ica_g2_g3_package as pkg
+    src = Path(pkg.__file__).read_text(encoding="utf-8")
+    assert "p.relative_to(OUT)" in src, \
+        "the generator must exclude its own output directory"
+    assert "continue" in src
+    # and the behaviour: measured_types() must not name candidates that only
+    # appear in this package's own artefacts
+    measured = pkg.measured_types()
+    assert "G2_G3_SPLIT.json" not in measured.get("__never__", [])
+    # a type that appears ONLY in the package's own split file must not be
+    # reported as measured
+    split = pkg.OUT / "G2_G3_SPLIT.json"
+    if split.is_file():
+        import json as _json
+        doc = _json.loads(split.read_text(encoding="utf-8"))
+        own = [c["type"] for c in doc["val"]["candidates"]][:20]
+        # those candidates are eligible, so they must not be flagged measured
+        for t in own:
+            assert t not in measured or all(
+                f not in {"G2_G3_SPLIT.json", "G2_G3_SEED_MANIFEST.json"}
+                for f in measured[t]), f"{t} flagged only by the package's own output"
+
+
+def test_package_split_meets_the_frozen_class_balance():
+    """G3 spec 3.2: at least 2 expected-FAIL and at least 2 expected-SUCCEED."""
+    import json as _json
+    import ica_g2_g3_package as pkg
+    split = pkg.OUT / "G2_G3_SPLIT.json"
+    if not split.is_file():
+        return
+    doc = _json.loads(split.read_text(encoding="utf-8"))
+    assert doc["val"]["expected_fail_count"] >= spec.VAL_MIN_EXPECTED_FAIL
+    assert doc["val"]["expected_succeed_count"] >= spec.VAL_MIN_EXPECTED_SUCCEED
+
+
+def test_package_dev_set_is_exactly_the_four_known_cues():
+    import json as _json
+    import ica_g2_g3_package as pkg
+    split = pkg.OUT / "G2_G3_SPLIT.json"
+    if not split.is_file():
+        return
+    doc = _json.loads(split.read_text(encoding="utf-8"))
+    types = sorted(c["type"] for c in doc["dev"]["cues"])
+    assert types == ["GNG491", "GNG521", "GNG557", "GNG610"], types
+
+
+def test_package_val_excludes_every_previously_measured_and_acquired_group():
+    import json as _json
+    import ica_g2_g3_package as pkg
+    split = pkg.OUT / "G2_G3_SPLIT.json"
+    if not split.is_file():
+        return
+    doc = _json.loads(split.read_text(encoding="utf-8"))
+    val_types = {c["type"] for c in doc["val"]["candidates"]}
+    for t in pkg.PRIOR_ACQUIRED:
+        assert t not in val_types, f"{t} was previously acquired"
+    measured = pkg.measured_types()
+    for t in list(val_types)[:50]:
+        assert t not in measured, f"{t} was previously measured"
+
+
+def test_package_seed_manifest_has_no_whole_space_collision():
+    import json as _json
+    import ica_g2_g3_package as pkg
+    man = pkg.OUT / "G2_G3_SEED_MANIFEST.json"
+    if not man.is_file():
+        return
+    doc = _json.loads(man.read_text(encoding="utf-8"))
+    chk = doc["whole_space_collision_check"]
+    assert chk["collisions"] == [], chk["collisions"][:5]
+    assert chk["disjoint"] is True
+
+
+def test_package_seed_spaces_are_mutually_disjoint():
+    import json as _json
+    import ica_g2_g3_package as pkg
+    man = pkg.OUT / "G2_G3_SEED_MANIFEST.json"
+    if not man.is_file():
+        return
+    doc = _json.loads(man.read_text(encoding="utf-8"))
+    spaces = [(a["expanded_space"][0], a["expanded_space"][1])
+              for a in doc["dev_allocations"] + doc["val_allocations"]]
+    for i in range(len(spaces)):
+        for j in range(i + 1, len(spaces)):
+            lo1, hi1 = spaces[i]
+            lo2, hi2 = spaces[j]
+            assert hi1 < lo2 or hi2 < lo1, (spaces[i], spaces[j])
+
+
+def test_package_seed_allocation_cannot_depend_on_outcomes():
+    """The allocation must be a pure function of the frozen cell list and the
+    frozen candidate order -- so it cannot be changed after outcomes are seen."""
+    import json as _json
+    import ica_g2_g3_package as pkg
+    man = pkg.OUT / "G2_G3_SEED_MANIFEST.json"
+    if not man.is_file():
+        return
+    doc = _json.loads(man.read_text(encoding="utf-8"))
+    assert "no_outcome_dependent_selection" in doc
+    # every VAL allocation's seed base must be a pure function of its index.
+    # The rule gives each (candidate, rep) pair its OWN stride-wide block, so
+    # the four reps of one candidate are as disjoint as two different
+    # candidates.
+    for i, a in enumerate(doc["val_allocations"]):
+        expected = doc["val_seed_base"] + i * doc["stride"]
+        assert a["seed_base"] == expected, (i, a["seed_base"], expected)
+    # the DEV allocation follows the same rule
+    for i, a in enumerate(doc["dev_allocations"]):
+        expected = doc["dev_seed_base"] + i * doc["stride"]
+        assert a["seed_base"] == expected, (i, a["seed_base"], expected)
+
+
+def test_package_split_is_byte_identical_on_regeneration():
+    """A package whose hash is unstable cannot be frozen."""
+    import hashlib
+    import ica_g2_g3_package as pkg
+    for name in ("G2_G3_SPLIT.json", "G2_G3_SEED_MANIFEST.json"):
+        p = pkg.OUT / name
+        if not p.is_file():
+            continue
+        # The working tree may carry CRLF (git autocrlf); the CONTENT must be
+        # identical, so normalise line endings before comparing.
+        on_disk = p.read_bytes().replace(b"\r\n", b"\n")
+        first = hashlib.sha256(on_disk).hexdigest()
+        doc = pkg.build()
+        if name == "G2_G3_SPLIT.json":
+            text = __import__("json").dumps(doc["split"], indent=1,
+                                            sort_keys=False) + "\n"
+        else:
+            text = __import__("json").dumps(doc["seeds"], indent=1,
+                                            sort_keys=False) + "\n"
+        second = hashlib.sha256(text.encode("utf-8")).hexdigest()
+        assert first == second, f"{name} is not byte-identical on regeneration"

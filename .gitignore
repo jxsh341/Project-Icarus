@@ -79,3 +79,8 @@ results/ica_g2_g3/*
 !results/ica_g2_g3/G3_VERDICT.json
 !results/ica_g2_g3/raw_checksums.json
 !results/ica_g2_g3/launcher_manifest.json
+# The generated experimental PACKAGE must be recoverable before any run: the
+# split and the seed manifest are what the freeze hashes bind to, and the n=8
+# precedent showed that a gitignored package is an unrecoverable package.
+!results/ica_g2_g3/G2_G3_SPLIT.json
+!results/ica_g2_g3/G2_G3_SEED_MANIFEST.json

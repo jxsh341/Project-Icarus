@@ -1,0 +1,6809 @@
+{
+ "schema_version": 1,
+ "protocol_id": "ICA-G2-G3",
+ "status": "GENERATED -- NOT FROZEN, NOT AUTHORIZED, NO SEED EXECUTED",
+ "allocation_rule": "Each ALLOCATION SLOT gets its own stride-wide block. DEV slot i (0-based, cells in the frozen MANDATORY_CELLS order and reps within a cell): seed_base = 5000000 + i*1000. VAL slot i (0-based, candidates in the frozen eligible-candidate order and reps within a candidate): seed_base = 5100000 + i*1000. Each slot's EXPANDED space is [seed_base, seed_base+999] -- the harness's own offsets (+1,+2,+3,+4,+100+i,+997,+998,+999 plus acquire's +t). The stride of 1000 makes every expanded space disjoint from every other, including between the four reps of one candidate. The rule is a pure function of the slot index: it cannot depend on any outcome.",
+ "dev_seed_base": 5000000,
+ "val_seed_base": 5100000,
+ "stride": 1000,
+ "expanded_space_rule": "[seed_base, seed_base+999]",
+ "dev_cells": 8,
+ "dev_reps_per_cell": 4,
+ "dev_allocations": [
+  {
+   "cell": [
+    "L_A",
+    "group",
+    20,
+    "incumbent"
+   ],
+   "rep": 0,
+   "seed_base": 5000000,
+   "expanded_space": [
+    5000000,
+    5000999
+   ]
+  },
+  {
+   "cell": [
+    "L_A",
+    "group",
+    20,
+    "incumbent"
+   ],
+   "rep": 1,
+   "seed_base": 5001000,
+   "expanded_space": [
+    5001000,
+    5001999
+   ]
+  },
+  {
+   "cell": [
+    "L_A",
+    "group",
+    20,
+    "incumbent"
+   ],
+   "rep": 2,
+   "seed_base": 5002000,
+   "expanded_space": [
+    5002000,
+    5002999
+   ]
+  },
+  {
+   "cell": [
+    "L_A",
+    "group",
+    20,
+    "incumbent"
+   ],
+   "rep": 3,
+   "seed_base": 5003000,
+   "expanded_space": [
+    5003000,
+    5003999
+   ]
+  },
+  {
+   "cell": [
+    "L_B",
+    "single",
+    20,
+    "incumbent"
+   ],
+   "rep": 0,
+   "seed_base": 5004000,
+   "expanded_space": [
+    5004000,
+    5004999
+   ]
+  },
+  {
+   "cell": [
+    "L_B",
+    "single",
+    20,
+    "incumbent"
+   ],
+   "rep": 1,
+   "seed_base": 5005000,
+   "expanded_space": [
+    5005000,
+    5005999
+   ]
+  },
+  {
+   "cell": [
+    "L_B",
+    "single",
+    20,
+    "incumbent"
+   ],
+   "rep": 2,
+   "seed_base": 5006000,
+   "expanded_space": [
+    5006000,
+    5006999
+   ]
+  },
+  {
+   "cell": [
+    "L_B",
+    "single",
+    20,
+    "incumbent"
+   ],
+   "rep": 3,
+   "seed_base": 5007000,
+   "expanded_space": [
+    5007000,
+    5007999
+   ]
+  },
+  {
+   "cell": [
+    "L_C",
+    "single",
+    20,
+    "incumbent"
+   ],
+   "rep": 0,
+   "seed_base": 5008000,
+   "expanded_space": [
+    5008000,
+    5008999
+   ]
+  },
+  {
+   "cell": [
+    "L_C",
+    "single",
+    20,
+    "incumbent"
+   ],
+   "rep": 1,
+   "seed_base": 5009000,
+   "expanded_space": [
+    5009000,
+    5009999
+   ]
+  },
+  {
+   "cell": [
+    "L_C",
+    "single",
+    20,
+    "incumbent"
+   ],
+   "rep": 2,
+   "seed_base": 5010000,
+   "expanded_space": [
+    5010000,
+    5010999
+   ]
+  },
+  {
+   "cell": [
+    "L_C",
+    "single",
+    20,
+    "incumbent"
+   ],
+   "rep": 3,
+   "seed_base": 5011000,
+   "expanded_space": [
+    5011000,
+    5011999
+   ]
+  },
+  {
+   "cell": [
+    "L_D",
+    "single",
+    20,
+    "incumbent"
+   ],
+   "rep": 0,
+   "seed_base": 5012000,
+   "expanded_space": [
+    5012000,
+    5012999
+   ]
+  },
+  {
+   "cell": [
+    "L_D",
+    "single",
+    20,
+    "incumbent"
+   ],
+   "rep": 1,
+   "seed_base": 5013000,
+   "expanded_space": [
+    5013000,
+    5013999
+   ]
+  },
+  {
+   "cell": [
+    "L_D",
+    "single",
+    20,
+    "incumbent"
+   ],
+   "rep": 2,
+   "seed_base": 5014000,
+   "expanded_space": [
+    5014000,
+    5014999
+   ]
+  },
+  {
+   "cell": [
+    "L_D",
+    "single",
+    20,
+    "incumbent"
+   ],
+   "rep": 3,
+   "seed_base": 5015000,
+   "expanded_space": [
+    5015000,
+    5015999
+   ]
+  },
+  {
+   "cell": [
+    "L_C",
+    "group",
+    20,
+    "incumbent"
+   ],
+   "rep": 0,
+   "seed_base": 5016000,
+   "expanded_space": [
+    5016000,
+    5016999
+   ]
+  },
+  {
+   "cell": [
+    "L_C",
+    "group",
+    20,
+    "incumbent"
+   ],
+   "rep": 1,
+   "seed_base": 5017000,
+   "expanded_space": [
+    5017000,
+    5017999
+   ]
+  },
+  {
+   "cell": [
+    "L_C",
+    "group",
+    20,
+    "incumbent"
+   ],
+   "rep": 2,
+   "seed_base": 5018000,
+   "expanded_space": [
+    5018000,
+    5018999
+   ]
+  },
+  {
+   "cell": [
+    "L_C",
+    "group",
+    20,
+    "incumbent"
+   ],
+   "rep": 3,
+   "seed_base": 5019000,
+   "expanded_space": [
+    5019000,
+    5019999
+   ]
+  },
+  {
+   "cell": [
+    "L_C",
+    "single",
+    80,
+    "incumbent"
+   ],
+   "rep": 0,
+   "seed_base": 5020000,
+   "expanded_space": [
+    5020000,
+    5020999
+   ]
+  },
+  {
+   "cell": [
+    "L_C",
+    "single",
+    80,
+    "incumbent"
+   ],
+   "rep": 1,
+   "seed_base": 5021000,
+   "expanded_space": [
+    5021000,
+    5021999
+   ]
+  },
+  {
+   "cell": [
+    "L_C",
+    "single",
+    80,
+    "incumbent"
+   ],
+   "rep": 2,
+   "seed_base": 5022000,
+   "expanded_space": [
+    5022000,
+    5022999
+   ]
+  },
+  {
+   "cell": [
+    "L_C",
+    "single",
+    80,
+    "incumbent"
+   ],
+   "rep": 3,
+   "seed_base": 5023000,
+   "expanded_space": [
+    5023000,
+    5023999
+   ]
+  },
+  {
+   "cell": [
+    "L_D",
+    "single",
+    80,
+    "incumbent"
+   ],
+   "rep": 0,
+   "seed_base": 5024000,
+   "expanded_space": [
+    5024000,
+    5024999
+   ]
+  },
+  {
+   "cell": [
+    "L_D",
+    "single",
+    80,
+    "incumbent"
+   ],
+   "rep": 1,
+   "seed_base": 5025000,
+   "expanded_space": [
+    5025000,
+    5025999
+   ]
+  },
+  {
+   "cell": [
+    "L_D",
+    "single",
+    80,
+    "incumbent"
+   ],
+   "rep": 2,
+   "seed_base": 5026000,
+   "expanded_space": [
+    5026000,
+    5026999
+   ]
+  },
+  {
+   "cell": [
+    "L_D",
+    "single",
+    80,
+    "incumbent"
+   ],
+   "rep": 3,
+   "seed_base": 5027000,
+   "expanded_space": [
+    5027000,
+    5027999
+   ]
+  },
+  {
+   "cell": [
+    "L_A",
+    "group",
+    20,
+    "post_cue_window"
+   ],
+   "rep": 0,
+   "seed_base": 5028000,
+   "expanded_space": [
+    5028000,
+    5028999
+   ]
+  },
+  {
+   "cell": [
+    "L_A",
+    "group",
+    20,
+    "post_cue_window"
+   ],
+   "rep": 1,
+   "seed_base": 5029000,
+   "expanded_space": [
+    5029000,
+    5029999
+   ]
+  },
+  {
+   "cell": [
+    "L_A",
+    "group",
+    20,
+    "post_cue_window"
+   ],
+   "rep": 2,
+   "seed_base": 5030000,
+   "expanded_space": [
+    5030000,
+    5030999
+   ]
+  },
+  {
+   "cell": [
+    "L_A",
+    "group",
+    20,
+    "post_cue_window"
+   ],
+   "rep": 3,
+   "seed_base": 5031000,
+   "expanded_space": [
+    5031000,
+    5031999
+   ]
+  }
+ ],
+ "val_candidates": 98,
+ "val_reps_per_candidate": 4,
+ "val_allocations": [
+  {
+   "type": "",
+   "bodies": [
+    12929,
+    13621,
+    13964,
+    15277,
+    15993,
+    17107,
+    18994,
+    20522,
+    22507,
+    24532,
+    26873,
+    29161,
+    29485,
+    33467,
+    34160,
+    36496,
+    37258,
+    37334,
+    37460,
+    37943,
+    38132,
+    41268,
+    41883,
+    42049,
+    43300,
+    44225,
+    48990,
+    49147,
+    52166,
+    53759,
+    54502,
+    55851,
+    56016,
+    56873,
+    57692,
+    57810,
+    58843,
+    59789,
+    64208,
+    64483,
+    65956,
+    67048,
+    72812,
+    73326,
+    82266,
+    86436,
+    87629,
+    90692,
+    91620,
+    106227,
+    112927,
+    125884,
+    132127,
+    133176,
+    140742,
+    146917,
+    148036,
+    150147,
+    165437,
+    167928,
+    189067,
+    198859,
+    198909,
+    220941,
+    236448,
+    284416,
+    374883,
+    441056,
+    513286,
+    516966,
+    517631,
+    518040,
+    518632,
+    522840,
+    523828,
+    524164,
+    525630,
+    531241,
+    555297,
+    556721,
+    558912,
+    580950,
+    802962,
+    955424,
+    955615,
+    955682,
+    957826,
+    144313670,
+    319204020,
+    387278850,
+    542139482,
+    796452146,
+    827532361,
+    841372881
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5100000,
+   "expanded_space": [
+    5100000,
+    5100999
+   ]
+  },
+  {
+   "type": "",
+   "bodies": [
+    12929,
+    13621,
+    13964,
+    15277,
+    15993,
+    17107,
+    18994,
+    20522,
+    22507,
+    24532,
+    26873,
+    29161,
+    29485,
+    33467,
+    34160,
+    36496,
+    37258,
+    37334,
+    37460,
+    37943,
+    38132,
+    41268,
+    41883,
+    42049,
+    43300,
+    44225,
+    48990,
+    49147,
+    52166,
+    53759,
+    54502,
+    55851,
+    56016,
+    56873,
+    57692,
+    57810,
+    58843,
+    59789,
+    64208,
+    64483,
+    65956,
+    67048,
+    72812,
+    73326,
+    82266,
+    86436,
+    87629,
+    90692,
+    91620,
+    106227,
+    112927,
+    125884,
+    132127,
+    133176,
+    140742,
+    146917,
+    148036,
+    150147,
+    165437,
+    167928,
+    189067,
+    198859,
+    198909,
+    220941,
+    236448,
+    284416,
+    374883,
+    441056,
+    513286,
+    516966,
+    517631,
+    518040,
+    518632,
+    522840,
+    523828,
+    524164,
+    525630,
+    531241,
+    555297,
+    556721,
+    558912,
+    580950,
+    802962,
+    955424,
+    955615,
+    955682,
+    957826,
+    144313670,
+    319204020,
+    387278850,
+    542139482,
+    796452146,
+    827532361,
+    841372881
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5101000,
+   "expanded_space": [
+    5101000,
+    5101999
+   ]
+  },
+  {
+   "type": "",
+   "bodies": [
+    12929,
+    13621,
+    13964,
+    15277,
+    15993,
+    17107,
+    18994,
+    20522,
+    22507,
+    24532,
+    26873,
+    29161,
+    29485,
+    33467,
+    34160,
+    36496,
+    37258,
+    37334,
+    37460,
+    37943,
+    38132,
+    41268,
+    41883,
+    42049,
+    43300,
+    44225,
+    48990,
+    49147,
+    52166,
+    53759,
+    54502,
+    55851,
+    56016,
+    56873,
+    57692,
+    57810,
+    58843,
+    59789,
+    64208,
+    64483,
+    65956,
+    67048,
+    72812,
+    73326,
+    82266,
+    86436,
+    87629,
+    90692,
+    91620,
+    106227,
+    112927,
+    125884,
+    132127,
+    133176,
+    140742,
+    146917,
+    148036,
+    150147,
+    165437,
+    167928,
+    189067,
+    198859,
+    198909,
+    220941,
+    236448,
+    284416,
+    374883,
+    441056,
+    513286,
+    516966,
+    517631,
+    518040,
+    518632,
+    522840,
+    523828,
+    524164,
+    525630,
+    531241,
+    555297,
+    556721,
+    558912,
+    580950,
+    802962,
+    955424,
+    955615,
+    955682,
+    957826,
+    144313670,
+    319204020,
+    387278850,
+    542139482,
+    796452146,
+    827532361,
+    841372881
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5102000,
+   "expanded_space": [
+    5102000,
+    5102999
+   ]
+  },
+  {
+   "type": "",
+   "bodies": [
+    12929,
+    13621,
+    13964,
+    15277,
+    15993,
+    17107,
+    18994,
+    20522,
+    22507,
+    24532,
+    26873,
+    29161,
+    29485,
+    33467,
+    34160,
+    36496,
+    37258,
+    37334,
+    37460,
+    37943,
+    38132,
+    41268,
+    41883,
+    42049,
+    43300,
+    44225,
+    48990,
+    49147,
+    52166,
+    53759,
+    54502,
+    55851,
+    56016,
+    56873,
+    57692,
+    57810,
+    58843,
+    59789,
+    64208,
+    64483,
+    65956,
+    67048,
+    72812,
+    73326,
+    82266,
+    86436,
+    87629,
+    90692,
+    91620,
+    106227,
+    112927,
+    125884,
+    132127,
+    133176,
+    140742,
+    146917,
+    148036,
+    150147,
+    165437,
+    167928,
+    189067,
+    198859,
+    198909,
+    220941,
+    236448,
+    284416,
+    374883,
+    441056,
+    513286,
+    516966,
+    517631,
+    518040,
+    518632,
+    522840,
+    523828,
+    524164,
+    525630,
+    531241,
+    555297,
+    556721,
+    558912,
+    580950,
+    802962,
+    955424,
+    955615,
+    955682,
+    957826,
+    144313670,
+    319204020,
+    387278850,
+    542139482,
+    796452146,
+    827532361,
+    841372881
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5103000,
+   "expanded_space": [
+    5103000,
+    5103999
+   ]
+  },
+  {
+   "type": "AN04B004",
+   "bodies": [
+    88070,
+    114757,
+    800794
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5104000,
+   "expanded_space": [
+    5104000,
+    5104999
+   ]
+  },
+  {
+   "type": "AN04B004",
+   "bodies": [
+    88070,
+    114757,
+    800794
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5105000,
+   "expanded_space": [
+    5105000,
+    5105999
+   ]
+  },
+  {
+   "type": "AN04B004",
+   "bodies": [
+    88070,
+    114757,
+    800794
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5106000,
+   "expanded_space": [
+    5106000,
+    5106999
+   ]
+  },
+  {
+   "type": "AN04B004",
+   "bodies": [
+    88070,
+    114757,
+    800794
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5107000,
+   "expanded_space": [
+    5107000,
+    5107999
+   ]
+  },
+  {
+   "type": "AN05B097",
+   "bodies": [
+    12548,
+    15192,
+    16500,
+    16569,
+    19709,
+    520177,
+    523547
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5108000,
+   "expanded_space": [
+    5108000,
+    5108999
+   ]
+  },
+  {
+   "type": "AN05B097",
+   "bodies": [
+    12548,
+    15192,
+    16500,
+    16569,
+    19709,
+    520177,
+    523547
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5109000,
+   "expanded_space": [
+    5109000,
+    5109999
+   ]
+  },
+  {
+   "type": "AN05B097",
+   "bodies": [
+    12548,
+    15192,
+    16500,
+    16569,
+    19709,
+    520177,
+    523547
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5110000,
+   "expanded_space": [
+    5110000,
+    5110999
+   ]
+  },
+  {
+   "type": "AN05B097",
+   "bodies": [
+    12548,
+    15192,
+    16500,
+    16569,
+    19709,
+    520177,
+    523547
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5111000,
+   "expanded_space": [
+    5111000,
+    5111999
+   ]
+  },
+  {
+   "type": "AN05B103",
+   "bodies": [
+    14527,
+    521152
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5112000,
+   "expanded_space": [
+    5112000,
+    5112999
+   ]
+  },
+  {
+   "type": "AN05B103",
+   "bodies": [
+    14527,
+    521152
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5113000,
+   "expanded_space": [
+    5113000,
+    5113999
+   ]
+  },
+  {
+   "type": "AN05B103",
+   "bodies": [
+    14527,
+    521152
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5114000,
+   "expanded_space": [
+    5114000,
+    5114999
+   ]
+  },
+  {
+   "type": "AN05B103",
+   "bodies": [
+    14527,
+    521152
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5115000,
+   "expanded_space": [
+    5115000,
+    5115999
+   ]
+  },
+  {
+   "type": "AN08B005",
+   "bodies": [
+    80212
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5116000,
+   "expanded_space": [
+    5116000,
+    5116999
+   ]
+  },
+  {
+   "type": "AN08B005",
+   "bodies": [
+    80212
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5117000,
+   "expanded_space": [
+    5117000,
+    5117999
+   ]
+  },
+  {
+   "type": "AN08B005",
+   "bodies": [
+    80212
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5118000,
+   "expanded_space": [
+    5118000,
+    5118999
+   ]
+  },
+  {
+   "type": "AN08B005",
+   "bodies": [
+    80212
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5119000,
+   "expanded_space": [
+    5119000,
+    5119999
+   ]
+  },
+  {
+   "type": "AN08B014",
+   "bodies": [
+    12933,
+    13026
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5120000,
+   "expanded_space": [
+    5120000,
+    5120999
+   ]
+  },
+  {
+   "type": "AN08B014",
+   "bodies": [
+    12933,
+    13026
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5121000,
+   "expanded_space": [
+    5121000,
+    5121999
+   ]
+  },
+  {
+   "type": "AN08B014",
+   "bodies": [
+    12933,
+    13026
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5122000,
+   "expanded_space": [
+    5122000,
+    5122999
+   ]
+  },
+  {
+   "type": "AN08B014",
+   "bodies": [
+    12933,
+    13026
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5123000,
+   "expanded_space": [
+    5123000,
+    5123999
+   ]
+  },
+  {
+   "type": "AN08B050",
+   "bodies": [
+    22115,
+    556847
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5124000,
+   "expanded_space": [
+    5124000,
+    5124999
+   ]
+  },
+  {
+   "type": "AN08B050",
+   "bodies": [
+    22115,
+    556847
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5125000,
+   "expanded_space": [
+    5125000,
+    5125999
+   ]
+  },
+  {
+   "type": "AN08B050",
+   "bodies": [
+    22115,
+    556847
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5126000,
+   "expanded_space": [
+    5126000,
+    5126999
+   ]
+  },
+  {
+   "type": "AN08B050",
+   "bodies": [
+    22115,
+    556847
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5127000,
+   "expanded_space": [
+    5127000,
+    5127999
+   ]
+  },
+  {
+   "type": "AN08B113",
+   "bodies": [
+    166807,
+    170189,
+    170698,
+    215424,
+    275924
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5128000,
+   "expanded_space": [
+    5128000,
+    5128999
+   ]
+  },
+  {
+   "type": "AN08B113",
+   "bodies": [
+    166807,
+    170189,
+    170698,
+    215424,
+    275924
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5129000,
+   "expanded_space": [
+    5129000,
+    5129999
+   ]
+  },
+  {
+   "type": "AN08B113",
+   "bodies": [
+    166807,
+    170189,
+    170698,
+    215424,
+    275924
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5130000,
+   "expanded_space": [
+    5130000,
+    5130999
+   ]
+  },
+  {
+   "type": "AN08B113",
+   "bodies": [
+    166807,
+    170189,
+    170698,
+    215424,
+    275924
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5131000,
+   "expanded_space": [
+    5131000,
+    5131999
+   ]
+  },
+  {
+   "type": "AN09B014",
+   "bodies": [
+    20644,
+    524245
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5132000,
+   "expanded_space": [
+    5132000,
+    5132999
+   ]
+  },
+  {
+   "type": "AN09B014",
+   "bodies": [
+    20644,
+    524245
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5133000,
+   "expanded_space": [
+    5133000,
+    5133999
+   ]
+  },
+  {
+   "type": "AN09B014",
+   "bodies": [
+    20644,
+    524245
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5134000,
+   "expanded_space": [
+    5134000,
+    5134999
+   ]
+  },
+  {
+   "type": "AN09B014",
+   "bodies": [
+    20644,
+    524245
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5135000,
+   "expanded_space": [
+    5135000,
+    5135999
+   ]
+  },
+  {
+   "type": "AN10B009",
+   "bodies": [
+    22499,
+    519660
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5136000,
+   "expanded_space": [
+    5136000,
+    5136999
+   ]
+  },
+  {
+   "type": "AN10B009",
+   "bodies": [
+    22499,
+    519660
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5137000,
+   "expanded_space": [
+    5137000,
+    5137999
+   ]
+  },
+  {
+   "type": "AN10B009",
+   "bodies": [
+    22499,
+    519660
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5138000,
+   "expanded_space": [
+    5138000,
+    5138999
+   ]
+  },
+  {
+   "type": "AN10B009",
+   "bodies": [
+    22499,
+    519660
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5139000,
+   "expanded_space": [
+    5139000,
+    5139999
+   ]
+  },
+  {
+   "type": "AN10B025",
+   "bodies": [
+    50992,
+    55795
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5140000,
+   "expanded_space": [
+    5140000,
+    5140999
+   ]
+  },
+  {
+   "type": "AN10B025",
+   "bodies": [
+    50992,
+    55795
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5141000,
+   "expanded_space": [
+    5141000,
+    5141999
+   ]
+  },
+  {
+   "type": "AN10B025",
+   "bodies": [
+    50992,
+    55795
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5142000,
+   "expanded_space": [
+    5142000,
+    5142999
+   ]
+  },
+  {
+   "type": "AN10B025",
+   "bodies": [
+    50992,
+    55795
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5143000,
+   "expanded_space": [
+    5143000,
+    5143999
+   ]
+  },
+  {
+   "type": "AN17A008",
+   "bodies": [
+    12035,
+    519626
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5144000,
+   "expanded_space": [
+    5144000,
+    5144999
+   ]
+  },
+  {
+   "type": "AN17A008",
+   "bodies": [
+    12035,
+    519626
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5145000,
+   "expanded_space": [
+    5145000,
+    5145999
+   ]
+  },
+  {
+   "type": "AN17A008",
+   "bodies": [
+    12035,
+    519626
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5146000,
+   "expanded_space": [
+    5146000,
+    5146999
+   ]
+  },
+  {
+   "type": "AN17A008",
+   "bodies": [
+    12035,
+    519626
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5147000,
+   "expanded_space": [
+    5147000,
+    5147999
+   ]
+  },
+  {
+   "type": "AN17A012",
+   "bodies": [
+    16202,
+    17452,
+    18153
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5148000,
+   "expanded_space": [
+    5148000,
+    5148999
+   ]
+  },
+  {
+   "type": "AN17A012",
+   "bodies": [
+    16202,
+    17452,
+    18153
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5149000,
+   "expanded_space": [
+    5149000,
+    5149999
+   ]
+  },
+  {
+   "type": "AN17A012",
+   "bodies": [
+    16202,
+    17452,
+    18153
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5150000,
+   "expanded_space": [
+    5150000,
+    5150999
+   ]
+  },
+  {
+   "type": "AN17A012",
+   "bodies": [
+    16202,
+    17452,
+    18153
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5151000,
+   "expanded_space": [
+    5151000,
+    5151999
+   ]
+  },
+  {
+   "type": "AN17A026",
+   "bodies": [
+    13845,
+    14010
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5152000,
+   "expanded_space": [
+    5152000,
+    5152999
+   ]
+  },
+  {
+   "type": "AN17A026",
+   "bodies": [
+    13845,
+    14010
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5153000,
+   "expanded_space": [
+    5153000,
+    5153999
+   ]
+  },
+  {
+   "type": "AN17A026",
+   "bodies": [
+    13845,
+    14010
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5154000,
+   "expanded_space": [
+    5154000,
+    5154999
+   ]
+  },
+  {
+   "type": "AN17A026",
+   "bodies": [
+    13845,
+    14010
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5155000,
+   "expanded_space": [
+    5155000,
+    5155999
+   ]
+  },
+  {
+   "type": "AN27X011",
+   "bodies": [
+    805362
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5156000,
+   "expanded_space": [
+    5156000,
+    5156999
+   ]
+  },
+  {
+   "type": "AN27X011",
+   "bodies": [
+    805362
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5157000,
+   "expanded_space": [
+    5157000,
+    5157999
+   ]
+  },
+  {
+   "type": "AN27X011",
+   "bodies": [
+    805362
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5158000,
+   "expanded_space": [
+    5158000,
+    5158999
+   ]
+  },
+  {
+   "type": "AN27X011",
+   "bodies": [
+    805362
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5159000,
+   "expanded_space": [
+    5159000,
+    5159999
+   ]
+  },
+  {
+   "type": "ANXXX006",
+   "bodies": [
+    22931,
+    522975
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5160000,
+   "expanded_space": [
+    5160000,
+    5160999
+   ]
+  },
+  {
+   "type": "ANXXX006",
+   "bodies": [
+    22931,
+    522975
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5161000,
+   "expanded_space": [
+    5161000,
+    5161999
+   ]
+  },
+  {
+   "type": "ANXXX006",
+   "bodies": [
+    22931,
+    522975
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5162000,
+   "expanded_space": [
+    5162000,
+    5162999
+   ]
+  },
+  {
+   "type": "ANXXX006",
+   "bodies": [
+    22931,
+    522975
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5163000,
+   "expanded_space": [
+    5163000,
+    5163999
+   ]
+  },
+  {
+   "type": "ANXXX037",
+   "bodies": [
+    44917
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5164000,
+   "expanded_space": [
+    5164000,
+    5164999
+   ]
+  },
+  {
+   "type": "ANXXX037",
+   "bodies": [
+    44917
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5165000,
+   "expanded_space": [
+    5165000,
+    5165999
+   ]
+  },
+  {
+   "type": "ANXXX037",
+   "bodies": [
+    44917
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5166000,
+   "expanded_space": [
+    5166000,
+    5166999
+   ]
+  },
+  {
+   "type": "ANXXX037",
+   "bodies": [
+    44917
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5167000,
+   "expanded_space": [
+    5167000,
+    5167999
+   ]
+  },
+  {
+   "type": "ANXXX072",
+   "bodies": [
+    27079
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5168000,
+   "expanded_space": [
+    5168000,
+    5168999
+   ]
+  },
+  {
+   "type": "ANXXX072",
+   "bodies": [
+    27079
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5169000,
+   "expanded_space": [
+    5169000,
+    5169999
+   ]
+  },
+  {
+   "type": "ANXXX072",
+   "bodies": [
+    27079
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5170000,
+   "expanded_space": [
+    5170000,
+    5170999
+   ]
+  },
+  {
+   "type": "ANXXX072",
+   "bodies": [
+    27079
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5171000,
+   "expanded_space": [
+    5171000,
+    5171999
+   ]
+  },
+  {
+   "type": "ANXXX218",
+   "bodies": [
+    16966,
+    17344
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5172000,
+   "expanded_space": [
+    5172000,
+    5172999
+   ]
+  },
+  {
+   "type": "ANXXX218",
+   "bodies": [
+    16966,
+    17344
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5173000,
+   "expanded_space": [
+    5173000,
+    5173999
+   ]
+  },
+  {
+   "type": "ANXXX218",
+   "bodies": [
+    16966,
+    17344
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5174000,
+   "expanded_space": [
+    5174000,
+    5174999
+   ]
+  },
+  {
+   "type": "ANXXX218",
+   "bodies": [
+    16966,
+    17344
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5175000,
+   "expanded_space": [
+    5175000,
+    5175999
+   ]
+  },
+  {
+   "type": "CB2551b",
+   "bodies": [
+    27880,
+    28287,
+    90619,
+    535761
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5176000,
+   "expanded_space": [
+    5176000,
+    5176999
+   ]
+  },
+  {
+   "type": "CB2551b",
+   "bodies": [
+    27880,
+    28287,
+    90619,
+    535761
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5177000,
+   "expanded_space": [
+    5177000,
+    5177999
+   ]
+  },
+  {
+   "type": "CB2551b",
+   "bodies": [
+    27880,
+    28287,
+    90619,
+    535761
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5178000,
+   "expanded_space": [
+    5178000,
+    5178999
+   ]
+  },
+  {
+   "type": "CB2551b",
+   "bodies": [
+    27880,
+    28287,
+    90619,
+    535761
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5179000,
+   "expanded_space": [
+    5179000,
+    5179999
+   ]
+  },
+  {
+   "type": "ENS1",
+   "bodies": [
+    46096,
+    134712,
+    182074,
+    290114,
+    410963,
+    484601
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5180000,
+   "expanded_space": [
+    5180000,
+    5180999
+   ]
+  },
+  {
+   "type": "ENS1",
+   "bodies": [
+    46096,
+    134712,
+    182074,
+    290114,
+    410963,
+    484601
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5181000,
+   "expanded_space": [
+    5181000,
+    5181999
+   ]
+  },
+  {
+   "type": "ENS1",
+   "bodies": [
+    46096,
+    134712,
+    182074,
+    290114,
+    410963,
+    484601
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5182000,
+   "expanded_space": [
+    5182000,
+    5182999
+   ]
+  },
+  {
+   "type": "ENS1",
+   "bodies": [
+    46096,
+    134712,
+    182074,
+    290114,
+    410963,
+    484601
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5183000,
+   "expanded_space": [
+    5183000,
+    5183999
+   ]
+  },
+  {
+   "type": "GNG014",
+   "bodies": [
+    10864,
+    555296
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5184000,
+   "expanded_space": [
+    5184000,
+    5184999
+   ]
+  },
+  {
+   "type": "GNG014",
+   "bodies": [
+    10864,
+    555296
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5185000,
+   "expanded_space": [
+    5185000,
+    5185999
+   ]
+  },
+  {
+   "type": "GNG014",
+   "bodies": [
+    10864,
+    555296
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5186000,
+   "expanded_space": [
+    5186000,
+    5186999
+   ]
+  },
+  {
+   "type": "GNG014",
+   "bodies": [
+    10864,
+    555296
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5187000,
+   "expanded_space": [
+    5187000,
+    5187999
+   ]
+  },
+  {
+   "type": "GNG018",
+   "bodies": [
+    514297,
+    533044
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5188000,
+   "expanded_space": [
+    5188000,
+    5188999
+   ]
+  },
+  {
+   "type": "GNG018",
+   "bodies": [
+    514297,
+    533044
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5189000,
+   "expanded_space": [
+    5189000,
+    5189999
+   ]
+  },
+  {
+   "type": "GNG018",
+   "bodies": [
+    514297,
+    533044
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5190000,
+   "expanded_space": [
+    5190000,
+    5190999
+   ]
+  },
+  {
+   "type": "GNG018",
+   "bodies": [
+    514297,
+    533044
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5191000,
+   "expanded_space": [
+    5191000,
+    5191999
+   ]
+  },
+  {
+   "type": "GNG021",
+   "bodies": [
+    27203,
+    521222
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5192000,
+   "expanded_space": [
+    5192000,
+    5192999
+   ]
+  },
+  {
+   "type": "GNG021",
+   "bodies": [
+    27203,
+    521222
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5193000,
+   "expanded_space": [
+    5193000,
+    5193999
+   ]
+  },
+  {
+   "type": "GNG021",
+   "bodies": [
+    27203,
+    521222
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5194000,
+   "expanded_space": [
+    5194000,
+    5194999
+   ]
+  },
+  {
+   "type": "GNG021",
+   "bodies": [
+    27203,
+    521222
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5195000,
+   "expanded_space": [
+    5195000,
+    5195999
+   ]
+  },
+  {
+   "type": "GNG033",
+   "bodies": [
+    10857,
+    13103
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5196000,
+   "expanded_space": [
+    5196000,
+    5196999
+   ]
+  },
+  {
+   "type": "GNG033",
+   "bodies": [
+    10857,
+    13103
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5197000,
+   "expanded_space": [
+    5197000,
+    5197999
+   ]
+  },
+  {
+   "type": "GNG033",
+   "bodies": [
+    10857,
+    13103
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5198000,
+   "expanded_space": [
+    5198000,
+    5198999
+   ]
+  },
+  {
+   "type": "GNG033",
+   "bodies": [
+    10857,
+    13103
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5199000,
+   "expanded_space": [
+    5199000,
+    5199999
+   ]
+  },
+  {
+   "type": "GNG040",
+   "bodies": [
+    16151,
+    533975
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5200000,
+   "expanded_space": [
+    5200000,
+    5200999
+   ]
+  },
+  {
+   "type": "GNG040",
+   "bodies": [
+    16151,
+    533975
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5201000,
+   "expanded_space": [
+    5201000,
+    5201999
+   ]
+  },
+  {
+   "type": "GNG040",
+   "bodies": [
+    16151,
+    533975
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5202000,
+   "expanded_space": [
+    5202000,
+    5202999
+   ]
+  },
+  {
+   "type": "GNG040",
+   "bodies": [
+    16151,
+    533975
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5203000,
+   "expanded_space": [
+    5203000,
+    5203999
+   ]
+  },
+  {
+   "type": "GNG046",
+   "bodies": [
+    12533,
+    12745
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5204000,
+   "expanded_space": [
+    5204000,
+    5204999
+   ]
+  },
+  {
+   "type": "GNG046",
+   "bodies": [
+    12533,
+    12745
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5205000,
+   "expanded_space": [
+    5205000,
+    5205999
+   ]
+  },
+  {
+   "type": "GNG046",
+   "bodies": [
+    12533,
+    12745
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5206000,
+   "expanded_space": [
+    5206000,
+    5206999
+   ]
+  },
+  {
+   "type": "GNG046",
+   "bodies": [
+    12533,
+    12745
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5207000,
+   "expanded_space": [
+    5207000,
+    5207999
+   ]
+  },
+  {
+   "type": "GNG076",
+   "bodies": [
+    14932
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5208000,
+   "expanded_space": [
+    5208000,
+    5208999
+   ]
+  },
+  {
+   "type": "GNG076",
+   "bodies": [
+    14932
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5209000,
+   "expanded_space": [
+    5209000,
+    5209999
+   ]
+  },
+  {
+   "type": "GNG076",
+   "bodies": [
+    14932
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5210000,
+   "expanded_space": [
+    5210000,
+    5210999
+   ]
+  },
+  {
+   "type": "GNG076",
+   "bodies": [
+    14932
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5211000,
+   "expanded_space": [
+    5211000,
+    5211999
+   ]
+  },
+  {
+   "type": "GNG079",
+   "bodies": [
+    15657,
+    17109
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5212000,
+   "expanded_space": [
+    5212000,
+    5212999
+   ]
+  },
+  {
+   "type": "GNG079",
+   "bodies": [
+    15657,
+    17109
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5213000,
+   "expanded_space": [
+    5213000,
+    5213999
+   ]
+  },
+  {
+   "type": "GNG079",
+   "bodies": [
+    15657,
+    17109
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5214000,
+   "expanded_space": [
+    5214000,
+    5214999
+   ]
+  },
+  {
+   "type": "GNG079",
+   "bodies": [
+    15657,
+    17109
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5215000,
+   "expanded_space": [
+    5215000,
+    5215999
+   ]
+  },
+  {
+   "type": "GNG089",
+   "bodies": [
+    512730
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5216000,
+   "expanded_space": [
+    5216000,
+    5216999
+   ]
+  },
+  {
+   "type": "GNG089",
+   "bodies": [
+    512730
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5217000,
+   "expanded_space": [
+    5217000,
+    5217999
+   ]
+  },
+  {
+   "type": "GNG089",
+   "bodies": [
+    512730
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5218000,
+   "expanded_space": [
+    5218000,
+    5218999
+   ]
+  },
+  {
+   "type": "GNG089",
+   "bodies": [
+    512730
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5219000,
+   "expanded_space": [
+    5219000,
+    5219999
+   ]
+  },
+  {
+   "type": "GNG105",
+   "bodies": [
+    10510,
+    10617
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5220000,
+   "expanded_space": [
+    5220000,
+    5220999
+   ]
+  },
+  {
+   "type": "GNG105",
+   "bodies": [
+    10510,
+    10617
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5221000,
+   "expanded_space": [
+    5221000,
+    5221999
+   ]
+  },
+  {
+   "type": "GNG105",
+   "bodies": [
+    10510,
+    10617
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5222000,
+   "expanded_space": [
+    5222000,
+    5222999
+   ]
+  },
+  {
+   "type": "GNG105",
+   "bodies": [
+    10510,
+    10617
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5223000,
+   "expanded_space": [
+    5223000,
+    5223999
+   ]
+  },
+  {
+   "type": "GNG117",
+   "bodies": [
+    10849,
+    11755
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5224000,
+   "expanded_space": [
+    5224000,
+    5224999
+   ]
+  },
+  {
+   "type": "GNG117",
+   "bodies": [
+    10849,
+    11755
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5225000,
+   "expanded_space": [
+    5225000,
+    5225999
+   ]
+  },
+  {
+   "type": "GNG117",
+   "bodies": [
+    10849,
+    11755
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5226000,
+   "expanded_space": [
+    5226000,
+    5226999
+   ]
+  },
+  {
+   "type": "GNG117",
+   "bodies": [
+    10849,
+    11755
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5227000,
+   "expanded_space": [
+    5227000,
+    5227999
+   ]
+  },
+  {
+   "type": "GNG120",
+   "bodies": [
+    10881,
+    513162
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5228000,
+   "expanded_space": [
+    5228000,
+    5228999
+   ]
+  },
+  {
+   "type": "GNG120",
+   "bodies": [
+    10881,
+    513162
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5229000,
+   "expanded_space": [
+    5229000,
+    5229999
+   ]
+  },
+  {
+   "type": "GNG120",
+   "bodies": [
+    10881,
+    513162
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5230000,
+   "expanded_space": [
+    5230000,
+    5230999
+   ]
+  },
+  {
+   "type": "GNG120",
+   "bodies": [
+    10881,
+    513162
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5231000,
+   "expanded_space": [
+    5231000,
+    5231999
+   ]
+  },
+  {
+   "type": "GNG122",
+   "bodies": [
+    13844,
+    588857
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5232000,
+   "expanded_space": [
+    5232000,
+    5232999
+   ]
+  },
+  {
+   "type": "GNG122",
+   "bodies": [
+    13844,
+    588857
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5233000,
+   "expanded_space": [
+    5233000,
+    5233999
+   ]
+  },
+  {
+   "type": "GNG122",
+   "bodies": [
+    13844,
+    588857
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5234000,
+   "expanded_space": [
+    5234000,
+    5234999
+   ]
+  },
+  {
+   "type": "GNG122",
+   "bodies": [
+    13844,
+    588857
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5235000,
+   "expanded_space": [
+    5235000,
+    5235999
+   ]
+  },
+  {
+   "type": "GNG123",
+   "bodies": [
+    13167,
+    14736
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5236000,
+   "expanded_space": [
+    5236000,
+    5236999
+   ]
+  },
+  {
+   "type": "GNG123",
+   "bodies": [
+    13167,
+    14736
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5237000,
+   "expanded_space": [
+    5237000,
+    5237999
+   ]
+  },
+  {
+   "type": "GNG123",
+   "bodies": [
+    13167,
+    14736
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5238000,
+   "expanded_space": [
+    5238000,
+    5238999
+   ]
+  },
+  {
+   "type": "GNG123",
+   "bodies": [
+    13167,
+    14736
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5239000,
+   "expanded_space": [
+    5239000,
+    5239999
+   ]
+  },
+  {
+   "type": "GNG134",
+   "bodies": [
+    12563,
+    36316
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5240000,
+   "expanded_space": [
+    5240000,
+    5240999
+   ]
+  },
+  {
+   "type": "GNG134",
+   "bodies": [
+    12563,
+    36316
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5241000,
+   "expanded_space": [
+    5241000,
+    5241999
+   ]
+  },
+  {
+   "type": "GNG134",
+   "bodies": [
+    12563,
+    36316
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5242000,
+   "expanded_space": [
+    5242000,
+    5242999
+   ]
+  },
+  {
+   "type": "GNG134",
+   "bodies": [
+    12563,
+    36316
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5243000,
+   "expanded_space": [
+    5243000,
+    5243999
+   ]
+  },
+  {
+   "type": "GNG136",
+   "bodies": [
+    12073,
+    14955
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5244000,
+   "expanded_space": [
+    5244000,
+    5244999
+   ]
+  },
+  {
+   "type": "GNG136",
+   "bodies": [
+    12073,
+    14955
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5245000,
+   "expanded_space": [
+    5245000,
+    5245999
+   ]
+  },
+  {
+   "type": "GNG136",
+   "bodies": [
+    12073,
+    14955
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5246000,
+   "expanded_space": [
+    5246000,
+    5246999
+   ]
+  },
+  {
+   "type": "GNG136",
+   "bodies": [
+    12073,
+    14955
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5247000,
+   "expanded_space": [
+    5247000,
+    5247999
+   ]
+  },
+  {
+   "type": "GNG142",
+   "bodies": [
+    11844,
+    519661
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5248000,
+   "expanded_space": [
+    5248000,
+    5248999
+   ]
+  },
+  {
+   "type": "GNG142",
+   "bodies": [
+    11844,
+    519661
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5249000,
+   "expanded_space": [
+    5249000,
+    5249999
+   ]
+  },
+  {
+   "type": "GNG142",
+   "bodies": [
+    11844,
+    519661
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5250000,
+   "expanded_space": [
+    5250000,
+    5250999
+   ]
+  },
+  {
+   "type": "GNG142",
+   "bodies": [
+    11844,
+    519661
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5251000,
+   "expanded_space": [
+    5251000,
+    5251999
+   ]
+  },
+  {
+   "type": "GNG143",
+   "bodies": [
+    12268,
+    12935
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5252000,
+   "expanded_space": [
+    5252000,
+    5252999
+   ]
+  },
+  {
+   "type": "GNG143",
+   "bodies": [
+    12268,
+    12935
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5253000,
+   "expanded_space": [
+    5253000,
+    5253999
+   ]
+  },
+  {
+   "type": "GNG143",
+   "bodies": [
+    12268,
+    12935
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5254000,
+   "expanded_space": [
+    5254000,
+    5254999
+   ]
+  },
+  {
+   "type": "GNG143",
+   "bodies": [
+    12268,
+    12935
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5255000,
+   "expanded_space": [
+    5255000,
+    5255999
+   ]
+  },
+  {
+   "type": "GNG148",
+   "bodies": [
+    14637,
+    523540
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5256000,
+   "expanded_space": [
+    5256000,
+    5256999
+   ]
+  },
+  {
+   "type": "GNG148",
+   "bodies": [
+    14637,
+    523540
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5257000,
+   "expanded_space": [
+    5257000,
+    5257999
+   ]
+  },
+  {
+   "type": "GNG148",
+   "bodies": [
+    14637,
+    523540
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5258000,
+   "expanded_space": [
+    5258000,
+    5258999
+   ]
+  },
+  {
+   "type": "GNG148",
+   "bodies": [
+    14637,
+    523540
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5259000,
+   "expanded_space": [
+    5259000,
+    5259999
+   ]
+  },
+  {
+   "type": "GNG158",
+   "bodies": [
+    12877,
+    12955
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5260000,
+   "expanded_space": [
+    5260000,
+    5260999
+   ]
+  },
+  {
+   "type": "GNG158",
+   "bodies": [
+    12877,
+    12955
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5261000,
+   "expanded_space": [
+    5261000,
+    5261999
+   ]
+  },
+  {
+   "type": "GNG158",
+   "bodies": [
+    12877,
+    12955
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5262000,
+   "expanded_space": [
+    5262000,
+    5262999
+   ]
+  },
+  {
+   "type": "GNG158",
+   "bodies": [
+    12877,
+    12955
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5263000,
+   "expanded_space": [
+    5263000,
+    5263999
+   ]
+  },
+  {
+   "type": "GNG159",
+   "bodies": [
+    14718,
+    14856
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5264000,
+   "expanded_space": [
+    5264000,
+    5264999
+   ]
+  },
+  {
+   "type": "GNG159",
+   "bodies": [
+    14718,
+    14856
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5265000,
+   "expanded_space": [
+    5265000,
+    5265999
+   ]
+  },
+  {
+   "type": "GNG159",
+   "bodies": [
+    14718,
+    14856
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5266000,
+   "expanded_space": [
+    5266000,
+    5266999
+   ]
+  },
+  {
+   "type": "GNG159",
+   "bodies": [
+    14718,
+    14856
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5267000,
+   "expanded_space": [
+    5267000,
+    5267999
+   ]
+  },
+  {
+   "type": "GNG167",
+   "bodies": [
+    15926,
+    16222
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5268000,
+   "expanded_space": [
+    5268000,
+    5268999
+   ]
+  },
+  {
+   "type": "GNG167",
+   "bodies": [
+    15926,
+    16222
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5269000,
+   "expanded_space": [
+    5269000,
+    5269999
+   ]
+  },
+  {
+   "type": "GNG167",
+   "bodies": [
+    15926,
+    16222
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5270000,
+   "expanded_space": [
+    5270000,
+    5270999
+   ]
+  },
+  {
+   "type": "GNG167",
+   "bodies": [
+    15926,
+    16222
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5271000,
+   "expanded_space": [
+    5271000,
+    5271999
+   ]
+  },
+  {
+   "type": "GNG169",
+   "bodies": [
+    13528,
+    512079
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5272000,
+   "expanded_space": [
+    5272000,
+    5272999
+   ]
+  },
+  {
+   "type": "GNG169",
+   "bodies": [
+    13528,
+    512079
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5273000,
+   "expanded_space": [
+    5273000,
+    5273999
+   ]
+  },
+  {
+   "type": "GNG169",
+   "bodies": [
+    13528,
+    512079
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5274000,
+   "expanded_space": [
+    5274000,
+    5274999
+   ]
+  },
+  {
+   "type": "GNG169",
+   "bodies": [
+    13528,
+    512079
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5275000,
+   "expanded_space": [
+    5275000,
+    5275999
+   ]
+  },
+  {
+   "type": "GNG172",
+   "bodies": [
+    16463,
+    19640
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5276000,
+   "expanded_space": [
+    5276000,
+    5276999
+   ]
+  },
+  {
+   "type": "GNG172",
+   "bodies": [
+    16463,
+    19640
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5277000,
+   "expanded_space": [
+    5277000,
+    5277999
+   ]
+  },
+  {
+   "type": "GNG172",
+   "bodies": [
+    16463,
+    19640
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5278000,
+   "expanded_space": [
+    5278000,
+    5278999
+   ]
+  },
+  {
+   "type": "GNG172",
+   "bodies": [
+    16463,
+    19640
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5279000,
+   "expanded_space": [
+    5279000,
+    5279999
+   ]
+  },
+  {
+   "type": "GNG176",
+   "bodies": [
+    15500,
+    15812
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5280000,
+   "expanded_space": [
+    5280000,
+    5280999
+   ]
+  },
+  {
+   "type": "GNG176",
+   "bodies": [
+    15500,
+    15812
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5281000,
+   "expanded_space": [
+    5281000,
+    5281999
+   ]
+  },
+  {
+   "type": "GNG176",
+   "bodies": [
+    15500,
+    15812
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5282000,
+   "expanded_space": [
+    5282000,
+    5282999
+   ]
+  },
+  {
+   "type": "GNG176",
+   "bodies": [
+    15500,
+    15812
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5283000,
+   "expanded_space": [
+    5283000,
+    5283999
+   ]
+  },
+  {
+   "type": "GNG185",
+   "bodies": [
+    16620,
+    17744
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5284000,
+   "expanded_space": [
+    5284000,
+    5284999
+   ]
+  },
+  {
+   "type": "GNG185",
+   "bodies": [
+    16620,
+    17744
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5285000,
+   "expanded_space": [
+    5285000,
+    5285999
+   ]
+  },
+  {
+   "type": "GNG185",
+   "bodies": [
+    16620,
+    17744
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5286000,
+   "expanded_space": [
+    5286000,
+    5286999
+   ]
+  },
+  {
+   "type": "GNG185",
+   "bodies": [
+    16620,
+    17744
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5287000,
+   "expanded_space": [
+    5287000,
+    5287999
+   ]
+  },
+  {
+   "type": "GNG188",
+   "bodies": [
+    14101,
+    521130
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5288000,
+   "expanded_space": [
+    5288000,
+    5288999
+   ]
+  },
+  {
+   "type": "GNG188",
+   "bodies": [
+    14101,
+    521130
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5289000,
+   "expanded_space": [
+    5289000,
+    5289999
+   ]
+  },
+  {
+   "type": "GNG188",
+   "bodies": [
+    14101,
+    521130
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5290000,
+   "expanded_space": [
+    5290000,
+    5290999
+   ]
+  },
+  {
+   "type": "GNG188",
+   "bodies": [
+    14101,
+    521130
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5291000,
+   "expanded_space": [
+    5291000,
+    5291999
+   ]
+  },
+  {
+   "type": "GNG192",
+   "bodies": [
+    18080,
+    18645
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5292000,
+   "expanded_space": [
+    5292000,
+    5292999
+   ]
+  },
+  {
+   "type": "GNG192",
+   "bodies": [
+    18080,
+    18645
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5293000,
+   "expanded_space": [
+    5293000,
+    5293999
+   ]
+  },
+  {
+   "type": "GNG192",
+   "bodies": [
+    18080,
+    18645
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5294000,
+   "expanded_space": [
+    5294000,
+    5294999
+   ]
+  },
+  {
+   "type": "GNG192",
+   "bodies": [
+    18080,
+    18645
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5295000,
+   "expanded_space": [
+    5295000,
+    5295999
+   ]
+  },
+  {
+   "type": "GNG199",
+   "bodies": [
+    15204,
+    555264
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5296000,
+   "expanded_space": [
+    5296000,
+    5296999
+   ]
+  },
+  {
+   "type": "GNG199",
+   "bodies": [
+    15204,
+    555264
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5297000,
+   "expanded_space": [
+    5297000,
+    5297999
+   ]
+  },
+  {
+   "type": "GNG199",
+   "bodies": [
+    15204,
+    555264
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5298000,
+   "expanded_space": [
+    5298000,
+    5298999
+   ]
+  },
+  {
+   "type": "GNG199",
+   "bodies": [
+    15204,
+    555264
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5299000,
+   "expanded_space": [
+    5299000,
+    5299999
+   ]
+  },
+  {
+   "type": "GNG207",
+   "bodies": [
+    27022,
+    523518
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5300000,
+   "expanded_space": [
+    5300000,
+    5300999
+   ]
+  },
+  {
+   "type": "GNG207",
+   "bodies": [
+    27022,
+    523518
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5301000,
+   "expanded_space": [
+    5301000,
+    5301999
+   ]
+  },
+  {
+   "type": "GNG207",
+   "bodies": [
+    27022,
+    523518
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5302000,
+   "expanded_space": [
+    5302000,
+    5302999
+   ]
+  },
+  {
+   "type": "GNG207",
+   "bodies": [
+    27022,
+    523518
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5303000,
+   "expanded_space": [
+    5303000,
+    5303999
+   ]
+  },
+  {
+   "type": "GNG208",
+   "bodies": [
+    18148,
+    567143
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5304000,
+   "expanded_space": [
+    5304000,
+    5304999
+   ]
+  },
+  {
+   "type": "GNG208",
+   "bodies": [
+    18148,
+    567143
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5305000,
+   "expanded_space": [
+    5305000,
+    5305999
+   ]
+  },
+  {
+   "type": "GNG208",
+   "bodies": [
+    18148,
+    567143
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5306000,
+   "expanded_space": [
+    5306000,
+    5306999
+   ]
+  },
+  {
+   "type": "GNG208",
+   "bodies": [
+    18148,
+    567143
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5307000,
+   "expanded_space": [
+    5307000,
+    5307999
+   ]
+  },
+  {
+   "type": "GNG209",
+   "bodies": [
+    557640
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5308000,
+   "expanded_space": [
+    5308000,
+    5308999
+   ]
+  },
+  {
+   "type": "GNG209",
+   "bodies": [
+    557640
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5309000,
+   "expanded_space": [
+    5309000,
+    5309999
+   ]
+  },
+  {
+   "type": "GNG209",
+   "bodies": [
+    557640
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5310000,
+   "expanded_space": [
+    5310000,
+    5310999
+   ]
+  },
+  {
+   "type": "GNG209",
+   "bodies": [
+    557640
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5311000,
+   "expanded_space": [
+    5311000,
+    5311999
+   ]
+  },
+  {
+   "type": "GNG210",
+   "bodies": [
+    19846,
+    521660
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5312000,
+   "expanded_space": [
+    5312000,
+    5312999
+   ]
+  },
+  {
+   "type": "GNG210",
+   "bodies": [
+    19846,
+    521660
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5313000,
+   "expanded_space": [
+    5313000,
+    5313999
+   ]
+  },
+  {
+   "type": "GNG210",
+   "bodies": [
+    19846,
+    521660
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5314000,
+   "expanded_space": [
+    5314000,
+    5314999
+   ]
+  },
+  {
+   "type": "GNG210",
+   "bodies": [
+    19846,
+    521660
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5315000,
+   "expanded_space": [
+    5315000,
+    5315999
+   ]
+  },
+  {
+   "type": "GNG211",
+   "bodies": [
+    15592
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5316000,
+   "expanded_space": [
+    5316000,
+    5316999
+   ]
+  },
+  {
+   "type": "GNG211",
+   "bodies": [
+    15592
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5317000,
+   "expanded_space": [
+    5317000,
+    5317999
+   ]
+  },
+  {
+   "type": "GNG211",
+   "bodies": [
+    15592
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5318000,
+   "expanded_space": [
+    5318000,
+    5318999
+   ]
+  },
+  {
+   "type": "GNG211",
+   "bodies": [
+    15592
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5319000,
+   "expanded_space": [
+    5319000,
+    5319999
+   ]
+  },
+  {
+   "type": "GNG212",
+   "bodies": [
+    16944,
+    17912
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5320000,
+   "expanded_space": [
+    5320000,
+    5320999
+   ]
+  },
+  {
+   "type": "GNG212",
+   "bodies": [
+    16944,
+    17912
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5321000,
+   "expanded_space": [
+    5321000,
+    5321999
+   ]
+  },
+  {
+   "type": "GNG212",
+   "bodies": [
+    16944,
+    17912
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5322000,
+   "expanded_space": [
+    5322000,
+    5322999
+   ]
+  },
+  {
+   "type": "GNG212",
+   "bodies": [
+    16944,
+    17912
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5323000,
+   "expanded_space": [
+    5323000,
+    5323999
+   ]
+  },
+  {
+   "type": "GNG215",
+   "bodies": [
+    21828,
+    519441
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5324000,
+   "expanded_space": [
+    5324000,
+    5324999
+   ]
+  },
+  {
+   "type": "GNG215",
+   "bodies": [
+    21828,
+    519441
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5325000,
+   "expanded_space": [
+    5325000,
+    5325999
+   ]
+  },
+  {
+   "type": "GNG215",
+   "bodies": [
+    21828,
+    519441
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5326000,
+   "expanded_space": [
+    5326000,
+    5326999
+   ]
+  },
+  {
+   "type": "GNG215",
+   "bodies": [
+    21828,
+    519441
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5327000,
+   "expanded_space": [
+    5327000,
+    5327999
+   ]
+  },
+  {
+   "type": "GNG216",
+   "bodies": [
+    14178,
+    512731
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5328000,
+   "expanded_space": [
+    5328000,
+    5328999
+   ]
+  },
+  {
+   "type": "GNG216",
+   "bodies": [
+    14178,
+    512731
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5329000,
+   "expanded_space": [
+    5329000,
+    5329999
+   ]
+  },
+  {
+   "type": "GNG216",
+   "bodies": [
+    14178,
+    512731
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5330000,
+   "expanded_space": [
+    5330000,
+    5330999
+   ]
+  },
+  {
+   "type": "GNG216",
+   "bodies": [
+    14178,
+    512731
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5331000,
+   "expanded_space": [
+    5331000,
+    5331999
+   ]
+  },
+  {
+   "type": "GNG227",
+   "bodies": [
+    521231,
+    556838
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5332000,
+   "expanded_space": [
+    5332000,
+    5332999
+   ]
+  },
+  {
+   "type": "GNG227",
+   "bodies": [
+    521231,
+    556838
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5333000,
+   "expanded_space": [
+    5333000,
+    5333999
+   ]
+  },
+  {
+   "type": "GNG227",
+   "bodies": [
+    521231,
+    556838
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5334000,
+   "expanded_space": [
+    5334000,
+    5334999
+   ]
+  },
+  {
+   "type": "GNG227",
+   "bodies": [
+    521231,
+    556838
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5335000,
+   "expanded_space": [
+    5335000,
+    5335999
+   ]
+  },
+  {
+   "type": "GNG232",
+   "bodies": [
+    31018,
+    89638
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5336000,
+   "expanded_space": [
+    5336000,
+    5336999
+   ]
+  },
+  {
+   "type": "GNG232",
+   "bodies": [
+    31018,
+    89638
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5337000,
+   "expanded_space": [
+    5337000,
+    5337999
+   ]
+  },
+  {
+   "type": "GNG232",
+   "bodies": [
+    31018,
+    89638
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5338000,
+   "expanded_space": [
+    5338000,
+    5338999
+   ]
+  },
+  {
+   "type": "GNG232",
+   "bodies": [
+    31018,
+    89638
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5339000,
+   "expanded_space": [
+    5339000,
+    5339999
+   ]
+  },
+  {
+   "type": "GNG234",
+   "bodies": [
+    14891,
+    16142
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5340000,
+   "expanded_space": [
+    5340000,
+    5340999
+   ]
+  },
+  {
+   "type": "GNG234",
+   "bodies": [
+    14891,
+    16142
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5341000,
+   "expanded_space": [
+    5341000,
+    5341999
+   ]
+  },
+  {
+   "type": "GNG234",
+   "bodies": [
+    14891,
+    16142
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5342000,
+   "expanded_space": [
+    5342000,
+    5342999
+   ]
+  },
+  {
+   "type": "GNG234",
+   "bodies": [
+    14891,
+    16142
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5343000,
+   "expanded_space": [
+    5343000,
+    5343999
+   ]
+  },
+  {
+   "type": "GNG236",
+   "bodies": [
+    11429,
+    16502
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5344000,
+   "expanded_space": [
+    5344000,
+    5344999
+   ]
+  },
+  {
+   "type": "GNG236",
+   "bodies": [
+    11429,
+    16502
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5345000,
+   "expanded_space": [
+    5345000,
+    5345999
+   ]
+  },
+  {
+   "type": "GNG236",
+   "bodies": [
+    11429,
+    16502
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5346000,
+   "expanded_space": [
+    5346000,
+    5346999
+   ]
+  },
+  {
+   "type": "GNG236",
+   "bodies": [
+    11429,
+    16502
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5347000,
+   "expanded_space": [
+    5347000,
+    5347999
+   ]
+  },
+  {
+   "type": "GNG237",
+   "bodies": [
+    19874,
+    20839
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5348000,
+   "expanded_space": [
+    5348000,
+    5348999
+   ]
+  },
+  {
+   "type": "GNG237",
+   "bodies": [
+    19874,
+    20839
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5349000,
+   "expanded_space": [
+    5349000,
+    5349999
+   ]
+  },
+  {
+   "type": "GNG237",
+   "bodies": [
+    19874,
+    20839
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5350000,
+   "expanded_space": [
+    5350000,
+    5350999
+   ]
+  },
+  {
+   "type": "GNG237",
+   "bodies": [
+    19874,
+    20839
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5351000,
+   "expanded_space": [
+    5351000,
+    5351999
+   ]
+  },
+  {
+   "type": "GNG243",
+   "bodies": [
+    64414,
+    524800
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5352000,
+   "expanded_space": [
+    5352000,
+    5352999
+   ]
+  },
+  {
+   "type": "GNG243",
+   "bodies": [
+    64414,
+    524800
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5353000,
+   "expanded_space": [
+    5353000,
+    5353999
+   ]
+  },
+  {
+   "type": "GNG243",
+   "bodies": [
+    64414,
+    524800
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5354000,
+   "expanded_space": [
+    5354000,
+    5354999
+   ]
+  },
+  {
+   "type": "GNG243",
+   "bodies": [
+    64414,
+    524800
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5355000,
+   "expanded_space": [
+    5355000,
+    5355999
+   ]
+  },
+  {
+   "type": "GNG247",
+   "bodies": [
+    20595,
+    81151
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5356000,
+   "expanded_space": [
+    5356000,
+    5356999
+   ]
+  },
+  {
+   "type": "GNG247",
+   "bodies": [
+    20595,
+    81151
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5357000,
+   "expanded_space": [
+    5357000,
+    5357999
+   ]
+  },
+  {
+   "type": "GNG247",
+   "bodies": [
+    20595,
+    81151
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5358000,
+   "expanded_space": [
+    5358000,
+    5358999
+   ]
+  },
+  {
+   "type": "GNG247",
+   "bodies": [
+    20595,
+    81151
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5359000,
+   "expanded_space": [
+    5359000,
+    5359999
+   ]
+  },
+  {
+   "type": "GNG252",
+   "bodies": [
+    16945
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5360000,
+   "expanded_space": [
+    5360000,
+    5360999
+   ]
+  },
+  {
+   "type": "GNG252",
+   "bodies": [
+    16945
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5361000,
+   "expanded_space": [
+    5361000,
+    5361999
+   ]
+  },
+  {
+   "type": "GNG252",
+   "bodies": [
+    16945
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5362000,
+   "expanded_space": [
+    5362000,
+    5362999
+   ]
+  },
+  {
+   "type": "GNG252",
+   "bodies": [
+    16945
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5363000,
+   "expanded_space": [
+    5363000,
+    5363999
+   ]
+  },
+  {
+   "type": "GNG259",
+   "bodies": [
+    16290,
+    16314
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5364000,
+   "expanded_space": [
+    5364000,
+    5364999
+   ]
+  },
+  {
+   "type": "GNG259",
+   "bodies": [
+    16290,
+    16314
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5365000,
+   "expanded_space": [
+    5365000,
+    5365999
+   ]
+  },
+  {
+   "type": "GNG259",
+   "bodies": [
+    16290,
+    16314
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5366000,
+   "expanded_space": [
+    5366000,
+    5366999
+   ]
+  },
+  {
+   "type": "GNG259",
+   "bodies": [
+    16290,
+    16314
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5367000,
+   "expanded_space": [
+    5367000,
+    5367999
+   ]
+  },
+  {
+   "type": "GNG293",
+   "bodies": [
+    228797,
+    513487
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5368000,
+   "expanded_space": [
+    5368000,
+    5368999
+   ]
+  },
+  {
+   "type": "GNG293",
+   "bodies": [
+    228797,
+    513487
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5369000,
+   "expanded_space": [
+    5369000,
+    5369999
+   ]
+  },
+  {
+   "type": "GNG293",
+   "bodies": [
+    228797,
+    513487
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5370000,
+   "expanded_space": [
+    5370000,
+    5370999
+   ]
+  },
+  {
+   "type": "GNG293",
+   "bodies": [
+    228797,
+    513487
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5371000,
+   "expanded_space": [
+    5371000,
+    5371999
+   ]
+  },
+  {
+   "type": "GNG316",
+   "bodies": [
+    12123,
+    13004
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5372000,
+   "expanded_space": [
+    5372000,
+    5372999
+   ]
+  },
+  {
+   "type": "GNG316",
+   "bodies": [
+    12123,
+    13004
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5373000,
+   "expanded_space": [
+    5373000,
+    5373999
+   ]
+  },
+  {
+   "type": "GNG316",
+   "bodies": [
+    12123,
+    13004
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5374000,
+   "expanded_space": [
+    5374000,
+    5374999
+   ]
+  },
+  {
+   "type": "GNG316",
+   "bodies": [
+    12123,
+    13004
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5375000,
+   "expanded_space": [
+    5375000,
+    5375999
+   ]
+  },
+  {
+   "type": "GNG353",
+   "bodies": [
+    24850,
+    558040
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5376000,
+   "expanded_space": [
+    5376000,
+    5376999
+   ]
+  },
+  {
+   "type": "GNG353",
+   "bodies": [
+    24850,
+    558040
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5377000,
+   "expanded_space": [
+    5377000,
+    5377999
+   ]
+  },
+  {
+   "type": "GNG353",
+   "bodies": [
+    24850,
+    558040
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5378000,
+   "expanded_space": [
+    5378000,
+    5378999
+   ]
+  },
+  {
+   "type": "GNG353",
+   "bodies": [
+    24850,
+    558040
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5379000,
+   "expanded_space": [
+    5379000,
+    5379999
+   ]
+  },
+  {
+   "type": "GNG359",
+   "bodies": [
+    41149,
+    44512
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5380000,
+   "expanded_space": [
+    5380000,
+    5380999
+   ]
+  },
+  {
+   "type": "GNG359",
+   "bodies": [
+    41149,
+    44512
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5381000,
+   "expanded_space": [
+    5381000,
+    5381999
+   ]
+  },
+  {
+   "type": "GNG359",
+   "bodies": [
+    41149,
+    44512
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5382000,
+   "expanded_space": [
+    5382000,
+    5382999
+   ]
+  },
+  {
+   "type": "GNG359",
+   "bodies": [
+    41149,
+    44512
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5383000,
+   "expanded_space": [
+    5383000,
+    5383999
+   ]
+  },
+  {
+   "type": "GNG360",
+   "bodies": [
+    44196,
+    514644
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5384000,
+   "expanded_space": [
+    5384000,
+    5384999
+   ]
+  },
+  {
+   "type": "GNG360",
+   "bodies": [
+    44196,
+    514644
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5385000,
+   "expanded_space": [
+    5385000,
+    5385999
+   ]
+  },
+  {
+   "type": "GNG360",
+   "bodies": [
+    44196,
+    514644
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5386000,
+   "expanded_space": [
+    5386000,
+    5386999
+   ]
+  },
+  {
+   "type": "GNG360",
+   "bodies": [
+    44196,
+    514644
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5387000,
+   "expanded_space": [
+    5387000,
+    5387999
+   ]
+  },
+  {
+   "type": "GNG367_a",
+   "bodies": [
+    75004,
+    77806
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5388000,
+   "expanded_space": [
+    5388000,
+    5388999
+   ]
+  },
+  {
+   "type": "GNG367_a",
+   "bodies": [
+    75004,
+    77806
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5389000,
+   "expanded_space": [
+    5389000,
+    5389999
+   ]
+  },
+  {
+   "type": "GNG367_a",
+   "bodies": [
+    75004,
+    77806
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5390000,
+   "expanded_space": [
+    5390000,
+    5390999
+   ]
+  },
+  {
+   "type": "GNG367_a",
+   "bodies": [
+    75004,
+    77806
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5391000,
+   "expanded_space": [
+    5391000,
+    5391999
+   ]
+  },
+  {
+   "type": "GNG369",
+   "bodies": [
+    57351,
+    60092,
+    120356
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5392000,
+   "expanded_space": [
+    5392000,
+    5392999
+   ]
+  },
+  {
+   "type": "GNG369",
+   "bodies": [
+    57351,
+    60092,
+    120356
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5393000,
+   "expanded_space": [
+    5393000,
+    5393999
+   ]
+  },
+  {
+   "type": "GNG369",
+   "bodies": [
+    57351,
+    60092,
+    120356
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5394000,
+   "expanded_space": [
+    5394000,
+    5394999
+   ]
+  },
+  {
+   "type": "GNG369",
+   "bodies": [
+    57351,
+    60092,
+    120356
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5395000,
+   "expanded_space": [
+    5395000,
+    5395999
+   ]
+  },
+  {
+   "type": "GNG370",
+   "bodies": [
+    47233,
+    66802
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5396000,
+   "expanded_space": [
+    5396000,
+    5396999
+   ]
+  },
+  {
+   "type": "GNG370",
+   "bodies": [
+    47233,
+    66802
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5397000,
+   "expanded_space": [
+    5397000,
+    5397999
+   ]
+  },
+  {
+   "type": "GNG370",
+   "bodies": [
+    47233,
+    66802
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5398000,
+   "expanded_space": [
+    5398000,
+    5398999
+   ]
+  },
+  {
+   "type": "GNG370",
+   "bodies": [
+    47233,
+    66802
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5399000,
+   "expanded_space": [
+    5399000,
+    5399999
+   ]
+  },
+  {
+   "type": "GNG381",
+   "bodies": [
+    146999,
+    516872,
+    543994,
+    568004
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5400000,
+   "expanded_space": [
+    5400000,
+    5400999
+   ]
+  },
+  {
+   "type": "GNG381",
+   "bodies": [
+    146999,
+    516872,
+    543994,
+    568004
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5401000,
+   "expanded_space": [
+    5401000,
+    5401999
+   ]
+  },
+  {
+   "type": "GNG381",
+   "bodies": [
+    146999,
+    516872,
+    543994,
+    568004
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5402000,
+   "expanded_space": [
+    5402000,
+    5402999
+   ]
+  },
+  {
+   "type": "GNG381",
+   "bodies": [
+    146999,
+    516872,
+    543994,
+    568004
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5403000,
+   "expanded_space": [
+    5403000,
+    5403999
+   ]
+  },
+  {
+   "type": "GNG390",
+   "bodies": [
+    17304,
+    517131
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5404000,
+   "expanded_space": [
+    5404000,
+    5404999
+   ]
+  },
+  {
+   "type": "GNG390",
+   "bodies": [
+    17304,
+    517131
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5405000,
+   "expanded_space": [
+    5405000,
+    5405999
+   ]
+  },
+  {
+   "type": "GNG390",
+   "bodies": [
+    17304,
+    517131
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5406000,
+   "expanded_space": [
+    5406000,
+    5406999
+   ]
+  },
+  {
+   "type": "GNG390",
+   "bodies": [
+    17304,
+    517131
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5407000,
+   "expanded_space": [
+    5407000,
+    5407999
+   ]
+  },
+  {
+   "type": "GNG423",
+   "bodies": [
+    11234,
+    12906
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5408000,
+   "expanded_space": [
+    5408000,
+    5408999
+   ]
+  },
+  {
+   "type": "GNG423",
+   "bodies": [
+    11234,
+    12906
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5409000,
+   "expanded_space": [
+    5409000,
+    5409999
+   ]
+  },
+  {
+   "type": "GNG423",
+   "bodies": [
+    11234,
+    12906
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5410000,
+   "expanded_space": [
+    5410000,
+    5410999
+   ]
+  },
+  {
+   "type": "GNG423",
+   "bodies": [
+    11234,
+    12906
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5411000,
+   "expanded_space": [
+    5411000,
+    5411999
+   ]
+  },
+  {
+   "type": "GNG439",
+   "bodies": [
+    41616,
+    65428,
+    73389,
+    133885
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5412000,
+   "expanded_space": [
+    5412000,
+    5412999
+   ]
+  },
+  {
+   "type": "GNG439",
+   "bodies": [
+    41616,
+    65428,
+    73389,
+    133885
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5413000,
+   "expanded_space": [
+    5413000,
+    5413999
+   ]
+  },
+  {
+   "type": "GNG439",
+   "bodies": [
+    41616,
+    65428,
+    73389,
+    133885
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5414000,
+   "expanded_space": [
+    5414000,
+    5414999
+   ]
+  },
+  {
+   "type": "GNG439",
+   "bodies": [
+    41616,
+    65428,
+    73389,
+    133885
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5415000,
+   "expanded_space": [
+    5415000,
+    5415999
+   ]
+  },
+  {
+   "type": "GNG450",
+   "bodies": [
+    36082
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5416000,
+   "expanded_space": [
+    5416000,
+    5416999
+   ]
+  },
+  {
+   "type": "GNG450",
+   "bodies": [
+    36082
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5417000,
+   "expanded_space": [
+    5417000,
+    5417999
+   ]
+  },
+  {
+   "type": "GNG450",
+   "bodies": [
+    36082
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5418000,
+   "expanded_space": [
+    5418000,
+    5418999
+   ]
+  },
+  {
+   "type": "GNG450",
+   "bodies": [
+    36082
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5419000,
+   "expanded_space": [
+    5419000,
+    5419999
+   ]
+  },
+  {
+   "type": "GNG456",
+   "bodies": [
+    16778,
+    17236
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5420000,
+   "expanded_space": [
+    5420000,
+    5420999
+   ]
+  },
+  {
+   "type": "GNG456",
+   "bodies": [
+    16778,
+    17236
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5421000,
+   "expanded_space": [
+    5421000,
+    5421999
+   ]
+  },
+  {
+   "type": "GNG456",
+   "bodies": [
+    16778,
+    17236
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5422000,
+   "expanded_space": [
+    5422000,
+    5422999
+   ]
+  },
+  {
+   "type": "GNG456",
+   "bodies": [
+    16778,
+    17236
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5423000,
+   "expanded_space": [
+    5423000,
+    5423999
+   ]
+  },
+  {
+   "type": "GNG457",
+   "bodies": [
+    32461,
+    37111
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5424000,
+   "expanded_space": [
+    5424000,
+    5424999
+   ]
+  },
+  {
+   "type": "GNG457",
+   "bodies": [
+    32461,
+    37111
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5425000,
+   "expanded_space": [
+    5425000,
+    5425999
+   ]
+  },
+  {
+   "type": "GNG457",
+   "bodies": [
+    32461,
+    37111
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5426000,
+   "expanded_space": [
+    5426000,
+    5426999
+   ]
+  },
+  {
+   "type": "GNG457",
+   "bodies": [
+    32461,
+    37111
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5427000,
+   "expanded_space": [
+    5427000,
+    5427999
+   ]
+  },
+  {
+   "type": "GNG463",
+   "bodies": [
+    516890,
+    524613
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5428000,
+   "expanded_space": [
+    5428000,
+    5428999
+   ]
+  },
+  {
+   "type": "GNG463",
+   "bodies": [
+    516890,
+    524613
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5429000,
+   "expanded_space": [
+    5429000,
+    5429999
+   ]
+  },
+  {
+   "type": "GNG463",
+   "bodies": [
+    516890,
+    524613
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5430000,
+   "expanded_space": [
+    5430000,
+    5430999
+   ]
+  },
+  {
+   "type": "GNG463",
+   "bodies": [
+    516890,
+    524613
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5431000,
+   "expanded_space": [
+    5431000,
+    5431999
+   ]
+  },
+  {
+   "type": "GNG472",
+   "bodies": [
+    46013,
+    524254
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5432000,
+   "expanded_space": [
+    5432000,
+    5432999
+   ]
+  },
+  {
+   "type": "GNG472",
+   "bodies": [
+    46013,
+    524254
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5433000,
+   "expanded_space": [
+    5433000,
+    5433999
+   ]
+  },
+  {
+   "type": "GNG472",
+   "bodies": [
+    46013,
+    524254
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5434000,
+   "expanded_space": [
+    5434000,
+    5434999
+   ]
+  },
+  {
+   "type": "GNG472",
+   "bodies": [
+    46013,
+    524254
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5435000,
+   "expanded_space": [
+    5435000,
+    5435999
+   ]
+  },
+  {
+   "type": "GNG474",
+   "bodies": [
+    10651,
+    12576,
+    15805,
+    555266
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5436000,
+   "expanded_space": [
+    5436000,
+    5436999
+   ]
+  },
+  {
+   "type": "GNG474",
+   "bodies": [
+    10651,
+    12576,
+    15805,
+    555266
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5437000,
+   "expanded_space": [
+    5437000,
+    5437999
+   ]
+  },
+  {
+   "type": "GNG474",
+   "bodies": [
+    10651,
+    12576,
+    15805,
+    555266
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5438000,
+   "expanded_space": [
+    5438000,
+    5438999
+   ]
+  },
+  {
+   "type": "GNG474",
+   "bodies": [
+    10651,
+    12576,
+    15805,
+    555266
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5439000,
+   "expanded_space": [
+    5439000,
+    5439999
+   ]
+  },
+  {
+   "type": "GNG494",
+   "bodies": [
+    10806,
+    396599
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5440000,
+   "expanded_space": [
+    5440000,
+    5440999
+   ]
+  },
+  {
+   "type": "GNG494",
+   "bodies": [
+    10806,
+    396599
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5441000,
+   "expanded_space": [
+    5441000,
+    5441999
+   ]
+  },
+  {
+   "type": "GNG494",
+   "bodies": [
+    10806,
+    396599
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5442000,
+   "expanded_space": [
+    5442000,
+    5442999
+   ]
+  },
+  {
+   "type": "GNG494",
+   "bodies": [
+    10806,
+    396599
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5443000,
+   "expanded_space": [
+    5443000,
+    5443999
+   ]
+  },
+  {
+   "type": "GNG513",
+   "bodies": [
+    36216,
+    555295
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5444000,
+   "expanded_space": [
+    5444000,
+    5444999
+   ]
+  },
+  {
+   "type": "GNG513",
+   "bodies": [
+    36216,
+    555295
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5445000,
+   "expanded_space": [
+    5445000,
+    5445999
+   ]
+  },
+  {
+   "type": "GNG513",
+   "bodies": [
+    36216,
+    555295
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5446000,
+   "expanded_space": [
+    5446000,
+    5446999
+   ]
+  },
+  {
+   "type": "GNG513",
+   "bodies": [
+    36216,
+    555295
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5447000,
+   "expanded_space": [
+    5447000,
+    5447999
+   ]
+  },
+  {
+   "type": "GNG537",
+   "bodies": [
+    514035,
+    514967
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5448000,
+   "expanded_space": [
+    5448000,
+    5448999
+   ]
+  },
+  {
+   "type": "GNG537",
+   "bodies": [
+    514035,
+    514967
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5449000,
+   "expanded_space": [
+    5449000,
+    5449999
+   ]
+  },
+  {
+   "type": "GNG537",
+   "bodies": [
+    514035,
+    514967
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5450000,
+   "expanded_space": [
+    5450000,
+    5450999
+   ]
+  },
+  {
+   "type": "GNG537",
+   "bodies": [
+    514035,
+    514967
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5451000,
+   "expanded_space": [
+    5451000,
+    5451999
+   ]
+  },
+  {
+   "type": "GNG538",
+   "bodies": [
+    530560,
+    556717
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5452000,
+   "expanded_space": [
+    5452000,
+    5452999
+   ]
+  },
+  {
+   "type": "GNG538",
+   "bodies": [
+    530560,
+    556717
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5453000,
+   "expanded_space": [
+    5453000,
+    5453999
+   ]
+  },
+  {
+   "type": "GNG538",
+   "bodies": [
+    530560,
+    556717
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5454000,
+   "expanded_space": [
+    5454000,
+    5454999
+   ]
+  },
+  {
+   "type": "GNG538",
+   "bodies": [
+    530560,
+    556717
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5455000,
+   "expanded_space": [
+    5455000,
+    5455999
+   ]
+  },
+  {
+   "type": "GNG568",
+   "bodies": [
+    513411,
+    514753
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5456000,
+   "expanded_space": [
+    5456000,
+    5456999
+   ]
+  },
+  {
+   "type": "GNG568",
+   "bodies": [
+    513411,
+    514753
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5457000,
+   "expanded_space": [
+    5457000,
+    5457999
+   ]
+  },
+  {
+   "type": "GNG568",
+   "bodies": [
+    513411,
+    514753
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5458000,
+   "expanded_space": [
+    5458000,
+    5458999
+   ]
+  },
+  {
+   "type": "GNG568",
+   "bodies": [
+    513411,
+    514753
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5459000,
+   "expanded_space": [
+    5459000,
+    5459999
+   ]
+  },
+  {
+   "type": "GNG583",
+   "bodies": [
+    11645
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5460000,
+   "expanded_space": [
+    5460000,
+    5460999
+   ]
+  },
+  {
+   "type": "GNG583",
+   "bodies": [
+    11645
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5461000,
+   "expanded_space": [
+    5461000,
+    5461999
+   ]
+  },
+  {
+   "type": "GNG583",
+   "bodies": [
+    11645
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5462000,
+   "expanded_space": [
+    5462000,
+    5462999
+   ]
+  },
+  {
+   "type": "GNG583",
+   "bodies": [
+    11645
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5463000,
+   "expanded_space": [
+    5463000,
+    5463999
+   ]
+  },
+  {
+   "type": "GNG585",
+   "bodies": [
+    10961,
+    13611
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5464000,
+   "expanded_space": [
+    5464000,
+    5464999
+   ]
+  },
+  {
+   "type": "GNG585",
+   "bodies": [
+    10961,
+    13611
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5465000,
+   "expanded_space": [
+    5465000,
+    5465999
+   ]
+  },
+  {
+   "type": "GNG585",
+   "bodies": [
+    10961,
+    13611
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5466000,
+   "expanded_space": [
+    5466000,
+    5466999
+   ]
+  },
+  {
+   "type": "GNG585",
+   "bodies": [
+    10961,
+    13611
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5467000,
+   "expanded_space": [
+    5467000,
+    5467999
+   ]
+  },
+  {
+   "type": "GNG593",
+   "bodies": [
+    14611,
+    41640
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5468000,
+   "expanded_space": [
+    5468000,
+    5468999
+   ]
+  },
+  {
+   "type": "GNG593",
+   "bodies": [
+    14611,
+    41640
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5469000,
+   "expanded_space": [
+    5469000,
+    5469999
+   ]
+  },
+  {
+   "type": "GNG593",
+   "bodies": [
+    14611,
+    41640
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5470000,
+   "expanded_space": [
+    5470000,
+    5470999
+   ]
+  },
+  {
+   "type": "GNG593",
+   "bodies": [
+    14611,
+    41640
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5471000,
+   "expanded_space": [
+    5471000,
+    5471999
+   ]
+  },
+  {
+   "type": "GNG669",
+   "bodies": [
+    35203,
+    39338
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5472000,
+   "expanded_space": [
+    5472000,
+    5472999
+   ]
+  },
+  {
+   "type": "GNG669",
+   "bodies": [
+    35203,
+    39338
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5473000,
+   "expanded_space": [
+    5473000,
+    5473999
+   ]
+  },
+  {
+   "type": "GNG669",
+   "bodies": [
+    35203,
+    39338
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5474000,
+   "expanded_space": [
+    5474000,
+    5474999
+   ]
+  },
+  {
+   "type": "GNG669",
+   "bodies": [
+    35203,
+    39338
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5475000,
+   "expanded_space": [
+    5475000,
+    5475999
+   ]
+  },
+  {
+   "type": "LHPV11a1",
+   "bodies": [
+    61790,
+    106902,
+    513157,
+    520623
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5476000,
+   "expanded_space": [
+    5476000,
+    5476999
+   ]
+  },
+  {
+   "type": "LHPV11a1",
+   "bodies": [
+    61790,
+    106902,
+    513157,
+    520623
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5477000,
+   "expanded_space": [
+    5477000,
+    5477999
+   ]
+  },
+  {
+   "type": "LHPV11a1",
+   "bodies": [
+    61790,
+    106902,
+    513157,
+    520623
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5478000,
+   "expanded_space": [
+    5478000,
+    5478999
+   ]
+  },
+  {
+   "type": "LHPV11a1",
+   "bodies": [
+    61790,
+    106902,
+    513157,
+    520623
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5479000,
+   "expanded_space": [
+    5479000,
+    5479999
+   ]
+  },
+  {
+   "type": "SCL001m",
+   "bodies": [
+    18654,
+    19704,
+    20383
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5480000,
+   "expanded_space": [
+    5480000,
+    5480999
+   ]
+  },
+  {
+   "type": "SCL001m",
+   "bodies": [
+    18654,
+    19704,
+    20383
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5481000,
+   "expanded_space": [
+    5481000,
+    5481999
+   ]
+  },
+  {
+   "type": "SCL001m",
+   "bodies": [
+    18654,
+    19704,
+    20383
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5482000,
+   "expanded_space": [
+    5482000,
+    5482999
+   ]
+  },
+  {
+   "type": "SCL001m",
+   "bodies": [
+    18654,
+    19704,
+    20383
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5483000,
+   "expanded_space": [
+    5483000,
+    5483999
+   ]
+  },
+  {
+   "type": "SMP603",
+   "bodies": [
+    81557,
+    531866
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5484000,
+   "expanded_space": [
+    5484000,
+    5484999
+   ]
+  },
+  {
+   "type": "SMP603",
+   "bodies": [
+    81557,
+    531866
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5485000,
+   "expanded_space": [
+    5485000,
+    5485999
+   ]
+  },
+  {
+   "type": "SMP603",
+   "bodies": [
+    81557,
+    531866
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5486000,
+   "expanded_space": [
+    5486000,
+    5486999
+   ]
+  },
+  {
+   "type": "SMP603",
+   "bodies": [
+    81557,
+    531866
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5487000,
+   "expanded_space": [
+    5487000,
+    5487999
+   ]
+  },
+  {
+   "type": "VES088",
+   "bodies": [
+    11413,
+    12988
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 0,
+   "seed_base": 5488000,
+   "expanded_space": [
+    5488000,
+    5488999
+   ]
+  },
+  {
+   "type": "VES088",
+   "bodies": [
+    11413,
+    12988
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 1,
+   "seed_base": 5489000,
+   "expanded_space": [
+    5489000,
+    5489999
+   ]
+  },
+  {
+   "type": "VES088",
+   "bodies": [
+    11413,
+    12988
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 2,
+   "seed_base": 5490000,
+   "expanded_space": [
+    5490000,
+    5490999
+   ]
+  },
+  {
+   "type": "VES088",
+   "bodies": [
+    11413,
+    12988
+   ],
+   "dose": 20,
+   "drive_config": "incumbent",
+   "rep": 3,
+   "seed_base": 5491000,
+   "expanded_space": [
+    5491000,
+    5491999
+   ]
+  }
+ ],
+ "prior_seed_spaces": {
+  "ICA-M1-1 Phase B (launch manifest, expanded)": [
+   3400000,
+   3420000
+  ],
+  "P7B acq/l6b/l4b": [
+   2400000,
+   2699999
+  ],
+  "P7B screen": [
+   2200000,
+   2299999
+  ],
+  "dev/confirm/P6/P7": [
+   3000000,
+   3220000
+  ],
+  "fly.acquire default": [
+   3300000,
+   3300099
+  ],
+  "wp4 internal": [
+   31500,
+   38199
+  ]
+ },
+ "whole_space_collision_check": {
+  "method": "Every seed in every expanded space is claimed in one registry, together with every prior seed space. A seed claimed twice is a collision. An overlap BETWEEN two HISTORICAL spaces is recorded as a fact about the past; a collision involving a NEW DEV or VAL space is a package defect and is fatal.",
+  "total_seeds_claimed": 1070802,
+  "collisions": [],
+  "disjoint": true,
+  "historical_overlaps": [],
+  "historical_overlap_count": 0
+ },
+ "no_outcome_dependent_selection": "The allocation is a pure function of the frozen cell list and the frozen candidate order. It cannot be changed after outcomes are observed, because it does not depend on any outcome."
+}

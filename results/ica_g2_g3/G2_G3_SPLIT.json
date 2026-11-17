@@ -1,0 +1,2420 @@
+{
+ "schema_version": 1,
+ "protocol_id": "ICA-G2-G3",
+ "status": "GENERATED -- NOT FROZEN, NOT AUTHORIZED, NOT EXECUTED",
+ "specification": {
+  "g2": "docs/SIR_G2_G3_G2_PROTOCOL_SPECIFICATION.md",
+  "g3": "docs/SIR_G2_G3_G3_PROTOCOL_SPECIFICATION.md",
+  "expectations": "docs/SIR_G2_G3_PRE_EXECUTION_EXPECTATION_REGISTER.md"
+ },
+ "snapshot": {
+  "run": "run-007",
+  "connectivity_matrix_sha256": "48d01c780b07d3dd8d5bc6e8d86cc8bd224d82e74cd026ec42e286aef639dfc1",
+  "connectivity_nodes_sha256": "0728061da5c3f889ff1d40379b14652742b505af1269f872e55e0eca963f700e",
+  "pristine_weight_hash": "384406e9278ae0c0"
+ },
+ "dev": {
+  "rationale": "The four cues whose acquisition outcomes are already measured and already inspected. DEV exists only to screen candidate predictors and fit thresholds.",
+  "cues": [
+   {
+    "cue": "L_A",
+    "type": "GNG521",
+    "bodies": [
+     15957,
+     16327
+    ],
+    "outcome": "ACQUIRED",
+    "values": {
+     "P-1": 96.0,
+     "P-2": 3.0,
+     "P-3": 1.0,
+     "P-4": -8.0,
+     "P-5": 30.0,
+     "P-6": 82.0,
+     "P-7": 2.0,
+     "P-8": 24.0,
+     "P-9": NaN,
+     "P-10": NaN
+    }
+   },
+   {
+    "cue": "L_B",
+    "type": "GNG491",
+    "bodies": [
+     14094
+    ],
+    "outcome": "ACQUIRED",
+    "values": {
+     "P-1": 0.0,
+     "P-2": 0.0,
+     "P-3": 0.0,
+     "P-4": 0.0,
+     "P-5": 47.0,
+     "P-6": 101.0,
+     "P-7": 1.0,
+     "P-8": 47.0,
+     "P-9": NaN,
+     "P-10": NaN
+    }
+   },
+   {
+    "cue": "L_C",
+    "type": "GNG557",
+    "bodies": [
+     12595
+    ],
+    "outcome": "NOT-ACQUIRED",
+    "values": {
+     "P-1": 92.0,
+     "P-2": 3.0,
+     "P-3": 1.0,
+     "P-4": -8.0,
+     "P-5": 9.0,
+     "P-6": 8.0,
+     "P-7": 1.0,
+     "P-8": 9.0,
+     "P-9": NaN,
+     "P-10": NaN
+    }
+   },
+   {
+    "cue": "L_D",
+    "type": "GNG610",
+    "bodies": [
+     128102
+    ],
+    "outcome": "NOT-ACQUIRED",
+    "values": {
+     "P-1": 0.0,
+     "P-2": 0.0,
+     "P-3": 0.0,
+     "P-4": 0.0,
+     "P-5": 60.0,
+     "P-6": 30.0,
+     "P-7": 1.0,
+     "P-8": 60.0,
+     "P-9": NaN,
+     "P-10": NaN
+    }
+   }
+  ],
+  "separability": {
+   "P-1": {
+    "separates_on_DEV": false,
+    "reason": "DEV classes overlap for P-1 (max not-acquired 92.0 >= min acquired 0.0)"
+   },
+   "P-2": {
+    "separates_on_DEV": false,
+    "reason": "DEV classes overlap for P-2 (max not-acquired 3.0 >= min acquired 0.0)"
+   },
+   "P-3": {
+    "separates_on_DEV": false,
+    "reason": "DEV classes overlap for P-3 (max not-acquired 1.0 >= min acquired 0.0)"
+   },
+   "P-4": {
+    "separates_on_DEV": false,
+    "reason": "DEV classes overlap for P-4 (max not-acquired 0.0 >= min acquired -8.0)"
+   },
+   "P-5": {
+    "separates_on_DEV": false,
+    "reason": "DEV classes overlap for P-5 (max not-acquired 60.0 >= min acquired 30.0)"
+   },
+   "P-6": {
+    "separates_on_DEV": true,
+    "threshold": 56.0,
+    "direction": "higher_is_acquirable",
+    "acquired_values": [
+     82.0,
+     101.0
+    ],
+    "not_acquired_values": [
+     8.0,
+     30.0
+    ]
+   },
+   "P-7": {
+    "separates_on_DEV": false,
+    "reason": "DEV classes overlap for P-7 (max not-acquired 1.0 >= min acquired 1.0)"
+   },
+   "P-8": {
+    "separates_on_DEV": false,
+    "reason": "DEV classes overlap for P-8 (max not-acquired 60.0 >= min acquired 24.0)"
+   }
+  },
+  "fitting_predictor": "P-6",
+  "dev_threshold": 56.0,
+  "threshold_direction": "higher_is_acquirable"
+ },
+ "val": {
+  "rationale": "Candidates held out entirely -- never acquired, never screened for outcome, never measured. Drawn from the phase-2 screened population, with every previously measured and previously acquired group removed.",
+  "eligibility_rules": {
+   "E1_population": "cholinergic, non-sensory/motor type-groups in the frozen snapshot, degree bands 5<=in<=400, 5<=out<=200",
+   "E2_phase2_screen": "max_leg2 >= 20.0",
+   "E3_never_measured": "no measurement artefact under results/ names the type",
+   "E4_never_acquired": "excluded outright: GNG521, GNG557, GNG611, GNG622, PRW043, GNG491, GNG610"
+  },
+  "population_size": 789,
+  "screened_count": 111,
+  "excluded_previously_measured": [
+   {
+    "type": "ANXXX255",
+    "artefacts": [
+     "wp2_cue_probe_batch_candidates.json"
+    ]
+   },
+   {
+    "type": "ANXXX462a",
+    "artefacts": [
+     "batch2_probe.jsonl",
+     "wp2_cue_probe_batch_candidates.json"
+    ]
+   },
+   {
+    "type": "BM_Taste",
+    "artefacts": [
+     "batch2_probe.jsonl"
+    ]
+   },
+   {
+    "type": "GNG029",
+    "artefacts": [
+     "batch2_probe.jsonl"
+    ]
+   },
+   {
+    "type": "GNG108",
+    "artefacts": [
+     "batch2_probe.jsonl"
+    ]
+   },
+   {
+    "type": "GNG197",
+    "artefacts": [
+     "batch2_probe.jsonl"
+    ]
+   },
+   {
+    "type": "GNG224",
+    "artefacts": [
+     "batch2_probe.jsonl"
+    ]
+   },
+   {
+    "type": "GNG318",
+    "artefacts": [
+     "wp2_cue_probe_batch_candidates.json"
+    ]
+   },
+   {
+    "type": "GNG380",
+    "artefacts": [
+     "batch2_probe.jsonl"
+    ]
+   },
+   {
+    "type": "GNG518",
+    "artefacts": [
+     "batch2_probe.jsonl"
+    ]
+   },
+   {
+    "type": "GNG521",
+    "artefacts": [
+     "wp2_cue_pairs.json",
+     "wp2_cue_probe_batch_candidates.json",
+     "wp2_cue_probe_batch_verdict.json",
+     "wp2_cue_probe_groups.jsonl"
+    ]
+   },
+   {
+    "type": "GNG557",
+    "artefacts": [
+     "wp2_cue_probe_batch_candidates.json",
+     "wp2_cue_probe_batch_verdict.json",
+     "wp2_cue_probe_gng557.jsonl"
+    ]
+   },
+   {
+    "type": "TPMN2",
+    "artefacts": [
+     "batch2_probe.jsonl"
+    ]
+   }
+  ],
+  "excluded_previously_acquired": [
+   "GNG521",
+   "GNG557"
+  ],
+  "eligible_count": 98,
+  "expected_fail_count": 32,
+  "expected_succeed_count": 66,
+  "expected_class_rule": "P-6 >= 56.0 (DEV-fitted, transferred unchanged)",
+  "candidates": [
+   {
+    "type": "",
+    "bodies": [
+     12929,
+     13621,
+     13964,
+     15277,
+     15993,
+     17107,
+     18994,
+     20522,
+     22507,
+     24532,
+     26873,
+     29161,
+     29485,
+     33467,
+     34160,
+     36496,
+     37258,
+     37334,
+     37460,
+     37943,
+     38132,
+     41268,
+     41883,
+     42049,
+     43300,
+     44225,
+     48990,
+     49147,
+     52166,
+     53759,
+     54502,
+     55851,
+     56016,
+     56873,
+     57692,
+     57810,
+     58843,
+     59789,
+     64208,
+     64483,
+     65956,
+     67048,
+     72812,
+     73326,
+     82266,
+     86436,
+     87629,
+     90692,
+     91620,
+     106227,
+     112927,
+     125884,
+     132127,
+     133176,
+     140742,
+     146917,
+     148036,
+     150147,
+     165437,
+     167928,
+     189067,
+     198859,
+     198909,
+     220941,
+     236448,
+     284416,
+     374883,
+     441056,
+     513286,
+     516966,
+     517631,
+     518040,
+     518632,
+     522840,
+     523828,
+     524164,
+     525630,
+     531241,
+     555297,
+     556721,
+     558912,
+     580950,
+     802962,
+     955424,
+     955615,
+     955682,
+     957826,
+     144313670,
+     319204020,
+     387278850,
+     542139482,
+     796452146,
+     827532361,
+     841372881
+    ],
+    "body_count": 94,
+    "expected_class": "SUCCEED",
+    "values": {
+     "P-1": 96.0,
+     "P-10": NaN,
+     "P-2": 20.0,
+     "P-3": 2.0,
+     "P-4": 9.0,
+     "P-5": 2666.0,
+     "P-6": 2574.0,
+     "P-7": 94.0,
+     "P-8": 805.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "AN04B004",
+    "bodies": [
+     88070,
+     114757,
+     800794
+    ],
+    "body_count": 3,
+    "expected_class": "FAIL",
+    "values": {
+     "P-1": 92.0,
+     "P-10": NaN,
+     "P-2": 1.0,
+     "P-3": 1.0,
+     "P-4": -10.0,
+     "P-5": 22.0,
+     "P-6": 20.0,
+     "P-7": 3.0,
+     "P-8": 15.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "AN05B097",
+    "bodies": [
+     12548,
+     15192,
+     16500,
+     16569,
+     19709,
+     520177,
+     523547
+    ],
+    "body_count": 7,
+    "expected_class": "SUCCEED",
+    "values": {
+     "P-1": 92.0,
+     "P-10": NaN,
+     "P-2": 9.0,
+     "P-3": 1.0,
+     "P-4": -2.0,
+     "P-5": 171.0,
+     "P-6": 147.0,
+     "P-7": 7.0,
+     "P-8": 85.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "AN05B103",
+    "bodies": [
+     14527,
+     521152
+    ],
+    "body_count": 2,
+    "expected_class": "FAIL",
+    "values": {
+     "P-1": 92.0,
+     "P-10": NaN,
+     "P-2": 2.0,
+     "P-3": 1.0,
+     "P-4": -9.0,
+     "P-5": 20.0,
+     "P-6": 23.0,
+     "P-7": 2.0,
+     "P-8": 17.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "AN08B005",
+    "bodies": [
+     80212
+    ],
+    "body_count": 1,
+    "expected_class": "FAIL",
+    "values": {
+     "P-1": 96.0,
+     "P-10": NaN,
+     "P-2": 1.0,
+     "P-3": 1.0,
+     "P-4": -10.0,
+     "P-5": 6.0,
+     "P-6": 7.0,
+     "P-7": 1.0,
+     "P-8": 6.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "AN08B014",
+    "bodies": [
+     12933,
+     13026
+    ],
+    "body_count": 2,
+    "expected_class": "FAIL",
+    "values": {
+     "P-1": 92.0,
+     "P-10": NaN,
+     "P-2": 1.0,
+     "P-3": 1.0,
+     "P-4": -10.0,
+     "P-5": 17.0,
+     "P-6": 24.0,
+     "P-7": 2.0,
+     "P-8": 13.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "AN08B050",
+    "bodies": [
+     22115,
+     556847
+    ],
+    "body_count": 2,
+    "expected_class": "FAIL",
+    "values": {
+     "P-1": 96.0,
+     "P-10": NaN,
+     "P-2": 9.0,
+     "P-3": 1.0,
+     "P-4": -2.0,
+     "P-5": 49.0,
+     "P-6": 50.0,
+     "P-7": 2.0,
+     "P-8": 41.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "AN08B113",
+    "bodies": [
+     166807,
+     170189,
+     170698,
+     215424,
+     275924
+    ],
+    "body_count": 5,
+    "expected_class": "FAIL",
+    "values": {
+     "P-1": 92.0,
+     "P-10": NaN,
+     "P-2": 1.0,
+     "P-3": 1.0,
+     "P-4": -10.0,
+     "P-5": 44.0,
+     "P-6": 31.0,
+     "P-7": 5.0,
+     "P-8": 23.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "AN09B014",
+    "bodies": [
+     20644,
+     524245
+    ],
+    "body_count": 2,
+    "expected_class": "FAIL",
+    "values": {
+     "P-1": 96.0,
+     "P-10": NaN,
+     "P-2": 1.0,
+     "P-3": 1.0,
+     "P-4": -10.0,
+     "P-5": 30.0,
+     "P-6": 29.0,
+     "P-7": 2.0,
+     "P-8": 24.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "AN10B009",
+    "bodies": [
+     22499,
+     519660
+    ],
+    "body_count": 2,
+    "expected_class": "FAIL",
+    "values": {
+     "P-1": 92.0,
+     "P-10": NaN,
+     "P-2": 2.0,
+     "P-3": 1.0,
+     "P-4": -9.0,
+     "P-5": 21.0,
+     "P-6": 22.0,
+     "P-7": 2.0,
+     "P-8": 20.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "AN10B025",
+    "bodies": [
+     50992,
+     55795
+    ],
+    "body_count": 2,
+    "expected_class": "FAIL",
+    "values": {
+     "P-1": 96.0,
+     "P-10": NaN,
+     "P-2": 4.0,
+     "P-3": 1.0,
+     "P-4": -7.0,
+     "P-5": 22.0,
+     "P-6": 24.0,
+     "P-7": 2.0,
+     "P-8": 22.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "AN17A008",
+    "bodies": [
+     12035,
+     519626
+    ],
+    "body_count": 2,
+    "expected_class": "FAIL",
+    "values": {
+     "P-1": 92.0,
+     "P-10": NaN,
+     "P-2": 1.0,
+     "P-3": 1.0,
+     "P-4": -10.0,
+     "P-5": 80.0,
+     "P-6": 48.0,
+     "P-7": 2.0,
+     "P-8": 52.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "AN17A012",
+    "bodies": [
+     16202,
+     17452,
+     18153
+    ],
+    "body_count": 3,
+    "expected_class": "FAIL",
+    "values": {
+     "P-1": 92.0,
+     "P-10": NaN,
+     "P-2": 1.0,
+     "P-3": 1.0,
+     "P-4": -10.0,
+     "P-5": 42.0,
+     "P-6": 30.0,
+     "P-7": 3.0,
+     "P-8": 29.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "AN17A026",
+    "bodies": [
+     13845,
+     14010
+    ],
+    "body_count": 2,
+    "expected_class": "FAIL",
+    "values": {
+     "P-1": 92.0,
+     "P-10": NaN,
+     "P-2": 2.0,
+     "P-3": 1.0,
+     "P-4": -9.0,
+     "P-5": 71.0,
+     "P-6": 28.0,
+     "P-7": 2.0,
+     "P-8": 62.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "AN27X011",
+    "bodies": [
+     805362
+    ],
+    "body_count": 1,
+    "expected_class": "FAIL",
+    "values": {
+     "P-1": 92.0,
+     "P-10": NaN,
+     "P-2": 1.0,
+     "P-3": 1.0,
+     "P-4": -10.0,
+     "P-5": 6.0,
+     "P-6": 7.0,
+     "P-7": 1.0,
+     "P-8": 6.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "ANXXX006",
+    "bodies": [
+     22931,
+     522975
+    ],
+    "body_count": 2,
+    "expected_class": "FAIL",
+    "values": {
+     "P-1": 92.0,
+     "P-10": NaN,
+     "P-2": 1.0,
+     "P-3": 1.0,
+     "P-4": -10.0,
+     "P-5": 28.0,
+     "P-6": 15.0,
+     "P-7": 2.0,
+     "P-8": 26.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "ANXXX037",
+    "bodies": [
+     44917
+    ],
+    "body_count": 1,
+    "expected_class": "FAIL",
+    "values": {
+     "P-1": 96.0,
+     "P-10": NaN,
+     "P-2": 8.0,
+     "P-3": 1.0,
+     "P-4": -3.0,
+     "P-5": 8.0,
+     "P-6": 7.0,
+     "P-7": 1.0,
+     "P-8": 8.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "ANXXX072",
+    "bodies": [
+     27079
+    ],
+    "body_count": 1,
+    "expected_class": "FAIL",
+    "values": {
+     "P-1": 96.0,
+     "P-10": NaN,
+     "P-2": 3.0,
+     "P-3": 1.0,
+     "P-4": -8.0,
+     "P-5": 18.0,
+     "P-6": 5.0,
+     "P-7": 1.0,
+     "P-8": 18.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "ANXXX218",
+    "bodies": [
+     16966,
+     17344
+    ],
+    "body_count": 2,
+    "expected_class": "FAIL",
+    "values": {
+     "P-1": 96.0,
+     "P-10": NaN,
+     "P-2": 3.0,
+     "P-3": 1.0,
+     "P-4": -8.0,
+     "P-5": 49.0,
+     "P-6": 19.0,
+     "P-7": 2.0,
+     "P-8": 45.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "CB2551b",
+    "bodies": [
+     27880,
+     28287,
+     90619,
+     535761
+    ],
+    "body_count": 4,
+    "expected_class": "SUCCEED",
+    "values": {
+     "P-1": 96.0,
+     "P-10": NaN,
+     "P-2": 12.0,
+     "P-3": 1.0,
+     "P-4": 1.0,
+     "P-5": 43.0,
+     "P-6": 57.0,
+     "P-7": 4.0,
+     "P-8": 29.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "ENS1",
+    "bodies": [
+     46096,
+     134712,
+     182074,
+     290114,
+     410963,
+     484601
+    ],
+    "body_count": 6,
+    "expected_class": "SUCCEED",
+    "values": {
+     "P-1": 92.0,
+     "P-10": NaN,
+     "P-2": 1.0,
+     "P-3": 1.0,
+     "P-4": -10.0,
+     "P-5": 183.0,
+     "P-6": 58.0,
+     "P-7": 6.0,
+     "P-8": 109.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "GNG014",
+    "bodies": [
+     10864,
+     555296
+    ],
+    "body_count": 2,
+    "expected_class": "SUCCEED",
+    "values": {
+     "P-1": 96.0,
+     "P-10": NaN,
+     "P-2": 14.0,
+     "P-3": 2.0,
+     "P-4": 3.0,
+     "P-5": 185.0,
+     "P-6": 180.0,
+     "P-7": 2.0,
+     "P-8": 120.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "GNG018",
+    "bodies": [
+     514297,
+     533044
+    ],
+    "body_count": 2,
+    "expected_class": "SUCCEED",
+    "values": {
+     "P-1": 96.0,
+     "P-10": NaN,
+     "P-2": 1.0,
+     "P-3": 2.0,
+     "P-4": -10.0,
+     "P-5": 76.0,
+     "P-6": 133.0,
+     "P-7": 2.0,
+     "P-8": 64.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "GNG021",
+    "bodies": [
+     27203,
+     521222
+    ],
+    "body_count": 2,
+    "expected_class": "SUCCEED",
+    "values": {
+     "P-1": 96.0,
+     "P-10": NaN,
+     "P-2": 13.0,
+     "P-3": 2.0,
+     "P-4": 2.0,
+     "P-5": 125.0,
+     "P-6": 133.0,
+     "P-7": 2.0,
+     "P-8": 90.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "GNG033",
+    "bodies": [
+     10857,
+     13103
+    ],
+    "body_count": 2,
+    "expected_class": "SUCCEED",
+    "values": {
+     "P-1": 92.0,
+     "P-10": NaN,
+     "P-2": 1.0,
+     "P-3": 1.0,
+     "P-4": -10.0,
+     "P-5": 143.0,
+     "P-6": 162.0,
+     "P-7": 2.0,
+     "P-8": 105.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "GNG040",
+    "bodies": [
+     16151,
+     533975
+    ],
+    "body_count": 2,
+    "expected_class": "FAIL",
+    "values": {
+     "P-1": 92.0,
+     "P-10": NaN,
+     "P-2": 1.0,
+     "P-3": 1.0,
+     "P-4": -10.0,
+     "P-5": 57.0,
+     "P-6": 54.0,
+     "P-7": 2.0,
+     "P-8": 39.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "GNG046",
+    "bodies": [
+     12533,
+     12745
+    ],
+    "body_count": 2,
+    "expected_class": "SUCCEED",
+    "values": {
+     "P-1": 92.0,
+     "P-10": NaN,
+     "P-2": 9.0,
+     "P-3": 1.0,
+     "P-4": -2.0,
+     "P-5": 28.0,
+     "P-6": 56.0,
+     "P-7": 2.0,
+     "P-8": 23.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "GNG076",
+    "bodies": [
+     14932
+    ],
+    "body_count": 1,
+    "expected_class": "FAIL",
+    "values": {
+     "P-1": 96.0,
+     "P-10": NaN,
+     "P-2": 1.0,
+     "P-3": 1.0,
+     "P-4": -10.0,
+     "P-5": 38.0,
+     "P-6": 53.0,
+     "P-7": 1.0,
+     "P-8": 38.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "GNG079",
+    "bodies": [
+     15657,
+     17109
+    ],
+    "body_count": 2,
+    "expected_class": "SUCCEED",
+    "values": {
+     "P-1": 96.0,
+     "P-10": NaN,
+     "P-2": 2.0,
+     "P-3": 2.0,
+     "P-4": -9.0,
+     "P-5": 113.0,
+     "P-6": 127.0,
+     "P-7": 2.0,
+     "P-8": 86.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "GNG089",
+    "bodies": [
+     512730
+    ],
+    "body_count": 1,
+    "expected_class": "SUCCEED",
+    "values": {
+     "P-1": 92.0,
+     "P-10": NaN,
+     "P-2": 5.0,
+     "P-3": 1.0,
+     "P-4": -6.0,
+     "P-5": 59.0,
+     "P-6": 71.0,
+     "P-7": 1.0,
+     "P-8": 59.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "GNG105",
+    "bodies": [
+     10510,
+     10617
+    ],
+    "body_count": 2,
+    "expected_class": "FAIL",
+    "values": {
+     "P-1": 92.0,
+     "P-10": NaN,
+     "P-2": 1.0,
+     "P-3": 1.0,
+     "P-4": -10.0,
+     "P-5": 34.0,
+     "P-6": 15.0,
+     "P-7": 2.0,
+     "P-8": 30.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "GNG117",
+    "bodies": [
+     10849,
+     11755
+    ],
+    "body_count": 2,
+    "expected_class": "SUCCEED",
+    "values": {
+     "P-1": 92.0,
+     "P-10": NaN,
+     "P-2": 18.0,
+     "P-3": 1.0,
+     "P-4": 7.0,
+     "P-5": 71.0,
+     "P-6": 87.0,
+     "P-7": 2.0,
+     "P-8": 48.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "GNG120",
+    "bodies": [
+     10881,
+     513162
+    ],
+    "body_count": 2,
+    "expected_class": "SUCCEED",
+    "values": {
+     "P-1": 96.0,
+     "P-10": NaN,
+     "P-2": 136.0,
+     "P-3": 2.0,
+     "P-4": 125.0,
+     "P-5": 52.0,
+     "P-6": 71.0,
+     "P-7": 2.0,
+     "P-8": 36.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "GNG122",
+    "bodies": [
+     13844,
+     588857
+    ],
+    "body_count": 2,
+    "expected_class": "FAIL",
+    "values": {
+     "P-1": 92.0,
+     "P-10": NaN,
+     "P-2": 1.0,
+     "P-3": 1.0,
+     "P-4": -10.0,
+     "P-5": 14.0,
+     "P-6": 20.0,
+     "P-7": 2.0,
+     "P-8": 10.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "GNG123",
+    "bodies": [
+     13167,
+     14736
+    ],
+    "body_count": 2,
+    "expected_class": "SUCCEED",
+    "values": {
+     "P-1": 92.0,
+     "P-10": NaN,
+     "P-2": 1.0,
+     "P-3": 1.0,
+     "P-4": -10.0,
+     "P-5": 28.0,
+     "P-6": 175.0,
+     "P-7": 2.0,
+     "P-8": 23.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "GNG134",
+    "bodies": [
+     12563,
+     36316
+    ],
+    "body_count": 2,
+    "expected_class": "SUCCEED",
+    "values": {
+     "P-1": 96.0,
+     "P-10": NaN,
+     "P-2": 27.0,
+     "P-3": 2.0,
+     "P-4": 16.0,
+     "P-5": 103.0,
+     "P-6": 227.0,
+     "P-7": 2.0,
+     "P-8": 69.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "GNG136",
+    "bodies": [
+     12073,
+     14955
+    ],
+    "body_count": 2,
+    "expected_class": "SUCCEED",
+    "values": {
+     "P-1": 96.0,
+     "P-10": NaN,
+     "P-2": 2.0,
+     "P-3": 2.0,
+     "P-4": -9.0,
+     "P-5": 68.0,
+     "P-6": 106.0,
+     "P-7": 2.0,
+     "P-8": 57.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "GNG142",
+    "bodies": [
+     11844,
+     519661
+    ],
+    "body_count": 2,
+    "expected_class": "SUCCEED",
+    "values": {
+     "P-1": 96.0,
+     "P-10": NaN,
+     "P-2": 1.0,
+     "P-3": 2.0,
+     "P-4": -10.0,
+     "P-5": 95.0,
+     "P-6": 129.0,
+     "P-7": 2.0,
+     "P-8": 79.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "GNG143",
+    "bodies": [
+     12268,
+     12935
+    ],
+    "body_count": 2,
+    "expected_class": "SUCCEED",
+    "values": {
+     "P-1": 96.0,
+     "P-10": NaN,
+     "P-2": 1.0,
+     "P-3": 2.0,
+     "P-4": -10.0,
+     "P-5": 115.0,
+     "P-6": 168.0,
+     "P-7": 2.0,
+     "P-8": 82.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "GNG148",
+    "bodies": [
+     14637,
+     523540
+    ],
+    "body_count": 2,
+    "expected_class": "SUCCEED",
+    "values": {
+     "P-1": 96.0,
+     "P-10": NaN,
+     "P-2": 149.0,
+     "P-3": 2.0,
+     "P-4": 138.0,
+     "P-5": 137.0,
+     "P-6": 182.0,
+     "P-7": 2.0,
+     "P-8": 103.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "GNG158",
+    "bodies": [
+     12877,
+     12955
+    ],
+    "body_count": 2,
+    "expected_class": "SUCCEED",
+    "values": {
+     "P-1": 92.0,
+     "P-10": NaN,
+     "P-2": 1.0,
+     "P-3": 1.0,
+     "P-4": -10.0,
+     "P-5": 179.0,
+     "P-6": 177.0,
+     "P-7": 2.0,
+     "P-8": 137.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "GNG159",
+    "bodies": [
+     14718,
+     14856
+    ],
+    "body_count": 2,
+    "expected_class": "SUCCEED",
+    "values": {
+     "P-1": 96.0,
+     "P-10": NaN,
+     "P-2": 40.0,
+     "P-3": 2.0,
+     "P-4": 29.0,
+     "P-5": 136.0,
+     "P-6": 177.0,
+     "P-7": 2.0,
+     "P-8": 95.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "GNG167",
+    "bodies": [
+     15926,
+     16222
+    ],
+    "body_count": 2,
+    "expected_class": "SUCCEED",
+    "values": {
+     "P-1": 96.0,
+     "P-10": NaN,
+     "P-2": 41.0,
+     "P-3": 2.0,
+     "P-4": 30.0,
+     "P-5": 184.0,
+     "P-6": 180.0,
+     "P-7": 2.0,
+     "P-8": 130.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "GNG169",
+    "bodies": [
+     13528,
+     512079
+    ],
+    "body_count": 2,
+    "expected_class": "SUCCEED",
+    "values": {
+     "P-1": 96.0,
+     "P-10": NaN,
+     "P-2": 127.0,
+     "P-3": 2.0,
+     "P-4": 116.0,
+     "P-5": 65.0,
+     "P-6": 80.0,
+     "P-7": 2.0,
+     "P-8": 48.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "GNG172",
+    "bodies": [
+     16463,
+     19640
+    ],
+    "body_count": 2,
+    "expected_class": "SUCCEED",
+    "values": {
+     "P-1": 96.0,
+     "P-10": NaN,
+     "P-2": 1.0,
+     "P-3": 1.0,
+     "P-4": -10.0,
+     "P-5": 110.0,
+     "P-6": 65.0,
+     "P-7": 2.0,
+     "P-8": 95.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "GNG176",
+    "bodies": [
+     15500,
+     15812
+    ],
+    "body_count": 2,
+    "expected_class": "SUCCEED",
+    "values": {
+     "P-1": 96.0,
+     "P-10": NaN,
+     "P-2": 8.0,
+     "P-3": 2.0,
+     "P-4": -3.0,
+     "P-5": 106.0,
+     "P-6": 198.0,
+     "P-7": 2.0,
+     "P-8": 90.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "GNG185",
+    "bodies": [
+     16620,
+     17744
+    ],
+    "body_count": 2,
+    "expected_class": "SUCCEED",
+    "values": {
+     "P-1": 96.0,
+     "P-10": NaN,
+     "P-2": 9.0,
+     "P-3": 2.0,
+     "P-4": -2.0,
+     "P-5": 65.0,
+     "P-6": 119.0,
+     "P-7": 2.0,
+     "P-8": 54.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "GNG188",
+    "bodies": [
+     14101,
+     521130
+    ],
+    "body_count": 2,
+    "expected_class": "SUCCEED",
+    "values": {
+     "P-1": 96.0,
+     "P-10": NaN,
+     "P-2": 4.0,
+     "P-3": 1.0,
+     "P-4": -7.0,
+     "P-5": 175.0,
+     "P-6": 124.0,
+     "P-7": 2.0,
+     "P-8": 121.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "GNG192",
+    "bodies": [
+     18080,
+     18645
+    ],
+    "body_count": 2,
+    "expected_class": "SUCCEED",
+    "values": {
+     "P-1": 92.0,
+     "P-10": NaN,
+     "P-2": 1.0,
+     "P-3": 1.0,
+     "P-4": -10.0,
+     "P-5": 364.0,
+     "P-6": 453.0,
+     "P-7": 2.0,
+     "P-8": 247.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "GNG199",
+    "bodies": [
+     15204,
+     555264
+    ],
+    "body_count": 2,
+    "expected_class": "SUCCEED",
+    "values": {
+     "P-1": 96.0,
+     "P-10": NaN,
+     "P-2": 6.0,
+     "P-3": 2.0,
+     "P-4": -5.0,
+     "P-5": 52.0,
+     "P-6": 82.0,
+     "P-7": 2.0,
+     "P-8": 39.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "GNG207",
+    "bodies": [
+     27022,
+     523518
+    ],
+    "body_count": 2,
+    "expected_class": "SUCCEED",
+    "values": {
+     "P-1": 96.0,
+     "P-10": NaN,
+     "P-2": 5.0,
+     "P-3": 2.0,
+     "P-4": -6.0,
+     "P-5": 44.0,
+     "P-6": 89.0,
+     "P-7": 2.0,
+     "P-8": 41.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "GNG208",
+    "bodies": [
+     18148,
+     567143
+    ],
+    "body_count": 2,
+    "expected_class": "SUCCEED",
+    "values": {
+     "P-1": 96.0,
+     "P-10": NaN,
+     "P-2": 78.0,
+     "P-3": 1.0,
+     "P-4": 67.0,
+     "P-5": 258.0,
+     "P-6": 169.0,
+     "P-7": 2.0,
+     "P-8": 227.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "GNG209",
+    "bodies": [
+     557640
+    ],
+    "body_count": 1,
+    "expected_class": "SUCCEED",
+    "values": {
+     "P-1": 96.0,
+     "P-10": NaN,
+     "P-2": 16.0,
+     "P-3": 2.0,
+     "P-4": 5.0,
+     "P-5": 57.0,
+     "P-6": 66.0,
+     "P-7": 1.0,
+     "P-8": 57.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "GNG210",
+    "bodies": [
+     19846,
+     521660
+    ],
+    "body_count": 2,
+    "expected_class": "SUCCEED",
+    "values": {
+     "P-1": 96.0,
+     "P-10": NaN,
+     "P-2": 5.0,
+     "P-3": 1.0,
+     "P-4": -6.0,
+     "P-5": 243.0,
+     "P-6": 333.0,
+     "P-7": 2.0,
+     "P-8": 226.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "GNG211",
+    "bodies": [
+     15592
+    ],
+    "body_count": 1,
+    "expected_class": "SUCCEED",
+    "values": {
+     "P-1": 96.0,
+     "P-10": NaN,
+     "P-2": 3.0,
+     "P-3": 1.0,
+     "P-4": -8.0,
+     "P-5": 48.0,
+     "P-6": 73.0,
+     "P-7": 1.0,
+     "P-8": 48.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "GNG212",
+    "bodies": [
+     16944,
+     17912
+    ],
+    "body_count": 2,
+    "expected_class": "SUCCEED",
+    "values": {
+     "P-1": 96.0,
+     "P-10": NaN,
+     "P-2": 1.0,
+     "P-3": 1.0,
+     "P-4": -10.0,
+     "P-5": 54.0,
+     "P-6": 119.0,
+     "P-7": 2.0,
+     "P-8": 42.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "GNG215",
+    "bodies": [
+     21828,
+     519441
+    ],
+    "body_count": 2,
+    "expected_class": "SUCCEED",
+    "values": {
+     "P-1": 96.0,
+     "P-10": NaN,
+     "P-2": 2.0,
+     "P-3": 2.0,
+     "P-4": -9.0,
+     "P-5": 323.0,
+     "P-6": 344.0,
+     "P-7": 2.0,
+     "P-8": 252.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "GNG216",
+    "bodies": [
+     14178,
+     512731
+    ],
+    "body_count": 2,
+    "expected_class": "FAIL",
+    "values": {
+     "P-1": 92.0,
+     "P-10": NaN,
+     "P-2": 2.0,
+     "P-3": 1.0,
+     "P-4": -9.0,
+     "P-5": 36.0,
+     "P-6": 47.0,
+     "P-7": 2.0,
+     "P-8": 30.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "GNG227",
+    "bodies": [
+     521231,
+     556838
+    ],
+    "body_count": 2,
+    "expected_class": "SUCCEED",
+    "values": {
+     "P-1": 92.0,
+     "P-10": NaN,
+     "P-2": 3.0,
+     "P-3": 1.0,
+     "P-4": -8.0,
+     "P-5": 110.0,
+     "P-6": 137.0,
+     "P-7": 2.0,
+     "P-8": 83.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "GNG232",
+    "bodies": [
+     31018,
+     89638
+    ],
+    "body_count": 2,
+    "expected_class": "SUCCEED",
+    "values": {
+     "P-1": 96.0,
+     "P-10": NaN,
+     "P-2": 72.0,
+     "P-3": 2.0,
+     "P-4": 61.0,
+     "P-5": 299.0,
+     "P-6": 337.0,
+     "P-7": 2.0,
+     "P-8": 220.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "GNG234",
+    "bodies": [
+     14891,
+     16142
+    ],
+    "body_count": 2,
+    "expected_class": "SUCCEED",
+    "values": {
+     "P-1": 92.0,
+     "P-10": NaN,
+     "P-2": 2.0,
+     "P-3": 1.0,
+     "P-4": -9.0,
+     "P-5": 32.0,
+     "P-6": 69.0,
+     "P-7": 2.0,
+     "P-8": 22.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "GNG236",
+    "bodies": [
+     11429,
+     16502
+    ],
+    "body_count": 2,
+    "expected_class": "SUCCEED",
+    "values": {
+     "P-1": 96.0,
+     "P-10": NaN,
+     "P-2": 4.0,
+     "P-3": 2.0,
+     "P-4": -7.0,
+     "P-5": 101.0,
+     "P-6": 78.0,
+     "P-7": 2.0,
+     "P-8": 66.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "GNG237",
+    "bodies": [
+     19874,
+     20839
+    ],
+    "body_count": 2,
+    "expected_class": "SUCCEED",
+    "values": {
+     "P-1": 96.0,
+     "P-10": NaN,
+     "P-2": 3.0,
+     "P-3": 1.0,
+     "P-4": -8.0,
+     "P-5": 79.0,
+     "P-6": 146.0,
+     "P-7": 2.0,
+     "P-8": 69.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "GNG243",
+    "bodies": [
+     64414,
+     524800
+    ],
+    "body_count": 2,
+    "expected_class": "FAIL",
+    "values": {
+     "P-1": 92.0,
+     "P-10": NaN,
+     "P-2": 3.0,
+     "P-3": 1.0,
+     "P-4": -8.0,
+     "P-5": 28.0,
+     "P-6": 29.0,
+     "P-7": 2.0,
+     "P-8": 25.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "GNG247",
+    "bodies": [
+     20595,
+     81151
+    ],
+    "body_count": 2,
+    "expected_class": "SUCCEED",
+    "values": {
+     "P-1": 96.0,
+     "P-10": NaN,
+     "P-2": 45.0,
+     "P-3": 1.0,
+     "P-4": 34.0,
+     "P-5": 90.0,
+     "P-6": 85.0,
+     "P-7": 2.0,
+     "P-8": 62.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "GNG252",
+    "bodies": [
+     16945
+    ],
+    "body_count": 1,
+    "expected_class": "SUCCEED",
+    "values": {
+     "P-1": 96.0,
+     "P-10": NaN,
+     "P-2": 3.0,
+     "P-3": 1.0,
+     "P-4": -8.0,
+     "P-5": 149.0,
+     "P-6": 88.0,
+     "P-7": 1.0,
+     "P-8": 149.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "GNG259",
+    "bodies": [
+     16290,
+     16314
+    ],
+    "body_count": 2,
+    "expected_class": "SUCCEED",
+    "values": {
+     "P-1": 96.0,
+     "P-10": NaN,
+     "P-2": 1.0,
+     "P-3": 2.0,
+     "P-4": -10.0,
+     "P-5": 66.0,
+     "P-6": 87.0,
+     "P-7": 2.0,
+     "P-8": 54.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "GNG293",
+    "bodies": [
+     228797,
+     513487
+    ],
+    "body_count": 2,
+    "expected_class": "FAIL",
+    "values": {
+     "P-1": 92.0,
+     "P-10": NaN,
+     "P-2": 2.0,
+     "P-3": 1.0,
+     "P-4": -9.0,
+     "P-5": 31.0,
+     "P-6": 46.0,
+     "P-7": 2.0,
+     "P-8": 26.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "GNG316",
+    "bodies": [
+     12123,
+     13004
+    ],
+    "body_count": 2,
+    "expected_class": "FAIL",
+    "values": {
+     "P-1": 92.0,
+     "P-10": NaN,
+     "P-2": 15.0,
+     "P-3": 1.0,
+     "P-4": 4.0,
+     "P-5": 24.0,
+     "P-6": 50.0,
+     "P-7": 2.0,
+     "P-8": 21.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "GNG353",
+    "bodies": [
+     24850,
+     558040
+    ],
+    "body_count": 2,
+    "expected_class": "SUCCEED",
+    "values": {
+     "P-1": 96.0,
+     "P-10": NaN,
+     "P-2": 2.0,
+     "P-3": 1.0,
+     "P-4": -9.0,
+     "P-5": 137.0,
+     "P-6": 230.0,
+     "P-7": 2.0,
+     "P-8": 133.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "GNG359",
+    "bodies": [
+     41149,
+     44512
+    ],
+    "body_count": 2,
+    "expected_class": "SUCCEED",
+    "values": {
+     "P-1": 96.0,
+     "P-10": NaN,
+     "P-2": 2.0,
+     "P-3": 1.0,
+     "P-4": -9.0,
+     "P-5": 139.0,
+     "P-6": 268.0,
+     "P-7": 2.0,
+     "P-8": 134.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "GNG360",
+    "bodies": [
+     44196,
+     514644
+    ],
+    "body_count": 2,
+    "expected_class": "SUCCEED",
+    "values": {
+     "P-1": 96.0,
+     "P-10": NaN,
+     "P-2": 1.0,
+     "P-3": 1.0,
+     "P-4": -10.0,
+     "P-5": 100.0,
+     "P-6": 73.0,
+     "P-7": 2.0,
+     "P-8": 87.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "GNG367_a",
+    "bodies": [
+     75004,
+     77806
+    ],
+    "body_count": 2,
+    "expected_class": "SUCCEED",
+    "values": {
+     "P-1": 96.0,
+     "P-10": NaN,
+     "P-2": 4.0,
+     "P-3": 1.0,
+     "P-4": -7.0,
+     "P-5": 72.0,
+     "P-6": 61.0,
+     "P-7": 2.0,
+     "P-8": 62.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "GNG369",
+    "bodies": [
+     57351,
+     60092,
+     120356
+    ],
+    "body_count": 3,
+    "expected_class": "SUCCEED",
+    "values": {
+     "P-1": 96.0,
+     "P-10": NaN,
+     "P-2": 12.0,
+     "P-3": 1.0,
+     "P-4": 1.0,
+     "P-5": 87.0,
+     "P-6": 107.0,
+     "P-7": 3.0,
+     "P-8": 65.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "GNG370",
+    "bodies": [
+     47233,
+     66802
+    ],
+    "body_count": 2,
+    "expected_class": "SUCCEED",
+    "values": {
+     "P-1": 96.0,
+     "P-10": NaN,
+     "P-2": 7.0,
+     "P-3": 1.0,
+     "P-4": -4.0,
+     "P-5": 107.0,
+     "P-6": 197.0,
+     "P-7": 2.0,
+     "P-8": 98.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "GNG381",
+    "bodies": [
+     146999,
+     516872,
+     543994,
+     568004
+    ],
+    "body_count": 4,
+    "expected_class": "SUCCEED",
+    "values": {
+     "P-1": 96.0,
+     "P-10": NaN,
+     "P-2": 1.0,
+     "P-3": 1.0,
+     "P-4": -10.0,
+     "P-5": 78.0,
+     "P-6": 165.0,
+     "P-7": 4.0,
+     "P-8": 57.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "GNG390",
+    "bodies": [
+     17304,
+     517131
+    ],
+    "body_count": 2,
+    "expected_class": "SUCCEED",
+    "values": {
+     "P-1": 96.0,
+     "P-10": NaN,
+     "P-2": 4.0,
+     "P-3": 1.0,
+     "P-4": -7.0,
+     "P-5": 38.0,
+     "P-6": 70.0,
+     "P-7": 2.0,
+     "P-8": 31.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "GNG423",
+    "bodies": [
+     11234,
+     12906
+    ],
+    "body_count": 2,
+    "expected_class": "FAIL",
+    "values": {
+     "P-1": 96.0,
+     "P-10": NaN,
+     "P-2": 1.0,
+     "P-3": 1.0,
+     "P-4": -10.0,
+     "P-5": 15.0,
+     "P-6": 29.0,
+     "P-7": 2.0,
+     "P-8": 13.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "GNG439",
+    "bodies": [
+     41616,
+     65428,
+     73389,
+     133885
+    ],
+    "body_count": 4,
+    "expected_class": "SUCCEED",
+    "values": {
+     "P-1": 96.0,
+     "P-10": NaN,
+     "P-2": 1.0,
+     "P-3": 1.0,
+     "P-4": -10.0,
+     "P-5": 237.0,
+     "P-6": 249.0,
+     "P-7": 4.0,
+     "P-8": 172.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "GNG450",
+    "bodies": [
+     36082
+    ],
+    "body_count": 1,
+    "expected_class": "FAIL",
+    "values": {
+     "P-1": 92.0,
+     "P-10": NaN,
+     "P-2": 2.0,
+     "P-3": 1.0,
+     "P-4": -9.0,
+     "P-5": 6.0,
+     "P-6": 5.0,
+     "P-7": 1.0,
+     "P-8": 6.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "GNG456",
+    "bodies": [
+     16778,
+     17236
+    ],
+    "body_count": 2,
+    "expected_class": "SUCCEED",
+    "values": {
+     "P-1": 96.0,
+     "P-10": NaN,
+     "P-2": 8.0,
+     "P-3": 1.0,
+     "P-4": -3.0,
+     "P-5": 142.0,
+     "P-6": 112.0,
+     "P-7": 2.0,
+     "P-8": 94.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "GNG457",
+    "bodies": [
+     32461,
+     37111
+    ],
+    "body_count": 2,
+    "expected_class": "SUCCEED",
+    "values": {
+     "P-1": 96.0,
+     "P-10": NaN,
+     "P-2": 8.0,
+     "P-3": 2.0,
+     "P-4": -3.0,
+     "P-5": 73.0,
+     "P-6": 108.0,
+     "P-7": 2.0,
+     "P-8": 59.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "GNG463",
+    "bodies": [
+     516890,
+     524613
+    ],
+    "body_count": 2,
+    "expected_class": "SUCCEED",
+    "values": {
+     "P-1": 96.0,
+     "P-10": NaN,
+     "P-2": 2.0,
+     "P-3": 2.0,
+     "P-4": -9.0,
+     "P-5": 249.0,
+     "P-6": 372.0,
+     "P-7": 2.0,
+     "P-8": 226.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "GNG472",
+    "bodies": [
+     46013,
+     524254
+    ],
+    "body_count": 2,
+    "expected_class": "SUCCEED",
+    "values": {
+     "P-1": 92.0,
+     "P-10": NaN,
+     "P-2": 3.0,
+     "P-3": 1.0,
+     "P-4": -8.0,
+     "P-5": 41.0,
+     "P-6": 56.0,
+     "P-7": 2.0,
+     "P-8": 30.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "GNG474",
+    "bodies": [
+     10651,
+     12576,
+     15805,
+     555266
+    ],
+    "body_count": 4,
+    "expected_class": "SUCCEED",
+    "values": {
+     "P-1": 92.0,
+     "P-10": NaN,
+     "P-2": 1.0,
+     "P-3": 1.0,
+     "P-4": -10.0,
+     "P-5": 68.0,
+     "P-6": 123.0,
+     "P-7": 4.0,
+     "P-8": 34.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "GNG494",
+    "bodies": [
+     10806,
+     396599
+    ],
+    "body_count": 2,
+    "expected_class": "FAIL",
+    "values": {
+     "P-1": 96.0,
+     "P-10": NaN,
+     "P-2": 1.0,
+     "P-3": 2.0,
+     "P-4": -10.0,
+     "P-5": 38.0,
+     "P-6": 38.0,
+     "P-7": 2.0,
+     "P-8": 30.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "GNG513",
+    "bodies": [
+     36216,
+     555295
+    ],
+    "body_count": 2,
+    "expected_class": "SUCCEED",
+    "values": {
+     "P-1": 92.0,
+     "P-10": NaN,
+     "P-2": 4.0,
+     "P-3": 1.0,
+     "P-4": -7.0,
+     "P-5": 81.0,
+     "P-6": 124.0,
+     "P-7": 2.0,
+     "P-8": 67.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "GNG537",
+    "bodies": [
+     514035,
+     514967
+    ],
+    "body_count": 2,
+    "expected_class": "SUCCEED",
+    "values": {
+     "P-1": 96.0,
+     "P-10": NaN,
+     "P-2": 64.0,
+     "P-3": 1.0,
+     "P-4": 53.0,
+     "P-5": 78.0,
+     "P-6": 68.0,
+     "P-7": 2.0,
+     "P-8": 58.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "GNG538",
+    "bodies": [
+     530560,
+     556717
+    ],
+    "body_count": 2,
+    "expected_class": "SUCCEED",
+    "values": {
+     "P-1": 96.0,
+     "P-10": NaN,
+     "P-2": 6.0,
+     "P-3": 2.0,
+     "P-4": -5.0,
+     "P-5": 134.0,
+     "P-6": 166.0,
+     "P-7": 2.0,
+     "P-8": 107.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "GNG568",
+    "bodies": [
+     513411,
+     514753
+    ],
+    "body_count": 2,
+    "expected_class": "SUCCEED",
+    "values": {
+     "P-1": 96.0,
+     "P-10": NaN,
+     "P-2": 156.0,
+     "P-3": 2.0,
+     "P-4": 145.0,
+     "P-5": 96.0,
+     "P-6": 134.0,
+     "P-7": 2.0,
+     "P-8": 70.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "GNG583",
+    "bodies": [
+     11645
+    ],
+    "body_count": 1,
+    "expected_class": "FAIL",
+    "values": {
+     "P-1": 96.0,
+     "P-10": NaN,
+     "P-2": 1.0,
+     "P-3": 2.0,
+     "P-4": -10.0,
+     "P-5": 21.0,
+     "P-6": 16.0,
+     "P-7": 1.0,
+     "P-8": 21.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "GNG585",
+    "bodies": [
+     10961,
+     13611
+    ],
+    "body_count": 2,
+    "expected_class": "SUCCEED",
+    "values": {
+     "P-1": 92.0,
+     "P-10": NaN,
+     "P-2": 16.0,
+     "P-3": 1.0,
+     "P-4": 5.0,
+     "P-5": 105.0,
+     "P-6": 172.0,
+     "P-7": 2.0,
+     "P-8": 77.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "GNG593",
+    "bodies": [
+     14611,
+     41640
+    ],
+    "body_count": 2,
+    "expected_class": "SUCCEED",
+    "values": {
+     "P-1": 96.0,
+     "P-10": NaN,
+     "P-2": 1.0,
+     "P-3": 1.0,
+     "P-4": -10.0,
+     "P-5": 110.0,
+     "P-6": 104.0,
+     "P-7": 2.0,
+     "P-8": 77.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "GNG669",
+    "bodies": [
+     35203,
+     39338
+    ],
+    "body_count": 2,
+    "expected_class": "FAIL",
+    "values": {
+     "P-1": 92.0,
+     "P-10": NaN,
+     "P-2": 2.0,
+     "P-3": 1.0,
+     "P-4": -9.0,
+     "P-5": 42.0,
+     "P-6": 36.0,
+     "P-7": 2.0,
+     "P-8": 36.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "LHPV11a1",
+    "bodies": [
+     61790,
+     106902,
+     513157,
+     520623
+    ],
+    "body_count": 4,
+    "expected_class": "SUCCEED",
+    "values": {
+     "P-1": 92.0,
+     "P-10": NaN,
+     "P-2": 1.0,
+     "P-3": 1.0,
+     "P-4": -10.0,
+     "P-5": 121.0,
+     "P-6": 71.0,
+     "P-7": 4.0,
+     "P-8": 60.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "SCL001m",
+    "bodies": [
+     18654,
+     19704,
+     20383
+    ],
+    "body_count": 3,
+    "expected_class": "FAIL",
+    "values": {
+     "P-1": 92.0,
+     "P-10": NaN,
+     "P-2": 1.0,
+     "P-3": 1.0,
+     "P-4": -10.0,
+     "P-5": 17.0,
+     "P-6": 18.0,
+     "P-7": 3.0,
+     "P-8": 11.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "SMP603",
+    "bodies": [
+     81557,
+     531866
+    ],
+    "body_count": 2,
+    "expected_class": "SUCCEED",
+    "values": {
+     "P-1": 96.0,
+     "P-10": NaN,
+     "P-2": 1.0,
+     "P-3": 1.0,
+     "P-4": -10.0,
+     "P-5": 122.0,
+     "P-6": 58.0,
+     "P-7": 2.0,
+     "P-8": 104.0,
+     "P-9": NaN
+    }
+   },
+   {
+    "type": "VES088",
+    "bodies": [
+     11413,
+     12988
+    ],
+    "body_count": 2,
+    "expected_class": "FAIL",
+    "values": {
+     "P-1": 96.0,
+     "P-10": NaN,
+     "P-2": 9.0,
+     "P-3": 1.0,
+     "P-4": -2.0,
+     "P-5": 18.0,
+     "P-6": 54.0,
+     "P-7": 2.0,
+     "P-8": 13.0,
+     "P-9": NaN
+    }
+   }
+  ]
+ }
+}
