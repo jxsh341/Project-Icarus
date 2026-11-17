@@ -149,13 +149,43 @@ def test_frozen_constants_unchanged():
     assert spec.API_VERSION == "1.1.0"
     assert spec.DOSES == (20, 40, 80)
     assert spec.REPS == 4
-    assert spec.V1_MIN_CORRECT == 3
+    assert spec.V1_ALPHA == 0.05
+    assert spec.V1_MIN_ACCURACY_GAIN == 0.10
+    assert spec.V1_MIN_OBSERVED_PER_CLASS == 2
     assert spec.VAL_MIN_EXPECTED_FAIL == 2
     assert spec.VAL_MIN_EXPECTED_SUCCEED == 2
     assert spec.P1_TOL == 0.15
     assert spec.P1_F_MIN == 0.9
     assert spec.STRONG_LEG2 == 20.0
     assert spec.KICK_FIRE == 11.0
+
+
+def test_v1_absolute_count_criterion_is_gone():
+    """The old criterion was an absolute count (">= 3 of 4"), written for a
+    4-cue validation set. At the frozen VAL n = 97 the null predictor
+    satisfied it for every possible outcome, so CRITERION-TOO-WEAK was
+    returned regardless of the predictor's performance. It must not return."""
+    assert not hasattr(spec, "V1_MIN_CORRECT"), \
+        "the absolute-count V1 criterion must be removed, not merely unused"
+
+
+def test_v1_minimum_effect_is_quantified_and_justified():
+    """The minimum accuracy improvement must be a quantified, justified
+    constant -- not a value chosen after seeing VAL outcomes."""
+    assert isinstance(spec.V1_MIN_ACCURACY_GAIN, float)
+    assert 0.0 < spec.V1_MIN_ACCURACY_GAIN < 1.0
+    src = Path(spec.__file__).read_text(encoding="utf-8")
+    # the justification must be recorded with the constant
+    block = src.split("V1_MIN_ACCURACY_GAIN = ")[1].split("\n", 1)[0]
+    assert "0.10" in block
+    # and the rationale must be present in the source
+    for phrase in ("DEV anchor", "Detectability", "Decision utility",
+                   "NOT selected after observing VAL outcomes"):
+        assert phrase in src, f"missing justification: {phrase}"
+
+
+def test_v1_alpha_is_one_sided_five_percent():
+    assert spec.V1_ALPHA == 0.05
 
 
 def test_candidate_definition_factor_is_preserved():
@@ -515,10 +545,21 @@ def test_scope_guard_raises_on_wrong_count():
 
 # ---------------------------------------------------------------------------
 # G3 -- every verdict can be emitted
+#
+# REVISED 2026-11-17: V1 is now a pairwise comparison against the best
+# trivial predictor, requiring BOTH a minimum accuracy improvement and an
+# exact one-sided McNemar test. The fixtures below are built at the frozen
+# VAL n = 97, because the criterion's behaviour IS n-dependent -- that was
+# the defect the Gate 2 review found.
 # ---------------------------------------------------------------------------
 
 
-def _g3_rows(n_fail=2, n_succeed=2, prefix="V"):
+def _g3_rows(n_fail=2, n_succeed=2, prefix="V", n=None):
+    """Synthetic VAL rows.
+
+    ``n`` overrides the total size: the revised criterion is evaluated at
+    the frozen VAL n = 97, so the fixtures must be able to reach it.
+    """
     rows = []
     for i in range(n_fail):
         rows.append({"cue": f"{prefix}F{i}", "outcome": "NOT-ACQUIRED",
@@ -526,6 +567,14 @@ def _g3_rows(n_fail=2, n_succeed=2, prefix="V"):
     for i in range(n_succeed):
         rows.append({"cue": f"{prefix}S{i}", "outcome": "ACQUIRED",
                      "expected": "succeed", "values": {p: 90.0 for p in spec.PREDICTORS}})
+    if n is not None:
+        # pad to exactly n cues with the majority class, so the fixtures can
+        # model the real 65/32 split
+        while len(rows) < n:
+            i = len(rows)
+            rows.append({"cue": f"{prefix}X{i}", "outcome": "ACQUIRED",
+                         "expected": "succeed",
+                         "values": {p: 90.0 for p in spec.PREDICTORS}})
     return rows
 
 
@@ -533,35 +582,114 @@ def _thresholds():
     return {p: 50.0 for p in spec.PREDICTORS}
 
 
+# The frozen VAL population size and the screen's own exclusion rate on the
+# population it selects from. Used as the V5 baseline in the fixtures.
+_VAL_N = 97
+_SCREEN_BASELINE = 0.8604
+
+
 def test_g3_predictive_verdict():
+    """A predictor that beats the trivial rule by the prespecified minimum
+    effect AND passes the exact test is PREDICTIVE."""
     dev = _g3_rows(prefix="D")
-    val = _g3_rows(prefix="V")
-    res = ana.analyze_g3(dev, val, [], [], thresholds=_thresholds())
+    val = _g3_rows(n_fail=32, n_succeed=65, prefix="V")
+    res = ana.analyze_g3(dev, val, [], [], thresholds=_thresholds(),
+                         val_screen_baseline_rate=_SCREEN_BASELINE)
     assert res["verdict"] == "PREDICTIVE", res["reasons"]
     assert res["best_candidate"] is not None
+    crit = res["criteria"][res["best_candidate"]]
+    assert crit["V1_gain_satisfied"] is True
+    assert crit["V1_significant"] is True
+    assert crit["V1_accuracy_improvement"] >= spec.V1_MIN_ACCURACY_GAIN
+    assert crit["V1_mcnemar_p"] <= spec.V1_ALPHA
+
+
+def test_g3_perfect_transfer_is_not_criterion_too_weak():
+    """THE Gate 2 DEFECT, REGRESSION-TESTED.
+
+    At the frozen n = 97 the old absolute-count criterion reported
+    CRITERION-TOO-WEAK even when the predictor transferred PERFECTLY, because
+    the null predictor satisfied an absolute count of 3. The revised
+    criterion must not do that."""
+    dev = _g3_rows(prefix="D")
+    val = _g3_rows(n_fail=32, n_succeed=65, prefix="V")
+    res = ana.analyze_g3(dev, val, [], [], thresholds=_thresholds(),
+                         val_screen_baseline_rate=_SCREEN_BASELINE)
+    assert res["verdict"] != "CRITERION-TOO-WEAK", res["reasons"]
+
+
+def test_g3_coin_flip_is_not_predictive():
+    """The revised criterion must still REJECT a predictor with no skill.
+
+    A predictor that predicts the wrong class for every cue is
+    NOT-PREDICTIVE (BOUNDED) -- the criterion is not merely permissive."""
+    dev = _g3_rows(prefix="D")
+    val = _g3_rows(n_fail=32, n_succeed=65, prefix="V")
+    bad = {p: 50.0 for p in spec.PREDICTORS}
+    res = ana.analyze_g3(dev, val, [], [], thresholds=bad,
+                         higher_is_acquirable={p: False for p in spec.PREDICTORS},
+                         val_screen_baseline_rate=_SCREEN_BASELINE)
+    assert res["verdict"] == "NOT-PREDICTIVE (BOUNDED)", res["reasons"]
+
+
+def test_g3_significance_alone_does_not_establish_usefulness():
+    """A statistically significant McNemar result whose effect is BELOW the
+    prespecified minimum must NOT pass V1.
+
+    This is the owner's explicit condition: significance alone is not
+    predictive usefulness."""
+    dev = _g3_rows(prefix="D")
+    # A predictor that differs from the trivial (always-ACQUIRED) rule on
+    # exactly 9 cues, all of them correctly: b = 9, c = 0, so the exact
+    # McNemar p-value is 0.00195 -- clearly significant. But the net
+    # accuracy improvement is 9/97 = 0.0928, BELOW the prespecified 0.10
+    # minimum. Significance alone must NOT establish usefulness.
+    val = _g3_rows(n_fail=32, n_succeed=65, prefix="V")
+    for i, r in enumerate(val):
+        if r["outcome"] == "NOT-ACQUIRED" and i < 9:
+            r["values"] = {p: 10.0 for p in spec.PREDICTORS}   # predict FAIL
+        elif r["outcome"] == "NOT-ACQUIRED":
+            r["values"] = {p: 90.0 for p in spec.PREDICTORS}   # predict ACQUIRED
+    res = ana.analyze_g3(dev, val, [], [], thresholds=_thresholds(),
+                         val_screen_baseline_rate=_SCREEN_BASELINE)
+    crit = res["criteria"][res["best_candidate"]]
+    assert crit["V1_mcnemar_p"] <= spec.V1_ALPHA, crit
+    assert crit["V1_accuracy_improvement"] < spec.V1_MIN_ACCURACY_GAIN, crit
+    assert crit["V1_pass"] is False, crit
+    assert res["verdict"] != "PREDICTIVE", res["reasons"]
 
 
 def test_g3_predictive_inconclusive_without_fail_class():
     dev = _g3_rows(prefix="D")
     val = _g3_rows(n_fail=0, n_succeed=4, prefix="V")
-    res = ana.analyze_g3(dev, val, [], [], thresholds=_thresholds())
+    res = ana.analyze_g3(dev, val, [], [], thresholds=_thresholds(),
+                         val_screen_baseline_rate=_SCREEN_BASELINE)
     assert res["verdict"] == "PREDICTIVE-INCONCLUSIVE"
 
 
 def test_g3_predictive_inconclusive_without_succeed_class():
     dev = _g3_rows(prefix="D")
     val = _g3_rows(n_fail=4, n_succeed=0, prefix="V")
-    res = ana.analyze_g3(dev, val, [], [], thresholds=_thresholds())
+    res = ana.analyze_g3(dev, val, [], [], thresholds=_thresholds(),
+                         val_screen_baseline_rate=_SCREEN_BASELINE)
     assert res["verdict"] == "PREDICTIVE-INCONCLUSIVE"
 
 
-def test_g3_criterion_too_weak_when_null_predictor_passes():
-    """All VAL cues succeed, so the null predictor scores 4/4 >= V1."""
+def test_g3_criterion_too_weak_is_reachable_but_not_at_the_frozen_n():
+    """CRITERION-TOO-WEAK must remain a reachable verdict class (all five
+    verdict classes must be emittable), but it must NOT fire merely because
+    the null predictor scores well on a small fixture."""
     dev = _g3_rows(prefix="D")
     val = _g3_rows(n_fail=0, n_succeed=4, prefix="V")
-    res = ana.analyze_g3(dev, val, [], [], thresholds=_thresholds())
+    res = ana.analyze_g3(dev, val, [], [], thresholds=_thresholds(),
+                         val_screen_baseline_rate=_SCREEN_BASELINE)
     assert res["verdict"] in ("PREDICTIVE-INCONCLUSIVE", "CRITERION-TOO-WEAK")
     assert res["null_predictor"]["correct"] == 4
+    # and at the frozen n it must not fire for a good predictor
+    val97 = _g3_rows(n_fail=32, n_succeed=65, prefix="V")
+    res97 = ana.analyze_g3(dev, val97, [], [], thresholds=_thresholds(),
+                           val_screen_baseline_rate=_SCREEN_BASELINE)
+    assert res97["verdict"] != "CRITERION-TOO-WEAK"
 
 
 def test_g3_not_predictive_bounded():
@@ -570,25 +698,79 @@ def test_g3_not_predictive_bounded():
     val = _g3_rows(prefix="V")
     bad = {p: 50.0 for p in spec.PREDICTORS}
     res = ana.analyze_g3(dev, val, [], [], thresholds=bad,
-                         higher_is_acquirable={p: False for p in spec.PREDICTORS})
+                         higher_is_acquirable={p: False for p in spec.PREDICTORS},
+                         val_screen_baseline_rate=_SCREEN_BASELINE)
     assert res["verdict"] == "NOT-PREDICTIVE (BOUNDED)", res["reasons"]
 
 
 def test_g3_bounded_by_screen():
+    """V5 compares the VAL screen's exclusion rate against the screen's own
+    exclusion rate on its parent population."""
     dev = _g3_rows(prefix="D")
     val = _g3_rows(prefix="V")
-    # dev 1/4 = 0.25; val 3/4 = 0.75; the gap (0.5) exceeds V5_EXCLUSION_MARGIN
     res = ana.analyze_g3(dev, val, dev_excluded=["D1"],
-                         val_excluded=["V1", "V2", "V3"], thresholds=_thresholds())
-    assert res["exclusion_rates"]["val"] - res["exclusion_rates"]["dev"] \
+                         val_excluded=["V1", "V2", "V3"], thresholds=_thresholds(),
+                         val_screen_baseline_rate=0.0)
+    assert res["exclusion_rates"]["val"] - res["exclusion_rates"]["screen_baseline"] \
         > spec.V5_EXCLUSION_MARGIN
     assert res["verdict"] == "BOUNDED-BY-SCREEN", res["reasons"]
+
+
+def test_g3_v5_uses_the_screen_baseline_not_the_dev_rate():
+    """MUTATION-SENSITIVE: V5's bound must be the screen's exclusion rate on
+    its parent population, not the DEV four-cue rate.
+
+    The two bounds give DIFFERENT answers for the frozen package, so this
+    test distinguishes them:
+      VAL rate 0.8730, screen baseline 0.8604 -> bounded (0.8730 <= 1.1104)
+      VAL rate 0.8730, DEV rate 0.5000      -> NOT bounded (0.8730 > 0.7500)
+    A bound computed from the DEV rate would report BOUNDED-BY-SCREEN for
+    the frozen package; the population-consistent bound does not.
+    """
+    dev = _g3_rows(prefix="D")
+    # 97 VAL cues, of which the screen excluded a population-consistent
+    # fraction. The exclusion list is expressed as the 667 screen-failing
+    # candidates of the 764-cue eligible population, so the rate is 0.8730.
+    val = _g3_rows(n_fail=32, n_succeed=65, prefix="V")
+    # the rate is excluded/rows: 85 of 97 -> 0.87629
+    val_excluded = [f"X{i}" for i in range(85)]
+    # DEV: 2 of 4 cues excluded -> 0.5
+    res = ana.analyze_g3(dev, val, dev_excluded=["D1", "D2"], val_excluded=val_excluded,
+                         thresholds=_thresholds(),
+                         val_screen_baseline_rate=_SCREEN_BASELINE)
+    assert abs(res["exclusion_rates"]["val"] - 85 / 97) < 0.001, res["exclusion_rates"]
+    assert abs(res["exclusion_rates"]["dev"] - 0.5) < 0.001, res["exclusion_rates"]
+    assert res["verdict"] != "BOUNDED-BY-SCREEN", (
+        "V5 was bounded by the DEV four-cue rate instead of the screen's "
+        "population-consistent baseline")
+
+
+def test_g3_v5_requires_a_population_consistent_baseline():
+    """V5 must REFUSE to produce a verdict without the screen's own
+    population baseline -- a four-cue DEV rate is not a population."""
+    dev = _g3_rows(prefix="D")
+    val = _g3_rows(prefix="V")
+    with pytest.raises(spec.ScopeError):
+        ana.analyze_g3(dev, val, [], [], thresholds=_thresholds())
+
+
+def test_g3_v5_baseline_is_the_screen_parent_population():
+    """The baseline must be the screen's rate on the population it selects
+    FROM, not the DEV four-cue rate."""
+    dev = _g3_rows(prefix="D")
+    val = _g3_rows(n_fail=32, n_succeed=65, prefix="V")
+    res = ana.analyze_g3(dev, val, [], [], thresholds=_thresholds(),
+                         val_screen_baseline_rate=_SCREEN_BASELINE)
+    assert res["exclusion_rates"]["screen_baseline"] == _SCREEN_BASELINE
+    # the DEV rate is reported but is NOT the bound
+    assert "dev" in res["exclusion_rates"]
 
 
 def test_g3_reports_failed_predictors_as_results():
     dev = _g3_rows(prefix="D")
     val = _g3_rows(prefix="V")
-    res = ana.analyze_g3(dev, val, [], [], thresholds=_thresholds())
+    res = ana.analyze_g3(dev, val, [], [], thresholds=_thresholds(),
+                         val_screen_baseline_rate=_SCREEN_BASELINE)
     assert "predictor_failed" in res
     assert isinstance(res["predictor_failed"], dict)
 
@@ -598,7 +780,8 @@ def test_g3_false_negative_blocks_usefulness():
     dev = _g3_rows(prefix="D")
     val = _g3_rows(prefix="V")
     # threshold so low that every cue is predicted acquirable
-    res = ana.analyze_g3(dev, val, [], [], thresholds={p: 0.0 for p in spec.PREDICTORS})
+    res = ana.analyze_g3(dev, val, [], [], thresholds={p: 0.0 for p in spec.PREDICTORS},
+                         val_screen_baseline_rate=_SCREEN_BASELINE)
     failed = res["predictor_failed"]
     assert failed, "no predictor reported as failed"
     for pid, res_i in failed.items():
@@ -608,7 +791,11 @@ def test_g3_false_negative_blocks_usefulness():
         # a predictor that waves through cues that then fail is the V2 error
         assert res_i["false_positives"] > 0
         assert res_i["criteria"]["V2_pass"] is False
-        assert res_i["criteria"]["V2_false_negatives_on_expected_fail"] > 0
+        # V2 is stated over OBSERVED outcomes. The old field name
+        # "V2_false_negatives_on_expected_fail" described a check over the
+        # P-6-derived expected classes, which is self-referential.
+        assert res_i["criteria"]["V2_observed_false_positives"] > 0
+        assert "V2_false_negatives_on_expected_fail" not in res_i["criteria"]
 
 
 def test_g3_exclusion_does_not_become_a_failure():
@@ -616,7 +803,8 @@ def test_g3_exclusion_does_not_become_a_failure():
     dev = _g3_rows(prefix="D")
     val = _g3_rows(prefix="V")
     res = ana.analyze_g3(dev, val, dev_excluded=["DX"], val_excluded=["VX"],
-                         thresholds=_thresholds())
+                         thresholds=_thresholds(),
+                         val_screen_baseline_rate=_SCREEN_BASELINE)
     excluded = res["excluded"]["val"]
     assert excluded == ["VX"]
     # the excluded cue must not appear in the outcome table as a failure
@@ -627,7 +815,8 @@ def test_g3_exclusion_does_not_become_a_failure():
 def test_g3_null_and_anti_predictors_are_reported():
     dev = _g3_rows(prefix="D")
     val = _g3_rows(prefix="V")
-    res = ana.analyze_g3(dev, val, [], [], thresholds=_thresholds())
+    res = ana.analyze_g3(dev, val, [], [], thresholds=_thresholds(),
+                         val_screen_baseline_rate=_SCREEN_BASELINE)
     assert res["null_predictor"]["n"] == 4
     assert res["anti_predictor"]["n"] == 4
 
@@ -1019,6 +1208,106 @@ def test_package_seed_allocation_cannot_depend_on_outcomes():
     for i, a in enumerate(doc["dev_allocations"]):
         expected = doc["dev_seed_base"] + i * doc["stride"]
         assert a["seed_base"] == expected, (i, a["seed_base"], expected)
+
+
+def test_package_val_candidate_count_matches_the_approved_population():
+    """The remediated package freezes 97 executed VAL candidates."""
+    import json as _json
+    import ica_g2_g3_package as pkg
+    split = pkg.OUT / "G2_G3_SPLIT.json"
+    if not split.is_file():
+        return
+    doc = _json.loads(split.read_text(encoding="utf-8"))
+    assert doc["val"]["executed_count"] == 97
+    assert doc["val"]["expected_succeed_count"] == 65
+    assert doc["val"]["expected_fail_count"] == 32
+    assert len(doc["val"]["candidates"]) == 97
+
+
+def test_package_omits_the_unnamed_aggregate_and_records_it_separately():
+    """The 94-body unnamed group is a pooling artefact, not a neuron type.
+
+    It must be absent from the candidate population AND recorded explicitly,
+    so the exclusion is auditable rather than silent."""
+    import json as _json
+    import ica_g2_g3_package as pkg
+    split = pkg.OUT / "G2_G3_SPLIT.json"
+    if not split.is_file():
+        return
+    doc = _json.loads(split.read_text(encoding="utf-8"))
+    agg = doc["excluded_population"]["unnamed_aggregate"]
+    assert agg["n_bodies"] == 94
+    assert "POOLING ARTEFACT" in agg["classification"]
+    assert agg["reason"]
+    # it must NOT be a candidate
+    assert all(c["type"] for c in doc["val"]["candidates"]), \
+        "an unnamed (empty-type) candidate survived into VAL"
+    assert "" not in {c["type"] for c in doc["val"]["candidates"]}
+
+
+def test_package_screen_exclusion_is_measured_not_zero_by_construction():
+    """V5 must measure the screen's exclusion behaviour on a population that
+    CONTAINS screen-failing candidates."""
+    import json as _json
+    import ica_g2_g3_package as pkg
+    split = pkg.OUT / "G2_G3_SPLIT.json"
+    if not split.is_file():
+        return
+    doc = _json.loads(split.read_text(encoding="utf-8"))
+    scr = doc["val"]["screen"]
+    assert scr["population_size"] == 764
+    assert scr["excluded_count"] == 667
+    assert scr["surviving_count"] == 97
+    assert scr["exclusion_rate"] > 0.0, "the exclusion rate is zero by construction again"
+    assert scr["baseline_exclusion_rate"] > 0.0
+    assert scr["bounded"] is True
+    # the screen-failing candidates are carried in the split
+    assert len(doc["val"]["excluded_by_screen"]) == 667
+
+
+def test_harness_can_execute_every_package_val_candidate():
+    """EXECUTABILITY (Gate 2 finding 2): the harness must be able to drive
+    the exact population the package claims to test."""
+    import json as _json
+    import ica_g2_g3_package as pkg
+    split = pkg.OUT / "G2_G3_SPLIT.json"
+    if not split.is_file():
+        return
+    doc = _json.loads(split.read_text(encoding="utf-8"))
+    harness.reset_candidate_table()
+    try:
+        for c in doc["val"]["candidates"]:
+            bodies = harness.cue_bodies(c["type"], "candidate")
+            assert tuple(c["bodies"]) == bodies, c["type"]
+            assert bodies, c["type"]
+        # and the VAL cell list covers the whole population
+        cells = harness.build_val_cell_list()
+        assert len(cells) == 97 * 4
+        assert {c[0] for c in cells} == {c["type"] for c in doc["val"]["candidates"]}
+        assert all(c[1] == "candidate" for c in cells)
+    finally:
+        harness.reset_candidate_table()
+
+
+def test_harness_refuses_an_unknown_val_candidate():
+    """No silent default: a candidate not in the package table is refused."""
+    harness.reset_candidate_table()
+    try:
+        with pytest.raises(spec.ScopeError):
+            harness.cue_bodies("NOT_A_REAL_CANDIDATE", "candidate")
+    finally:
+        harness.reset_candidate_table()
+
+
+def test_package_seed_manifest_val_slots_match_the_executed_population():
+    import json as _json
+    import ica_g2_g3_package as pkg
+    man = pkg.OUT / "G2_G3_SEED_MANIFEST.json"
+    if not man.is_file():
+        return
+    doc = _json.loads(man.read_text(encoding="utf-8"))
+    assert doc["val_candidates"] == 97
+    assert len(doc["val_allocations"]) == 97 * 4
 
 
 def test_package_split_is_byte_identical_on_regeneration():

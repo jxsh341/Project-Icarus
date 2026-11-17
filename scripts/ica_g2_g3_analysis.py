@@ -146,8 +146,16 @@ def analyze_g3(
     val_excluded: Sequence[str],
     thresholds: dict[str, float] | None = None,
     higher_is_acquirable: dict[str, bool] | None = None,
+    val_screen_baseline_rate: float | None = None,
 ) -> dict[str, Any]:
-    """Produce the G3 analysis: per-candidate held-out results and the verdict."""
+    """Produce the G3 analysis: per-candidate held-out results and the verdict.
+
+    ``val_screen_baseline_rate`` is the leg-2 screen's exclusion rate on the
+    population it selects FROM (the E1 parent population). V5 compares the
+    screen's behaviour on VAL against that same screening process; the DEV
+    four-cue rate is reported but is not the bound, because a four-cue
+    sample is not a population.
+    """
     if not dev_rows or not val_rows:
         raise spec.ScopeError("analyze_g3: empty scope")
 
@@ -158,6 +166,7 @@ def analyze_g3(
     val_outcomes = {r["cue"]: r["outcome"] for r in val_rows}
 
     candidate_results: dict[str, dict[str, Any]] = {}
+    candidate_predictions: dict[str, dict[str, str]] = {}
     for pid in spec.PREDICTORS:
         if pid not in thresholds:
             continue
@@ -170,9 +179,17 @@ def analyze_g3(
         res["threshold_transferred"] = True   # applied unchanged from DEV
         res["pre_acquisition"] = True          # computed from the snapshot alone
         candidate_results[pid] = res
+        candidate_predictions[pid] = preds
 
     null = _confusion({c: "ACQUIRED" for c in val_outcomes}, val_outcomes)
     anti = _confusion({c: "NOT-ACQUIRED" for c in val_outcomes}, val_outcomes)
+
+    # The trivial predictors' scores are attached to EVERY candidate result so
+    # the verdict compares the candidate against the best trivial rule on
+    # exactly the same observed data (the comparison is paired).
+    for res in candidate_results.values():
+        res["null_correct"] = null["correct"]
+        res["anti_correct"] = anti["correct"]
 
     dev_rate = spec_exclusion_rate(len(dev_excluded), len(dev_rows))
     val_rate = spec_exclusion_rate(len(val_excluded), len(val_rows))
@@ -188,11 +205,22 @@ def analyze_g3(
         null_predictor_correct=null["correct"],
         dev_exclusion_rate=dev_rate,
         val_exclusion_rate=val_rate,
+        val_screen_baseline_rate=val_screen_baseline_rate,
+        candidate_predictions=candidate_predictions,
+        val_outcome_map=val_outcomes,
     )
     verdict.update({
         "analysis": "ICA-G3",
         "null_predictor": null,
         "anti_predictor": anti,
+        "v1_criterion": {
+            "min_accuracy_improvement": spec.V1_MIN_ACCURACY_GAIN,
+            "alpha": spec.V1_ALPHA,
+            "test": "exact one-sided McNemar on paired per-cue correctness",
+            "note": ("Both the minimum effect size and the exact test must be "
+                     "satisfied for V1 to pass; statistical significance alone "
+                     "does not establish predictive usefulness."),
+        },
         "excluded": {
             "dev": list(dev_excluded),
             "val": list(val_excluded),

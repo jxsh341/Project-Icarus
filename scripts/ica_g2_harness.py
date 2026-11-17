@@ -38,6 +38,14 @@ import ica_g2_g3_spec as spec  # noqa: E402
 SNAPSHOT_DIR = ROOT / "data/processed/neuprint_snapshots/run-007"
 PRISTINE_HASH = spec.PRISTINE_HASH
 
+# The package's split file -- the frozen declaration of the VAL candidate
+# population and its body sets.
+PACKAGE_SPLIT = ROOT / "results/ica_g2_g3/G2_G3_SPLIT.json"
+
+# Cache of the candidate body table. Loaded lazily on first use so that
+# importing the harness never requires the package to exist.
+_CANDIDATE_TABLE: dict[str, tuple[int, ...]] | None = None
+
 
 class SeedNotInjected(RuntimeError):
     """Raised when a run is attempted without an explicitly injected seed base.
@@ -52,12 +60,70 @@ class SubstrateIdentityError(RuntimeError):
 
 
 def cue_bodies(cue: str, definition: str) -> tuple[int, ...]:
-    """Return the body IDs actually driven for a cue under a definition."""
-    if cue not in spec.CUES:
-        raise spec.ScopeError(f"unknown cue {cue!r}")
-    if definition not in spec.DEFINITIONS:
-        raise spec.ScopeError(f"unknown definition {definition!r}")
-    return tuple(spec.CUES[cue][definition])
+    """Return the body IDs actually driven for a cue under a definition.
+
+    Two cue namespaces exist:
+
+    * the four DEV location cues (L_A..L_D), whose body sets are frozen in
+      spec.CUES under the "single" and "group" definitions;
+    * the VAL candidate population, whose body sets are NOT frozen in the
+      spec module -- they are generated from the snapshot and the historical
+      record by ica_g2_g3_package.py and live in the package's split file.
+
+    VAL candidates are addressed by their type name with the definition
+    "candidate". Their bodies are loaded from the package's candidate table,
+    so the harness drives EXACTLY the population the package claims to test.
+    A candidate that is not in that table is refused, never defaulted.
+    """
+    if cue in spec.CUES:
+        if definition not in spec.DEFINITIONS:
+            raise spec.ScopeError(f"unknown definition {definition!r}")
+        return tuple(spec.CUES[cue][definition])
+    if definition == "candidate":
+        return candidate_bodies(cue)
+    raise spec.ScopeError(f"unknown cue {cue!r}")
+
+
+def candidate_table() -> dict[str, tuple[int, ...]]:
+    """The VAL candidate body table, loaded from the package's split file.
+
+    Returns {type_name: (body_id, ...)}. The table is read from the frozen
+    package artefact, so the harness cannot drive a body set the package did
+    not declare. An absent or unreadable package is an error, never an empty
+    table that silently passes every check.
+    """
+    global _CANDIDATE_TABLE
+    if _CANDIDATE_TABLE is None:
+        path = PACKAGE_SPLIT
+        if not path.is_file():
+            raise spec.ScopeError(
+                f"VAL candidate table unavailable: {path} not found. The "
+                "package must be generated before VAL cells can be run.")
+        doc = json.loads(path.read_text(encoding="utf-8"))
+        candidates = doc.get("val", {}).get("candidates")
+        if not candidates:
+            raise spec.ScopeError(
+                f"VAL candidate table unavailable: {path} carries no candidates")
+        _CANDIDATE_TABLE = {
+            str(c["type"]): tuple(int(b) for b in c["bodies"])
+            for c in candidates
+        }
+    return _CANDIDATE_TABLE
+
+
+def candidate_bodies(cue: str) -> tuple[int, ...]:
+    """The body IDs for one VAL candidate, by type name."""
+    table = candidate_table()
+    if cue not in table:
+        raise spec.ScopeError(
+            f"unknown VAL candidate {cue!r} (not in the package's candidate table)")
+    return table[cue]
+
+
+def reset_candidate_table() -> None:
+    """Forget the cached candidate table (used by the tests)."""
+    global _CANDIDATE_TABLE
+    _CANDIDATE_TABLE = None
 
 
 def assert_seed_injected(seed_base: int | None) -> int:
@@ -71,6 +137,24 @@ def assert_seed_injected(seed_base: int | None) -> int:
 def build_cell_list() -> list[tuple[str, str, int, str]]:
     """The mandatory cell list (G2 spec section 3.2), in preregistered order."""
     return [tuple(c) for c in spec.MANDATORY_CELLS]  # type: ignore[misc]
+
+
+def build_val_cell_list(
+    reps: int = 4,
+    dose: int = 20,
+    drive_config: str = "incumbent",
+) -> list[tuple[str, str, int, str, int]]:
+    """The VAL cell list: one cell per package candidate, at the incumbent
+    dose and drive, with the package's declared rep count.
+
+    A VAL cell is (candidate_type, "candidate", dose, drive_config, rep).
+    The candidate's bodies come from the package's candidate table, so the
+    cell list is exactly the population the package claims to test.
+    """
+    table = candidate_table()
+    return [(t, "candidate", dose, drive_config, r)
+            for t in sorted(table)
+            for r in range(reps)]
 
 
 def _sugar_drive() -> tuple[int, ...]:

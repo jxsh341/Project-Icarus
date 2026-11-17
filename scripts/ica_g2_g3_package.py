@@ -171,9 +171,21 @@ def load_snapshot():
     return W, nodes, idx, meta
 
 
-def population(idx, W, meta) -> dict[str, list[int]]:
-    """E1 -- the phase-2 population rule, rebuilt from the frozen snapshot."""
+def population(idx, W, meta) -> tuple[dict[str, list[int]], list[int]]:
+    """E1 -- the phase-2 population rule, rebuilt from the frozen snapshot.
+
+    Returns (named_type_groups, unnamed_bodies).
+
+    The UNNAMED aggregate is separated out and NOT returned as a candidate.
+    Every cholinergic body carrying no type name lands in one bucket, so the
+    phase-2 pool contained a single 94-body "type" that is a pooling
+    artefact, not a neuron type: it has no type identity, no homogeneous
+    structure, and no defined candidate definition. It is recorded
+    separately (see the split's "excluded_population" section) rather than
+    silently dropped, so the exclusion is auditable.
+    """
     types: dict[str, list[int]] = {}
+    unnamed: list[int] = []
     for b, r in meta.items():
         if b not in idx:
             continue
@@ -188,13 +200,17 @@ def population(idx, W, meta) -> dict[str, list[int]]:
             continue
         if not (DEGREE_OUT[0] <= out_deg <= DEGREE_OUT[1]):
             continue
+        if not t:
+            unnamed.append(b)
+            continue
         types.setdefault(t, []).append(b)
-    return {t: sorted(ids) for t, ids in sorted(types.items())}
+    return ({t: sorted(ids) for t, ids in sorted(types.items())},
+            sorted(unnamed))
 
 
 def build() -> dict[str, Any]:
     W, nodes, idx, meta = load_snapshot()
-    types = population(idx, W, meta)
+    types, unnamed_bodies = population(idx, W, meta)
 
     # -- DEV values, computed with the SAME code path the predictor uses ----
     dev_rows: list[dict[str, Any]] = []
@@ -235,13 +251,28 @@ def build() -> dict[str, Any]:
         "higher_is_acquirable"
 
     # -- E2: the phase-2 raw screen -----------------------------------------
+    # The screen is applied to EVERY named type-group and its outcome is
+    # RECORDED, not used to remove a candidate from the pool. The screen-
+    # failing candidates stay in the eligible population so that the screen's
+    # exclusion behaviour on VAL is a MEASURED quantity (V5), rather than
+    # zero by construction. The executed VAL set is the screen-SURVIVING
+    # subset; the screen-failing subset is carried in the split as the
+    # measured exclusion population.
     screened: list[dict[str, Any]] = []
+    screen_failing: list[dict[str, Any]] = []
     for t, ids in types.items():
         rs = g3p.route_structure(W, nodes, idx, ids, [])
-        if rs.leg2_max >= STRONG:
-            screened.append({"type": t, "bodies": ids,
-                             "values": g3p.candidate_values(rs)})
+        entry = {"type": t, "bodies": ids, "values": g3p.candidate_values(rs),
+                 "leg2_max": rs.leg2_max}
+        (screened if rs.leg2_max >= STRONG else screen_failing).append(entry)
     screened.sort(key=lambda e: e["type"])
+    screen_failing.sort(key=lambda e: e["type"])
+
+    # The screen's exclusion rate on the population it selects FROM. This is
+    # V5's baseline: the SAME screening process measured on its parent
+    # population. It is NOT the four-cue DEV rate, which describes four
+    # deliberately characterised cues rather than a population.
+    screen_baseline_rate = (len(screen_failing) / len(types)) if types else 0.0
 
     # -- E3: previously measured --------------------------------------------
     measured = measured_types()
@@ -250,12 +281,24 @@ def build() -> dict[str, Any]:
     # -- E4: previously acquired --------------------------------------------
     acquired_hits = [e for e in screened if e["type"] in PRIOR_ACQUIRED]
 
-    eligible = [e for e in screened
-                if e["type"] not in measured and e["type"] not in PRIOR_ACQUIRED]
+    # The ELIGIBLE population is every named type-group that was never
+    # measured and never acquired -- BEFORE the screen is applied. The
+    # screen's exclusion behaviour on this population is the measured V5
+    # quantity.
+    eligible = []
+    for e in screened + screen_failing:
+        if e["type"] in measured or e["type"] in PRIOR_ACQUIRED:
+            continue
+        eligible.append(e)
     eligible.sort(key=lambda e: e["type"])
 
+    # The EXECUTED set: the eligible candidates that pass the screen.
+    executed = [e for e in eligible if e["leg2_max"] >= STRONG]
+    excluded_by_screen = [e for e in eligible if e["leg2_max"] < STRONG]
+    val_exclusion_rate = (len(excluded_by_screen) / len(eligible)) if eligible else 0.0
+
     # -- expected class, from the DEV pattern + structural screening only ---
-    for e in eligible:
+    for e in executed:
         v = e["values"][fitting_predictor]
         if v != v:  # NaN
             e["expected_class"] = "UNKNOWN"
@@ -264,8 +307,8 @@ def build() -> dict[str, Any]:
         else:
             e["expected_class"] = "SUCCEED" if v <= thr else "FAIL"
 
-    n_fail = sum(1 for e in eligible if e["expected_class"] == "FAIL")
-    n_succeed = sum(1 for e in eligible if e["expected_class"] == "SUCCEED")
+    n_fail = sum(1 for e in executed if e["expected_class"] == "FAIL")
+    n_succeed = sum(1 for e in executed if e["expected_class"] == "SUCCEED")
     if n_fail < spec.VAL_MIN_EXPECTED_FAIL or n_succeed < spec.VAL_MIN_EXPECTED_SUCCEED:
         raise SystemExit(
             f"VAL class balance insufficient: {n_fail} expected-fail, "
@@ -285,7 +328,21 @@ def build() -> dict[str, Any]:
             "expected_class": e["expected_class"],
             "values": {k: e["values"][k] for k in sorted(e["values"])},
         }
-        for e in eligible
+        for e in executed
+    ]
+
+    # The screen-failing candidates are NOT executed -- they are the
+    # measured exclusion population. They are recorded so the screen's
+    # exclusion behaviour on VAL is auditable.
+    excluded_by_screen_records = [
+        {
+            "type": e["type"],
+            "bodies": e["bodies"],
+            "body_count": len(e["bodies"]),
+            "leg2_max": e["leg2_max"],
+            "values": {k: e["values"][k] for k in sorted(e["values"])},
+        }
+        for e in excluded_by_screen
     ]
 
     # -- seed allocation ----------------------------------------------------
@@ -303,7 +360,7 @@ def build() -> dict[str, Any]:
     # VAL: one cell per eligible candidate, 4 reps each, at the incumbent
     # dose and drive. The candidate definition is the type-group itself.
     val_alloc: list[dict[str, Any]] = []
-    for i, e in enumerate(eligible):
+    for i, e in enumerate(executed):
         for rep in range(4):
             base = VAL_SEED_BASE + (i * 4 + rep) * VAL_SEED_STRIDE
             val_alloc.append({
@@ -379,13 +436,21 @@ def build() -> dict[str, Any]:
                 "rationale": (
                     "Candidates held out entirely -- never acquired, never "
                     "screened for outcome, never measured. Drawn from the "
-                    "phase-2 screened population, with every previously "
-                    "measured and previously acquired group removed."),
+                    "named cholinergic type-group population, with every "
+                    "previously measured and previously acquired group "
+                    "removed."),
                 "eligibility_rules": {
                     "E1_population": (
-                        "cholinergic, non-sensory/motor type-groups in the "
-                        "frozen snapshot, degree bands 5<=in<=400, 5<=out<=200"),
-                    "E2_phase2_screen": f"max_leg2 >= {STRONG}",
+                        "cholinergic, non-sensory/motor NAMED type-groups in "
+                        "the frozen snapshot, degree bands 5<=in<=400, "
+                        "5<=out<=200. Bodies with no type name are excluded "
+                        "from the candidate population (see "
+                        "excluded_population)."),
+                    "E2_phase2_screen": (
+                        f"max_leg2 >= {STRONG}. The screen is RECORDED on "
+                        "every eligible candidate, not used to remove one: "
+                        "the screen-failing candidates are the measured "
+                        "exclusion population on which V5 is evaluated."),
                     "E3_never_measured": (
                         "no measurement artefact under results/ names the type"),
                     "E4_never_acquired": (
@@ -398,12 +463,53 @@ def build() -> dict[str, Any]:
                     for e in measured_hits],
                 "excluded_previously_acquired": [e["type"] for e in acquired_hits],
                 "eligible_count": len(eligible),
+                "executed_count": len(executed),
                 "expected_fail_count": n_fail,
                 "expected_succeed_count": n_succeed,
                 "expected_class_rule": (
                     f"{fitting_predictor} {'>=' if higher_is_acquirable else '<='} "
                     f"{thr} (DEV-fitted, transferred unchanged)"),
+                "screen": {
+                    "criterion": f"max_leg2 >= {STRONG}",
+                    "population_size": len(eligible),
+                    "excluded_count": len(excluded_by_screen),
+                    "surviving_count": len(executed),
+                    "exclusion_rate": round(val_exclusion_rate, 6),
+                    "baseline_exclusion_rate": round(screen_baseline_rate, 6),
+                    "baseline_population": (
+                        "the E1 parent population -- the same screening "
+                        "process measured on the population it selects FROM. "
+                        "The four-cue DEV rate is NOT the baseline: DEV is a "
+                        "deliberately characterised four-cue sample, not a "
+                        "population, and comparing a population rate against "
+                        "it mixes two sampling regimes."),
+                    "difference_from_baseline": round(
+                        val_exclusion_rate - screen_baseline_rate, 6),
+                    "margin": spec.V5_EXCLUSION_MARGIN,
+                    "bounded": bool(
+                        val_exclusion_rate
+                        <= screen_baseline_rate + spec.V5_EXCLUSION_MARGIN),
+                },
                 "candidates": val_candidates,
+                "excluded_by_screen": excluded_by_screen_records,
+            },
+            "excluded_population": {
+                "unnamed_aggregate": {
+                    "n_bodies": len(unnamed_bodies),
+                    "bodies": unnamed_bodies,
+                    "classification": "POOLING ARTEFACT -- NOT A NEURON TYPE",
+                    "reason": (
+                        "Every cholinergic body carrying no type name lands in "
+                        "one bucket. The phase-2 pool therefore contained a "
+                        "single 94-body 'type' that is not a neuron type: it "
+                        "has no type identity, no homogeneous structure, and "
+                        "no defined candidate definition. It is excluded from "
+                        "the candidate population and recorded here so the "
+                        "exclusion is auditable rather than silent. Its "
+                        "in_degree was 2574 -- a pool-wide sum, not a "
+                        "type-level quantity -- so it was also an extreme "
+                        "outlier under P-6."),
+                },
             },
         },
         "seeds": {
@@ -431,7 +537,7 @@ def build() -> dict[str, Any]:
             "dev_cells": len(dev_cells),
             "dev_reps_per_cell": 4,
             "dev_allocations": dev_alloc,
-            "val_candidates": len(eligible),
+            "val_candidates": len(executed),
             "val_reps_per_candidate": 4,
             "val_allocations": val_alloc,
             "prior_seed_spaces": {
