@@ -173,7 +173,7 @@ Regenerated from the frozen snapshot. **The previous hashes are not carried forw
 | `results/ica_g2_g3/G2_G3_SPLIT.json` | regenerated |
 | `results/ica_g2_g3/G2_G3_SEED_MANIFEST.json` | regenerated |
 
-**Branch:** `feature/ica-g2-g3-remediation` (unchanged from the review). **Commit:** `REMEDIATION_COMMIT` (the commit carrying these changes).
+**Branch:** `feature/ica-g2-g3-remediation` (unchanged from the review). **Commit:** `7231c28` (the commit carrying these changes).
 
 ---
 
