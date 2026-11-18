@@ -1,0 +1,56 @@
+
+# Mutation ledger -- G2/G3 package
+
+Every mutation below was applied to a scratch COPY of the tree and the full
+protocol test file was run against it. A mutant that SURVIVES would mean the
+suite cannot detect the defect it is meant to prevent.
+
+| # | Mutant | Reverts | Caught by | Result |
+|---|---|---|---|---|
+| 1 | `v1_absolute_count` | V1's absolute-count criterion -> the pre-redesign form | `test_g3_predictive_verdict`, `test_g3_perfect_transfer_is_not_criterion_too_weak`, `test_g3_coin_flip_is_not_predictive`, `test_g3_significance_alone_does_not_establish_usefulness`, `test_g3_criterion_too_weak_does_not_fire_at_the_frozen_n`, `test_g3_untestable_band_boundaries` (6 failed, 106 passed) | **CAUGHT** |
+| 2 | `v5_dev_baseline` | V5's population-consistent baseline -> DEV's 0.5 | `test_g3_v5_uses_the_screen_baseline_not_the_dev_rate` (1 failed, 111 passed) | **CAUGHT** |
+| 3 | `aggregate_readmitted` | the 94-body aggregate removed from the package | `test_package_split_is_byte_identical_on_regeneration` (1 failed, 111 passed) | **CAUGHT** |
+| 4 | `harness_not_executable` | the harness's VAL-executability | `test_harness_can_execute_every_package_val_candidate` (1 failed, 111 passed) | **CAUGHT** |
+| 5 | `drop_criterion_too_weak` | the semantic CRITERION-TOO-WEAK trigger removed | `test_g3_criterion_too_weak_is_reachable_and_not_vacuous`, `test_g3_untestable_band_boundaries` (2 failed, 110 passed) | **CAUGHT** |
+| 6 | `v5_old_margin` | V5's margin -> the carried-over 0.25 | `test_g3_v5_baseline_is_the_screen_parent_population`, `test_package_split_is_byte_identical_on_regeneration` (2 failed, 110 passed) | **CAUGHT** |
+
+**6 of 6 caught. 0 survived.**
+
+## Two methodological corrections found while assembling this ledger
+
+1. **The first four runs were CONTAMINATED and have been re-run.** The scratch
+   builder did not copy `fly/`, so the mutant tree raised
+   `ModuleNotFoundError: No module named 'fly'` in six places. Those failures
+   were *copy artefacts, not signal*: a mutant could have been reported CAUGHT
+   when the real assertion never ran. The builder now copies `fly/`, and all
+   four were re-run clean. The difference is visible in the result: `v5_dev_baseline`
+   originally failed **6** tests (six import errors plus noise) and fails **1**
+   precise test clean -- `test_g3_v5_uses_the_screen_baseline_not_the_dev_rate`,
+   which is the test that actually pins the defect.
+
+2. **A mutation must be caught by the test that PINS THE DEFECT, not merely by
+   any failing test.** Mutants 2, 3 and 4 each fail exactly one test, and each
+   of those tests names the property at issue. That is the evidence that the
+   suite is sensitive to the specific defect rather than incidentally noisy.
+
+Mutants 5 and 6 cover the two defects the independent review found in the
+remediation itself -- the unreachable CRITERION-TOO-WEAK class and the
+carried-over V5 margin. Mutant 5's failure is an exact-verdict assertion
+(`AssertionError: [..., 'the best trivial predictor leaves less than the
+prespecified minimum attainable improvement, so the criterion cannot be
+evaluated on this outcome balance']`), not a disjunction that could pass on
+either branch.
+
+## Reproduction
+
+```
+cd <scratch>
+uv run python build_mutant.py <mutant-name>
+cd mutant && uv run pytest tests/test_ica_g2_g3_protocol.py -q --tb=line
+```
+
+The builder copies `scripts`, `tests`, `fly`, the needed `data/processed`
+subtrees and `results/ica_g2_g3`, then applies the named mutation. It
+deliberately does not copy `results/phase4` or `results/phase6` (Windows
+MAX_PATH limits on the deep `ckpt_r0/weights_trial_*.npz` trees); the G2/G3
+suite does not read them.
