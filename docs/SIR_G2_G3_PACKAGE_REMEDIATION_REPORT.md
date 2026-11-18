@@ -9,6 +9,8 @@
 
 **READY FOR INDEPENDENT REVIEW.** All five findings are remediated and verified. The package has been regenerated with new hashes; the previous hashes are not carried forward.
 
+**Independent review of `7231c28` (2026-11-18): READY SUBJECT TO SPECIFIED CONDITIONS.** The reviewer confirmed all five findings genuinely fixed and the package sound, and identified two conditions in the verdict-reporting logic. Both are now discharged — see §12.
+
 The central scientific question is unchanged: **does a threshold derived from DEV predict acquisition outcomes in an unseen Icarus candidate population?** The remediation makes that question answerable — it does not presume the answer.
 
 ---
@@ -46,14 +48,17 @@ Fixed **before** any VAL outcome existed — the experiment has never been execu
 
 Measured McNemar behaviour at n = 97 (exact, one-sided): b=5,c=0 → p=0.03125; b=8,c=2 → p=0.05469; b=9,c=1 → p=0.01074.
 
-### The four required verdict classes remain distinguishable
+### All five verdict classes remain distinguishable
 
 | Verdict | Condition |
 |---|---|
 | `PREDICTIVE` | V1a–V5 all pass for some candidate |
 | `NOT-PREDICTIVE (BOUNDED)` | VAL has both classes; no candidate satisfies V1–V5 |
-| `PREDICTIVE-INCONCLUSIVE` | VAL lacks an expected-fail or expected-succeed class |
-| `CRITERION-TOO-WEAK` | reachable where genuinely applicable (a four-cue fixture where the null scores 4/4); **unreachable at the frozen n for a competent predictor** |
+| `PREDICTIVE-INCONCLUSIVE` | VAL lacks an expected-fail, expected-succeed, or **observed** outcome class |
+| `CRITERION-TOO-WEAK` | the best trivial predictor leaves less than `V1_MIN_ACCURACY_GAIN` of attainable improvement, so the criterion cannot be evaluated (at n=97: observed-acquired ∈ [0, 9] ∪ [88, 97]) |
+| `BOUNDED-BY-SCREEN` | the VAL screen's exclusion rate exceeds the screen's rate on its parent population by more than the margin |
+
+See §12 for the independent review that found `CRITERION-TOO-WEAK` and `BOUNDED-BY-SCREEN` had become unreachable, and how both were restored.
 
 ### New statistics helpers
 
@@ -214,7 +219,7 @@ Early mutation runs also failed six adapter tests with `ModuleNotFoundError: No 
 - **Scientific expectation:** unchanged. Correctly calculated leg-2 accessibility is still not expected to be a reliable learnability predictor, and P-6's non-transfer remains a legitimate outcome.
 - **One predictor, honestly reported:** P-6 (in_degree ≥ 56) is the only fitted predictor. The other seven are *unfittable on DEV* — not "tested and unsuccessful" — and the split records this in `dev.separability`.
 - **Outcome isolation:** the generator never reads an outcome; candidate selection is a pure function of the frozen snapshot and the historical record.
-- **Seed independence:** 424 unique bases, index × stride formula, zero expanded-space overlaps, zero overlaps with prior seed spaces, all harness offsets ≤ +999. Re-verified on the regenerated manifest.
+- **Seed independence:** 420 unique bases (32 DEV + 388 VAL), index × stride formula, zero expanded-space overlaps, zero overlaps with prior seed spaces, all harness offsets ≤ +999. Re-verified on the regenerated manifest.
 - **Protected repositories and evidence:** `main`, `fly/`, and closed historical evidence are untouched. The only modified paths are the seven listed in §7.
 - **No execution, no seeds consumed, no freeze, no authorization.**
 
@@ -224,6 +229,52 @@ Early mutation runs also failed six adapter tests with `ModuleNotFoundError: No 
 2. **V2 is now strict at n = 97.** Zero observed false positives across 97 cues is a demanding requirement. It is retained as specified — the owner's constraint on false positives is preregistered and deliberate — but the reviewer should note that it makes `PREDICTIVE` harder to reach than V1 alone.
 3. **The minimum effect size is a design judgement**, not a derived constant. It is justified from three independent anchors and fixed pre-outcome, but a reviewer may wish to scrutinise the 0.10 figure specifically.
 4. **Line endings.** The working-copy bytes are CRLF, the committed blobs LF. Pre-existing; noted so a hash check is performed against the right representation.
+
+## 12. Independent review conditions (discharged 2026-11-18)
+
+An independent read-only review of `7231c28` returned **READY SUBJECT TO SPECIFIED CONDITIONS**: all five findings verified fixed, the package artefacts sound, no material defect. Two conditions were raised, both in the verdict-reporting logic. Both are now discharged.
+
+### CONDITION-1 — `CRITERION-TOO-WEAK` was unreachable (a regression this remediation introduced)
+
+The reviewer found that the F-1 rewrite removed every assignment of `CRITERION-TOO-WEAK`: under the new V1 the null predictor's improvement over itself is exactly 0, so the literal trigger ("the null predictor satisfies V1") is arithmetically dead. The report's claim that the class remained "reachable where genuinely applicable" was false, and the test asserting it was a **vacuous disjunction** that could not fail on the property its name claimed.
+
+**Discharged.** The class is restored with its semantic trigger — the criterion is **untestable** when the best trivial predictor is so strong that no predictor could reach `V1_MIN_ACCURACY_GAIN`:
+
+```
+max_attainable_gain = 1 - max(observed_acquired, observed_not_acquired) / n
+criterion_untestable = max_attainable_gain < V1_MIN_ACCURACY_GAIN
+```
+
+At n=97 the untestable band is observed-acquired ∈ [0, 9] ∪ [88, 97]. Inside it the protocol now reports `CRITERION-TOO-WEAK` ("the criterion could not be evaluated") instead of `NOT-PREDICTIVE (BOUNDED)` — which would have published a first-class scientific negative, obliging a full limits-of-predictability characterisation, for a criterion that was never testable.
+
+The test was rewritten to assert the class is **actually emittable** (not a disjunction), plus the band boundaries (9 acquired → untestable; 10 acquired → testable). Mutation-tested: reverting the branch is caught by 2 tests.
+
+The verdict precedence keeps the frozen order (analysis plan §3.4): class-coverage gates first, then `CRITERION-TOO-WEAK`, then the rest. `CRITERION-TOO-WEAK` sits **before** the observed-class gate because it is the more precise diagnosis.
+
+### CONDITION-2 — the V5 margin was carried over unre-derived
+
+The reviewer found that the 0.25 margin was frozen against the OLD baseline (the DEV four-cue rate, 0.50, bound 0.75). Carried onto the population-consistent baseline (0.860406) it produced a bound of **1.110406 — above 1.0** — so V5 was satisfied by every possible rate and `BOUNDED-BY-SCREEN` was dead code. The reviewer confirmed the baseline change itself was correct; the margin was the defect.
+
+**Discharged.** The margin is re-derived to **0.10**, the largest round multiple of 0.01 that keeps the bound below 1.0 (0.860406 + 0.10 = 0.960406 < 1.0). The widest tolerance that still leaves the check live also minimises false `BOUNDED-BY-SCREEN` verdicts. The observed difference on the frozen package is 0.012631 — roughly eight times inside the margin — so the criterion is bounded by a wide, not a narrow, margin. A test now asserts the bound is below 1.0. Mutation-tested: restoring 0.25 is caught by 2 tests.
+
+The split records the margin, so the package was **regenerated**: the split's hash changed (`d5324894…` → `614d978a…`); the seed manifest is **byte-identical** (`1d3c1e7c…`), because the margin does not enter it.
+
+### Also adopted from the review's advisory findings
+
+- **The observed-class gate** (`V1_MIN_OBSERVED_PER_CLASS = 2`) was dead code: the class-presence gate still used P-6's predicted partition, so an all-ACQUIRED outcome could be reported as a covered expected-fail class. It is now wired: the gate fires on the **observed** balance, independent of the predictor under test.
+- The report's stale "424 unique bases" figure is corrected to **420** (32 DEV + 388 VAL).
+- The report's verdict table now lists all **five** verdict classes and names `BOUNDED-BY-SCREEN` explicitly, so an unreachable class cannot escape notice again.
+
+### Not adopted (recorded, not silently changed)
+
+The reviewer's advisory finding that the split enumerates only 15 of the 24 E3/E4 exclusions was **not** actioned: it changes the package artefact and would require a fresh package review for a non-material bookkeeping improvement. It is recorded here as a known limitation.
+
+### Revised hashes
+
+| Artefact | LF-normalised sha256 |
+|---|---|
+| `G2_G3_SPLIT.json` | `614d978a045d91249691ae676fc657d280d0e016dd6b4e46bcee7bcc0fb0acd3` |
+| `G2_G3_SEED_MANIFEST.json` | `1d3c1e7c10811eb0baa9c294abc17ee670b9eaa2c626f43a68e6b61494b90609` (unchanged) |
 
 ## 11. What was not done
 

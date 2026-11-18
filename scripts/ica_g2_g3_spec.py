@@ -191,7 +191,25 @@ V1_MIN_OBSERVED_PER_CLASS = 2
 # on the four deliberately-characterised DEV cues: DEV is four hand-picked
 # cues, not a population sample, and comparing a population rate against a
 # four-cue rate mixes two different sampling regimes.
-V5_EXCLUSION_MARGIN = 0.25
+#
+# MARGIN RE-DERIVED 2026-11-18 against the E1-parent baseline. The old
+# margin of 0.25 was frozen against the OLD baseline (the DEV four-cue rate,
+# 0.50), where the bound was 0.75. Carried over unchanged onto the
+# population-consistent baseline (0.860406) it produced a bound of 1.110406
+# -- ABOVE 1.0 -- so V5 was satisfied by every possible rate and the
+# BOUNDED-BY-SCREEN branch was dead code. That was a defect introduced by
+# the baseline change, not by the baseline change itself.
+#
+# Derivation: the bound must stay strictly BELOW 1.0 so the criterion is
+# not satisfied by construction and the branch remains emittable. That
+# requires margin < 1.0 - 0.860406 = 0.139594. The margin is therefore the
+# LARGEST round multiple of 0.01 that keeps the bound below 1.0 (0.10 ->
+# bound 0.960406): the widest tolerance that still leaves the check live,
+# which also minimises false BOUNDED-BY-SCREEN verdicts. The observed
+# difference on the frozen package is 0.012631 -- roughly eight times
+# inside the margin -- so the criterion is bounded by a wide, not a narrow,
+# margin.
+V5_EXCLUSION_MARGIN = 0.10
 
 # Evidence-requirements section 2 -- the six mandatory substrate-participation
 # items. An arm missing any one is INVALID, not PASS-with-caveats.
@@ -665,12 +683,62 @@ def g3_verdict(
                 (criteria[best]["V1_pass"], criteria[best]["V1_accuracy"]):
             best = pid
 
+    # OBSERVED outcome classes. The expected-class gate above checks that the
+    # EXECUTED set covered both of P-6's PREDICTED classes (an execution-
+    # completeness check). This gate checks the classes that were actually
+    # OBSERVED, which is what "at least one of each outcome class" means in
+    # the protocol and what discrimination must be tested on. Conflating the
+    # two would let an all-ACQUIRED outcome be reported as a covered
+    # expected-fail class.
+    observed_acquired = 0
+    observed_not_acquired = 0
+    if val_outcome_map:
+        observed_acquired = sum(1 for o in val_outcome_map.values()
+                                if o == "ACQUIRED")
+        observed_not_acquired = len(val_outcome_map) - observed_acquired
+
+    # The criterion is UNTESTABLE when the best trivial predictor is so
+    # strong that NO predictor could reach the prespecified minimum
+    # improvement: the maximum attainable gain is 1 - best_trivial_accuracy,
+    # and if that is below V1_MIN_ACCURACY_GAIN the protocol cannot decide
+    # anything. Reporting NOT-PREDICTIVE (BOUNDED) there would publish a
+    # first-class scientific NEGATIVE -- which obliges a full
+    # limits-of-predictability characterisation -- when the truth is that the
+    # criterion could not be evaluated.
+    criterion_untestable = False
+    max_attainable_gain = None
+    if val_outcome_map and len(val_outcome_map) > 0:
+        n_obs = len(val_outcome_map)
+        best_trivial_accuracy = max(observed_acquired, observed_not_acquired) / n_obs
+        max_attainable_gain = 1.0 - best_trivial_accuracy
+        criterion_untestable = max_attainable_gain < V1_MIN_ACCURACY_GAIN
+
     if len(present_fail) < VAL_MIN_EXPECTED_FAIL:
         reasons.append("VAL lacks the expected-fail outcome class")
     if len(present_succeed) < VAL_MIN_EXPECTED_SUCCEED:
         reasons.append("VAL lacks the expected-succeed outcome class")
+    if val_outcome_map and observed_acquired < V1_MIN_OBSERVED_PER_CLASS:
+        reasons.append("VAL lacks the observed acquired outcome class")
+    if val_outcome_map and observed_not_acquired < V1_MIN_OBSERVED_PER_CLASS:
+        reasons.append("VAL lacks the observed not-acquired outcome class")
+    if criterion_untestable:
+        reasons.append(
+            "the best trivial predictor leaves less than the prespecified "
+            "minimum attainable improvement, so the criterion cannot be "
+            "evaluated on this outcome balance")
 
     if len(present_fail) < VAL_MIN_EXPECTED_FAIL or len(present_succeed) < VAL_MIN_EXPECTED_SUCCEED:
+        verdict = "PREDICTIVE-INCONCLUSIVE"
+    elif criterion_untestable:
+        # MORE PRECISE than the observed-class gate below: when the trivial
+        # predictor is so strong that no predictor could reach the minimum
+        # improvement, the criterion could not be evaluated AT ALL -- which is
+        # a stronger and more accurate statement than "one observed class is
+        # under-represented". This branch therefore precedes the
+        # observed-class gate.
+        verdict = "CRITERION-TOO-WEAK"
+    elif val_outcome_map and (observed_acquired < V1_MIN_OBSERVED_PER_CLASS
+                              or observed_not_acquired < V1_MIN_OBSERVED_PER_CLASS):
         verdict = "PREDICTIVE-INCONCLUSIVE"
     elif not v5_bounded:
         # V5 is checked BEFORE the "no candidate satisfies V1..V5" branch. A screen
@@ -725,6 +793,16 @@ def g3_verdict(
             "dev": dev_exclusion_rate,
             "val": val_exclusion_rate,
             "screen_baseline": val_screen_baseline_rate,
+            "v5_margin": V5_EXCLUSION_MARGIN,
+            "v5_bound": val_screen_baseline_rate + V5_EXCLUSION_MARGIN,
+        },
+        "observed_outcome_classes": {
+            "acquired": observed_acquired,
+            "not_acquired": observed_not_acquired,
+            "min_per_class": V1_MIN_OBSERVED_PER_CLASS,
+            "criterion_untestable": criterion_untestable,
+            "max_attainable_gain": (round(max_attainable_gain, 6)
+                                    if max_attainable_gain is not None else None),
         },
     }
 

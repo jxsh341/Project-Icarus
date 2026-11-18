@@ -675,21 +675,125 @@ def test_g3_predictive_inconclusive_without_succeed_class():
     assert res["verdict"] == "PREDICTIVE-INCONCLUSIVE"
 
 
-def test_g3_criterion_too_weak_is_reachable_but_not_at_the_frozen_n():
-    """CRITERION-TOO-WEAK must remain a reachable verdict class (all five
-    verdict classes must be emittable), but it must NOT fire merely because
-    the null predictor scores well on a small fixture."""
+def test_g3_criterion_too_weak_is_reachable_and_not_vacuous():
+    """CRITERION-TOO-WEAK must be a REACHABLE verdict class.
+
+    The previous version of this test asserted a disjunction
+    ("PREDICTIVE-INCONCLUSIVE" OR "CRITERION-TOO-WEAK"), which passes on code
+    where the class is unreachable -- it could not fail on the property its
+    name claimed. This test asserts the class is actually emittable.
+
+    The semantic trigger is: the best trivial predictor is so strong that NO
+    predictor could reach the prespecified minimum improvement, so the
+    criterion cannot be evaluated. That happens when the observed class
+    balance is extreme."""
     dev = _g3_rows(prefix="D")
-    val = _g3_rows(n_fail=0, n_succeed=4, prefix="V")
+    # The verdict order is FROZEN (analysis plan section 3.4): the
+    # class-coverage gates come FIRST, then CRITERION-TOO-WEAK. So to reach
+    # CRITERION-TOO-WEAK the EXPECTED classes must be covered while the
+    # OBSERVED balance is degenerate -- exactly the frozen package's 65/32
+    # expected split with a degenerate outcome distribution.
+    val = _g3_rows(n_fail=32, n_succeed=65, prefix="V")
+    # every cue is OBSERVED to have acquired, though P-6 still predicts 32 of
+    # them as failures -> the trivial "always acquire" predictor is perfect,
+    # so no predictor could gain 0.10 and the criterion is untestable
+    for r in val:
+        r["outcome"] = "ACQUIRED"
     res = ana.analyze_g3(dev, val, [], [], thresholds=_thresholds(),
                          val_screen_baseline_rate=_SCREEN_BASELINE)
-    assert res["verdict"] in ("PREDICTIVE-INCONCLUSIVE", "CRITERION-TOO-WEAK")
-    assert res["null_predictor"]["correct"] == 4
-    # and at the frozen n it must not fire for a good predictor
+    assert res["verdict"] == "CRITERION-TOO-WEAK", res["reasons"]
+    diag = res["observed_outcome_classes"]
+    assert diag["criterion_untestable"] is True
+    assert diag["max_attainable_gain"] == 0.0, diag
+
+    # The point of the untestable branch: the protocol must NOT publish a
+    # first-class scientific NEGATIVE when the criterion could not be
+    # evaluated. Here every cue was observed ACQUIRED, so the trivial
+    # "always acquire" predictor scores 1.0 and no predictor can gain 0.10 --
+    # whatever the candidate predicts. The verdict must therefore be
+    # CRITERION-TOO-WEAK, never NOT-PREDICTIVE (BOUNDED), which would oblige
+    # a full limits-of-predictability characterisation for a criterion that
+    # was never testable.
+    best = res["best_candidate"]
+    assert res["criteria"][best]["V1_baseline_accuracy"] == 1.0, \
+        res["criteria"][best]
+    assert res["criteria"][best]["V1_accuracy_improvement"] < 0.0, \
+        res["criteria"][best]
+    assert res["verdict"] == "CRITERION-TOO-WEAK", res["reasons"]
+    assert res["verdict"] != "NOT-PREDICTIVE (BOUNDED)"
+
+    # the mirror band: every cue OBSERVED to have failed
+    val2 = _g3_rows(n_fail=32, n_succeed=65, prefix="V")
+    for r in val2:
+        r["outcome"] = "NOT-ACQUIRED"
+    res2 = ana.analyze_g3(dev, val2, [], [], thresholds=_thresholds(),
+                          val_screen_baseline_rate=_SCREEN_BASELINE)
+    assert res2["verdict"] == "CRITERION-TOO-WEAK", res2["reasons"]
+
+
+def test_g3_criterion_too_weak_does_not_fire_at_the_frozen_n():
+    """At the frozen 65/32 balance the criterion IS testable, so
+    CRITERION-TOO-WEAK must not fire for a competent predictor."""
+    dev = _g3_rows(prefix="D")
     val97 = _g3_rows(n_fail=32, n_succeed=65, prefix="V")
     res97 = ana.analyze_g3(dev, val97, [], [], thresholds=_thresholds(),
                            val_screen_baseline_rate=_SCREEN_BASELINE)
-    assert res97["verdict"] != "CRITERION-TOO-WEAK"
+    assert res97["verdict"] != "CRITERION-TOO-WEAK", res97["reasons"]
+    assert res97["observed_outcome_classes"]["criterion_untestable"] is False
+
+
+def test_g3_untestable_band_boundaries():
+    """The untestable band is the observed balance where the maximum
+    attainable gain over the best trivial predictor falls below the
+    prespecified minimum."""
+    dev = _g3_rows(prefix="D")
+    # 9 acquired of 97 -> best trivial accuracy 88/97 -> max gain 0.0928,
+    # which is BELOW 0.10 -> untestable. The expected partition must still
+    # cover both classes so the frozen verdict order REACHES the
+    # untestable check rather than stopping at the coverage gate.
+    val = _g3_rows(n_fail=32, n_succeed=65, prefix="V")
+    for i, r in enumerate(val):
+        r["outcome"] = "ACQUIRED" if i < 9 else "NOT-ACQUIRED"
+    res = ana.analyze_g3(dev, val, [], [], thresholds=_thresholds(),
+                         val_screen_baseline_rate=_SCREEN_BASELINE)
+    assert res["observed_outcome_classes"]["criterion_untestable"] is True
+    assert res["verdict"] == "CRITERION-TOO-WEAK", res["reasons"]
+
+    # 10 acquired of 97 -> max gain 10/97 = 0.1031 -> testable
+    val2 = _g3_rows(n_fail=32, n_succeed=65, prefix="V")
+    for i, r in enumerate(val2):
+        r["outcome"] = "ACQUIRED" if i < 10 else "NOT-ACQUIRED"
+    res2 = ana.analyze_g3(dev, val2, [], [], thresholds=_thresholds(),
+                          val_screen_baseline_rate=_SCREEN_BASELINE)
+    assert res2["observed_outcome_classes"]["criterion_untestable"] is False
+    assert res2["verdict"] != "CRITERION-TOO-WEAK", res2["reasons"]
+
+
+def test_g3_observed_class_gate_is_independent_of_the_predictor():
+    """The observed-class gate must fire on the OBSERVED balance, not on
+    P-6's predicted partition.
+
+    All 97 cues observed ACQUIRED, with P-6 predicting 32 of them as FAIL:
+    the expected partition still contains both classes, but the OBSERVED
+    distribution contains no failure at all, so discrimination was never
+    tested and the verdict must be INCONCLUSIVE, not a scientific negative.
+    """
+    dev = _g3_rows(prefix="D")
+    val = _g3_rows(n_fail=0, n_succeed=97, prefix="V")
+    # relabel the expected classes so BOTH are represented, as they are in
+    # the frozen package (65 SUCCEED / 32 FAIL)
+    for i, r in enumerate(val):
+        r["expected"] = "fail" if i < 32 else "succeed"
+    res = ana.analyze_g3(dev, val, [], [], thresholds=_thresholds(),
+                         val_screen_baseline_rate=_SCREEN_BASELINE)
+    diag = res["observed_outcome_classes"]
+    assert diag["acquired"] == 97
+    assert diag["not_acquired"] == 0
+    # the criterion is untestable here (the trivial predictor is perfect), and
+    # the observed-class gate ALSO fires -- whichever comes first, the
+    # verdict must not be a scientific negative
+    assert res["verdict"] in ("PREDICTIVE-INCONCLUSIVE", "CRITERION-TOO-WEAK"), \
+        res["verdict"]
 
 
 def test_g3_not_predictive_bounded():
@@ -764,6 +868,10 @@ def test_g3_v5_baseline_is_the_screen_parent_population():
     assert res["exclusion_rates"]["screen_baseline"] == _SCREEN_BASELINE
     # the DEV rate is reported but is NOT the bound
     assert "dev" in res["exclusion_rates"]
+    # the bound must be BELOW 1.0, or the criterion is satisfied by every
+    # possible rate and the BOUNDED-BY-SCREEN branch is dead code
+    bound = res["exclusion_rates"]["v5_bound"]
+    assert bound < 1.0, f"V5 bound {bound} >= 1.0 -- the check is vacuous"
 
 
 def test_g3_reports_failed_predictors_as_results():

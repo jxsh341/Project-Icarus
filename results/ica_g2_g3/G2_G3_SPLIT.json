@@ -259,7 +259,7 @@
    "baseline_exclusion_rate": 0.860406,
    "baseline_population": "the E1 parent population -- the same screening process measured on the population it selects FROM. The four-cue DEV rate is NOT the baseline: DEV is a deliberately characterised four-cue sample, not a population, and comparing a population rate against it mixes two sampling regimes.",
    "difference_from_baseline": 0.012631,
-   "margin": 0.25,
+   "margin": 0.1,
    "bounded": true
   },
   "candidates": [
