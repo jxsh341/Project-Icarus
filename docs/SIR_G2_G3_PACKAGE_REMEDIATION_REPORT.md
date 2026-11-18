@@ -230,6 +230,10 @@ Early mutation runs also failed six adapter tests with `ModuleNotFoundError: No 
 3. **The minimum effect size is a design judgement**, not a derived constant. It is justified from three independent anchors and fixed pre-outcome, but a reviewer may wish to scrutinise the 0.10 figure specifically.
 4. **Line endings.** The working-copy bytes are CRLF, the committed blobs LF. Pre-existing; noted so a hash check is performed against the right representation.
 
+## 11. What was not done
+
+No seeds consumed, no cells executed, no package frozen, no authorization record created, no changes to `main`, `fly/`, or closed historical evidence. The package has been regenerated and is presented for the new independent review — it is not frozen.
+
 ## 12. Independent review conditions (discharged 2026-11-18)
 
 An independent read-only review of `7231c28` returned **READY SUBJECT TO SPECIFIED CONDITIONS**: all five findings verified fixed, the package artefacts sound, no material defect. Two conditions were raised, both in the verdict-reporting logic. Both are now discharged.
@@ -275,7 +279,3 @@ The reviewer's advisory finding that the split enumerates only 15 of the 24 E3/E
 |---|---|
 | `G2_G3_SPLIT.json` | `614d978a045d91249691ae676fc657d280d0e016dd6b4e46bcee7bcc0fb0acd3` |
 | `G2_G3_SEED_MANIFEST.json` | `1d3c1e7c10811eb0baa9c294abc17ee670b9eaa2c626f43a68e6b61494b90609` (unchanged) |
-
-## 11. What was not done
-
-No seeds consumed, no cells executed, no package frozen, no authorization record created, no changes to `main`, `fly/`, or closed historical evidence. The package has been regenerated and is presented for the new independent review — it is not frozen.
