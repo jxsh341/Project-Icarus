@@ -48,6 +48,82 @@ class Semantics(enum.Enum):
     V_CLIP = "v_clip"    # w <- w + eta*x*y ; frozen at zero crossing
 
 
+#: The acquisition window.
+#:
+#: ``WINDOW_HOPS_LEG1`` (1) is the FROZEN L1 definition: only the cue's own
+#: 1-hop targets are eligible for potentiation. Every committed result in this
+#: repository was produced under it and its semantics are unchanged here.
+#:
+#: ``WINDOW_HOPS_LEG2`` (2) is the REGISTERED mechanism-experiment arm: it
+#: ADDS cue-gated leg-2 eligibility. The postsynaptic neuron must itself be
+#: one of the cue's 1-hop targets, so this is NOT open-ended 2-hop
+#: eligibility -- the cue's own activity is the eligibility source and the
+#: pre-synaptic rate is the CUE's rate, not the intermediate neuron's.
+#:
+#: This constant is the single source of truth for the arm's identity: the
+#: substrate API and the training driver both read it, so the mechanism cannot
+#: be re-implemented twice and drift.
+WINDOW_HOPS_LEG1 = 1
+WINDOW_HOPS_LEG2 = 2
+
+#: The set of recognised acquisition windows. An unrecognised value is
+#: refused rather than silently downgraded: a mechanism that is not the one
+#: asked for must not be the one that runs.
+VALID_WINDOW_HOPS = (WINDOW_HOPS_LEG1, WINDOW_HOPS_LEG2)
+
+
+def eligible_pairs(matrix, node_ids, idx_of, cue_body_ids, rates, window_hops):
+    """The (pre, post) synapse pairs eligible for potentiation, per window.
+
+    ``window_hops == WINDOW_HOPS_LEG1`` yields the cue's own 1-hop targets
+    only -- the frozen L1 definition, bit-identical to the pre-existing rule.
+
+    ``window_hops == WINDOW_HOPS_LEG2`` yields those PLUS the cue-gated
+    leg-2 pairs: for every 1-hop target ``m`` of the cue, every 1-hop target
+    ``n`` of ``m``. The gate is the CUE's activity: the pair is eligible only
+    when the cue fired, and the potentiation is driven by the CUE's rate
+    (the eligibility source) against ``n``'s rate. An intermediate neuron
+    that did not fire therefore contributes nothing, and an edge whose
+    pre-synaptic neuron is not a cue 1-hop target is never eligible.
+
+    Yields ``(pre_idx, post_idx, x_hz, y_hz)`` tuples, where ``x_hz`` is the
+    pre-synaptic rate to apply and ``y_hz`` the post-synaptic rate.
+    """
+    if window_hops not in VALID_WINDOW_HOPS:
+        raise ValueError(
+            f"window_hops {window_hops!r} is not a recognised acquisition "
+            f"window ({VALID_WINDOW_HOPS})"
+        )
+    for cue_id in cue_body_ids:
+        if cue_id not in idx_of:
+            continue
+        ci = idx_of[cue_id]
+        x_hz = rates.get(cue_id, 0.0)
+        if x_hz <= 0:
+            continue
+        row = matrix.getrow(ci)
+        leg1 = [int(j) for j in row.indices]
+        # leg-1: the cue's own 1-hop targets (the FROZEN L1 definition).
+        for tgt_idx in leg1:
+            y_hz = rates.get(node_ids[tgt_idx], 0.0)
+            if y_hz > 0:
+                yield (ci, tgt_idx, x_hz, y_hz)
+        if window_hops != WINDOW_HOPS_LEG2:
+            continue
+        # leg-2 (the REGISTERED mechanism-experiment arm): cue-gated.
+        # The pair is (m -> n) with m a cue 1-hop target and n a 1-hop target
+        # of m. The eligibility source is the CUE: its rate is what is
+        # applied against n's rate, so an intermediate neuron that did not
+        # fire contributes nothing.
+        for m_idx in leg1:
+            m_row = matrix.getrow(m_idx)
+            for n_idx in m_row.indices:
+                n_idx = int(n_idx)
+                y_hz = rates.get(node_ids[n_idx], 0.0)
+                if y_hz > 0:
+                    yield (m_idx, n_idx, x_hz, y_hz)
+
+
 @dataclasses.dataclass(frozen=True)
 class PlasticityConfig:
     """Full specification of one plasticity rule instance.

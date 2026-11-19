@@ -31,7 +31,8 @@ import numpy as np
 from scipy import sparse
 
 from fly.dynamics.lif import LIFParams, simulate_lif
-from fly.plasticity import HebbianRule, PlasticityConfig, PlasticityGuard, StabilityThresholds
+from fly.plasticity import (HebbianRule, PlasticityConfig, PlasticityGuard,
+                             StabilityThresholds, eligible_pairs)
 
 
 @dataclasses.dataclass(frozen=True)
@@ -160,49 +161,24 @@ class TrainingRun:
         return rec
 
     def _observe_coincidences(self, spec: TrialSpec, result) -> None:
-        """Observe (cue neuron -> its 1-hop targets) coincidences.
+        """Observe the cue-gated coincidences eligible under the trial's window.
 
-        Rate-form Hebbian: for each cue neuron that spiked, for each of
-        its 1-hop targets that spiked, observe eta * x * y with x, y
-        the per-trial firing rates (Hz) of pre and post.
+        Rate-form Hebbian: for each eligible (pre, post) pair, observe
+        eta * x * y with x, y the per-trial firing rates (Hz) of pre and
+        post.
+
+        The ELIGIBILITY RULE lives in ``fly.plasticity.eligible_pairs`` --
+        ONE implementation shared with the substrate API
+        (``fly.api.FlySubstrate.run_trial``), so the substrate path and this
+        training driver cannot express two different mechanisms.
         """
         idx_of = {n: i for i, n in enumerate(self.node_ids)}
         rates = {n: len(ts) for n, ts in result.spike_times.items()}
-        window = spec.window_hops if spec.window_hops in (1, 2) else 1
-        for cue_id in spec.cue_body_ids:
-            if cue_id not in idx_of:
-                continue
-            ci = idx_of[cue_id]
-            x_hz = rates.get(cue_id, 0)
-            if x_hz == 0:
-                continue
-            row = self.matrix.getrow(ci)
-            leg1_targets = set(row.indices.tolist())
-            # leg-1: cue -> its 1-hop targets
-            for tgt_idx in leg1_targets:
-                tgt = self.node_ids[tgt_idx]
-                y_hz = rates.get(tgt, 0)
-                if y_hz == 0:
-                    continue
-                self.plasticity.observe_rate_pair(ci, tgt_idx, self.matrix,
-                                                  x_hz=x_hz, y_hz=y_hz)
-            # leg-2 (window_hops=2, mechanism-experiment arm only):
-            # edge (m -> n) with m a cue 1-hop target and n a 1-hop
-            # target of m; potentiation gate is cue activity x_m's own
-            # co-firing with n (cue-gated leg-2, NOT open eligibility)
-            if window == 2:
-                for m_idx in leg1_targets:
-                    m_row = self.matrix.getrow(m_idx)
-                    for n_idx in m_row.indices:
-                        n = self.node_ids[n_idx]
-                        y_hz = rates.get(n, 0)
-                        if y_hz == 0:
-                            continue
-                        # pre rate for leg-2 is the CUE's rate (the
-                        # eligibility source), post rate is n's rate
-                        self.plasticity.observe_rate_pair(
-                            m_idx, n_idx, self.matrix,
-                            x_hz=x_hz, y_hz=y_hz)
+        for pre, post, x_hz, y_hz in eligible_pairs(
+                self.matrix, self.node_ids, idx_of, spec.cue_body_ids,
+                rates, spec.window_hops):
+            self.plasticity.observe_rate_pair(pre, post, self.matrix,
+                                              x_hz=x_hz, y_hz=y_hz)
 
     def _diff_summary(self, old: sparse.csr_matrix, new: sparse.csr_matrix) -> dict:
         if old.shape != new.shape:

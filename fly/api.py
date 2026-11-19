@@ -31,6 +31,7 @@ from fly.dynamics.lif import LIFParams, LIFRun, simulate_lif
 from fly.embodiment.body_graph import BodyGraph, BodyState, default_body_graph, MN9_L
 from fly.plasticity import (  # noqa: E402
     HebbianRule, PlasticityConfig, PlasticityGuard, Semantics, StabilityThresholds,
+    WINDOW_HOPS_LEG1, WINDOW_HOPS_LEG2, VALID_WINDOW_HOPS, eligible_pairs,
 )
 
 FROZEN_PLASTICITY = PlasticityConfig(eta=1e-4, semantics=Semantics.V_CLIP, w_max=766.0)
@@ -183,15 +184,41 @@ class Observation:
 class LearningController:
     """Explicit learning control. Disarmed by default: probes never learn."""
 
-    def __init__(self, guard: Optional[PlasticityGuard] = None):
+    def __init__(self, guard: Optional[PlasticityGuard] = None,
+                 window_hops: int = WINDOW_HOPS_LEG1):
         self.rule: Optional[HebbianRule] = None
         self.guard = guard or PlasticityGuard(StabilityThresholds(150_000, 5.0, 0.20))
+        #: The ACQUISITION WINDOW -- which (pre, post) synapse pairs are
+        #: eligible for potentiation. ``WINDOW_HOPS_LEG1`` (the default) is the
+        #: FROZEN L1 definition: the cue's own 1-hop targets only, which is
+        #: what every committed result in this repository was produced under.
+        #: ``WINDOW_HOPS_LEG2`` is the REGISTERED mechanism-experiment arm: it
+        #: adds cue-gated leg-2 eligibility. It is NOT part of any frozen
+        #: protocol and selecting it is an explicit, recorded choice.
+        self.window_hops = window_hops
 
     @property
     def enabled(self) -> bool:
         return self.rule is not None
 
-    def arm(self, config: Optional[PlasticityConfig] = None) -> None:
+    def arm(self, config: Optional[PlasticityConfig] = None,
+            window_hops: Optional[int] = None) -> None:
+        """Arm plasticity.
+
+        ``window_hops`` selects the ACQUISITION WINDOW -- which (pre, post)
+        synapse pairs are eligible for potentiation. It defaults to the
+        controller's current window, so arming never silently changes the
+        mechanism. ``WINDOW_HOPS_LEG1`` (the default) is the FROZEN L1
+        definition; ``WINDOW_HOPS_LEG2`` is the REGISTERED
+        mechanism-experiment arm.
+        """
+        if window_hops is not None:
+            if window_hops not in VALID_WINDOW_HOPS:
+                raise ValueError(
+                    f"window_hops {window_hops!r} is not a recognised "
+                    f"acquisition window ({VALID_WINDOW_HOPS})"
+                )
+            self.window_hops = window_hops
         self.rule = HebbianRule(config or FROZEN_PLASTICITY)
 
     def disarm(self) -> None:
@@ -207,11 +234,25 @@ class LearningController:
         if self.rule is not None:
             c = self.rule.config
             cfg = {"eta": c.eta, "semantics": c.semantics.value, "w_max": c.w_max}
-        return {"armed": self.enabled, "config": cfg, "config_hash": self.config_hash()}
+        # The ACQUISITION WINDOW is part of the learning configuration, so it
+        # is exported with it: a restored substrate must keep the mechanism it
+        # was acquired under, or a restore would silently change it.
+        return {"armed": self.enabled, "config": cfg,
+                "config_hash": self.config_hash(),
+                "window_hops": self.window_hops}
 
     @classmethod
     def from_dict(cls, d: dict, guard: Optional[PlasticityGuard] = None) -> "LearningController":
         lc = cls(guard)
+        # An export from before the window existed carries no window key; it
+        # is read as the frozen L1 default, which is what that export meant.
+        window = d.get("window_hops", WINDOW_HOPS_LEG1)
+        if window not in VALID_WINDOW_HOPS:
+            raise SchemaError(
+                f"exported learning state carries an unrecognised acquisition "
+                f"window {window!r} ({VALID_WINDOW_HOPS})"
+            )
+        lc.window_hops = int(window)
         if d.get("armed"):
             c = d["config"]
             lc.arm(PlasticityConfig(eta=float(c["eta"]), semantics=Semantics(c["semantics"]),
@@ -365,8 +406,18 @@ class FlySubstrate:
         return obs
 
     def run_trial(self, event: InputEvent) -> Observation:
-        """Learning step: like step(), but if learning is armed, cue-port
-        coincidences (cue -> 1-hop targets, rate-form) update the weights."""
+        """Learning step: like step(), but if learning is armed, the cue-gated
+        coincidences eligible under the substrate's ACQUISITION WINDOW update
+        the weights.
+
+        Under the default window (``WINDOW_HOPS_LEG1``) those are the cue's own
+        1-hop targets -- the FROZEN L1 definition, unchanged. Under
+        ``WINDOW_HOPS_LEG2`` the REGISTERED mechanism-experiment arm adds
+        cue-gated leg-2 eligibility. The eligibility RULE is
+        ``fly.plasticity.eligible_pairs``, the same function the training
+        driver uses, so the substrate path and the training driver cannot
+        express two different mechanisms.
+        """
         self._require(Phase.RUNNING)
         if event.schema_version != SCHEMA_VERSION:
             raise SchemaError(f"InputEvent schema_version {event.schema_version!r}")
@@ -376,22 +427,12 @@ class FlySubstrate:
             dur_s = event.duration_ms / 1000.0
             rates = {n: len(ts) / dur_s for n, ts in result.spike_times.items()}
             cue_ports = [p for p in event.ports if p.role == "cue" and p.rate_hz > 0]
-            coo = self.matrix.tocoo()
-            targets: dict[int, list[int]] = {}
-            for cue_id in (cid for p in cue_ports for cid in p.body_ids):
-                if cue_id in idx_of:
-                    ci = idx_of[cue_id]
-                    lo, hi = self.matrix.indptr[ci], self.matrix.indptr[ci + 1]
-                    targets[ci] = [int(self.matrix.indices[k]) for k in range(lo, hi)]
-            for ci, tgts in targets.items():
-                pre_id = self.node_ids[ci]
-                if rates.get(pre_id, 0.0) <= 0:
-                    continue
-                for tj in tgts:
-                    if rates.get(self.node_ids[tj], 0.0) > 0:
-                        self.learning.rule.observe_rate_pair(ci, tj, self.matrix,
-                                                             rates[self.node_ids[ci]],
-                                                             rates[self.node_ids[tj]])
+            cue_bodies = [cid for p in cue_ports for cid in p.body_ids]
+            for pre, post, x_hz, y_hz in eligible_pairs(
+                    self.matrix, self.node_ids, idx_of, cue_bodies, rates,
+                    self.learning.window_hops):
+                self.learning.rule.observe_rate_pair(pre, post, self.matrix,
+                                                     x_hz=x_hz, y_hz=y_hz)
             self.matrix = self.learning.rule.apply(self.matrix).tocsr()
         obs = self._observe(event, result)
         fired = self.learning.guard.check(trial_spikes=result.n_spikes)
