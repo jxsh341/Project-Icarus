@@ -15,7 +15,8 @@ suite cannot detect the defect it is meant to prevent.
 | 6 | `v5_old_margin` | V5's margin -> the carried-over 0.25 | `test_g3_v5_baseline_is_the_screen_parent_population`, `test_package_split_is_byte_identical_on_regeneration` (2 failed, 110 passed) | **CAUGHT** |
 | 7 | `measurement_isolation_disarmed` | the measured substrate is left ARMED during its own measurement probes | `test_the_MEASURED_substrate_is_disarmed_before_any_probe` (2 failed, 113 passed) | **CAUGHT** |
 | 8 | `measurement_isolation_check_dropped` | the within-rep weight-hash fingerprint is no longer enforced | `test_a_rep_whose_STATE_CHANGED_during_measurement_is_INVALID` (2 failed, 113 passed) | **CAUGHT** |
-| — | *control: no mutation* | *the scratch copy itself* | `test_package_split_is_byte_identical_on_regeneration` (1 failed, 114 passed) | **ARTEFACT — see correction 3** |
+| 3 | `aggregate_readmitted` **(re-run 2026-11-20)** | the unnamed aggregate is readmitted as a pseudo-type | `test_package_split_is_byte_identical_on_regeneration` (1 failed, 114 passed) on a FAITHFUL tree; the control on the same tree passes 115/115 | **CAUGHT — confirmed** |
+| — | *control: no mutation* | *the scratch copy itself* | `test_package_split_is_byte_identical_on_regeneration` (1 failed, 114 passed) on a NON-faithful copy | **ARTEFACT — see correction 3** |
 
 **8 of 8 caught. 0 survived.**
 
@@ -55,7 +56,7 @@ suite cannot detect the defect it is meant to prevent.
    suite is sensitive to the specific defect rather than incidentally noisy.
 
 3. **A control run is now part of the method, and it corrects one earlier
-   attribution.** The scratch copy is not a faithful tree: the package build
+   attribution — which, re-run properly, turns out to have been RIGHT.** The scratch copy is not a faithful tree: the package build
    scans `results/` recursively for MEASUREMENT artefacts, and the scratch
    copy carries only `results/ica_g2_g3`, so the regenerated split differs
    from the stored one and `test_package_split_is_byte_identical_on_regeneration`
@@ -66,8 +67,16 @@ suite cannot detect the defect it is meant to prevent.
    `test_package_split_is_byte_identical_on_regeneration`, was the artefact and
    not evidence -- its genuine catcher is
    `test_g3_v5_baseline_is_the_screen_parent_population`. Mutant 3's listed
-   catcher is the same test, so it must be re-run against a faithful tree
-   before it can be called CAUGHT. Mutants 7 and 8 each fail their own
+   catcher is the same test, so it was re-run against a faithful tree.
+   **It was CAUGHT:** with the scratch tree's `results/` and `data/`
+   JUNCTIONED to the originals (so the package build regenerates
+   exactly the split that is on disk, with no 3 GB copy), the control
+   passes **115/115** and mutant 3 fails exactly
+   `test_package_split_is_byte_identical_on_regeneration` (1 failed,
+   114 passed). The attribution was correct; the METHOD was what could
+   not distinguish it from the artefact. The method is now: a faithful
+   tree (junctions, not copies) **and** a control run, and every
+   mutant's evidence is the difference from the control. Mutants 7 and 8 each fail their own
    defect-pinning test in addition to the artefact, which is what makes them
    signal.
 
