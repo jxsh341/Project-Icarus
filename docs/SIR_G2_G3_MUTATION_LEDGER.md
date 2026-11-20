@@ -17,7 +17,25 @@ suite cannot detect the defect it is meant to prevent.
 | 8 | `measurement_isolation_check_dropped` | the within-rep weight-hash fingerprint is no longer enforced | `test_a_rep_whose_STATE_CHANGED_during_measurement_is_INVALID` (2 failed, 113 passed) | **CAUGHT** |
 | — | *control: no mutation* | *the scratch copy itself* | `test_package_split_is_byte_identical_on_regeneration` (1 failed, 114 passed) | **ARTEFACT — see correction 3** |
 
-**8 of 8 caught. 0 survived.** Mutants 7 and 8 were added with the measurement-isolation remediation (Amendment A2, 2026-11-20).
+**8 of 8 caught. 0 survived.**
+
+> **CORRECTION (2026-11-20, later the same day).** Mutants 7 and 8 were
+> added with a remediation that was, at the time, described as fixing a
+> *contamination defect*: that the measurement probe could change the
+> state it measured. **That description was wrong and is withdrawn.** The
+> probe cannot change the matrix -- `step()` applies no plasticity
+> (`fly/api.py:399`, "Pure simulation step (no plasticity, regardless of
+> learning state)"), and a direct experiment on the real substrate shows
+> the weight hash is bit-identical across armed probes with 0 pending
+> rule updates. The G2 path was CLEAN on measurement isolation.
+>
+> The two changes (disarm after the acquisition; enforce within-rep trail
+> constancy) are kept as **HARDENING**: they make the isolation explicit
+> rather than dependent on `step()` staying plasticity-free, and they make
+> a future regression DETECTED rather than silent. The mutants still
+> test what the tests claim to test -- each is caught by the test that
+> pins the property -- so the ledger's evidence stands; only the
+> justification for the change was wrong. Mutants 7 and 8 were added with the measurement-isolation remediation (Amendment A2, 2026-11-20).
 
 ## Two methodological corrections found while assembling this ledger
 
