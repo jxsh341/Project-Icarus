@@ -390,6 +390,20 @@ def validate_rep(rep: dict[str, Any]) -> list[str]:
         if not ctrls.get("no_learning_hash_unchanged"):
             problems.append("controls:no_learning_hash_changed")
 
+    # MEASUREMENT ISOLATION (audit F1, 2026-11-20): the weight-hash trail is
+    # the fingerprint of the substrate state at each probe point. If it is
+    # not CONSTANT within a rep, the measurement changed the state it was
+    # measuring, and the rep is INVALID -- reported, not dropped, like every
+    # other missing or failed evidence item.
+    rs = rep.get("resulting_state") or {}
+    if rs:
+        trail = rs.get("weight_hash_trail")
+        if isinstance(trail, list):
+            if not trail:
+                problems.append("measurement_isolation:missing_weight_hash_trail")
+            elif len(set(trail)) != 1:
+                problems.append("measurement_isolation:state_changed_during_measurement")
+
     return problems
 
 

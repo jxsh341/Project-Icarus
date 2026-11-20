@@ -313,6 +313,15 @@ def run_cell(
     h_post = sub.weight_hash()
     acquired_id = rec["id"]
 
+    # MEASUREMENT ISOLATION (audit F1, 2026-11-20). The probes below drive
+    # the substrate through present_cue -> step(): they ADVANCE the network.
+    # With plasticity still armed, a probe can change the very state it is
+    # measuring, and the verdict would rest on a state the measurement
+    # altered. The control substrate is disarmed for exactly this reason
+    # (above); the MEASURED substrate must be disarmed too, immediately
+    # after the acquisition and before any probe.
+    sub.disarm()
+
     curve: list[float] = []
     trail: list[str] = []
     spikes: list[int] = []

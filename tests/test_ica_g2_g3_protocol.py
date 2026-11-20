@@ -91,8 +91,13 @@ def make_rep(cue="L_B", definition="single", dose=20, drive_config="incumbent",
             "n_edges": 37, "partners": 37, "zero_input_edges": 7,
             "z_edges": 0.1892,
             "footprint_sha256": "43313db60de5c3faad5ed932a5c0fe31649a21628fbfbf7444a230acdf9f2589",
+            # MEASUREMENT ISOLATION (audit F1, 2026-11-20): with plasticity
+            # disarmed during the probes, the state fingerprint is CONSTANT
+            # within a rep and differs BETWEEN reps (each rep's acquisition
+            # lands on a different footprint). The previous fixture varied
+            # within the rep -- that was the pre-fix harness's behaviour.
             "weight_hash_trail": trail if trail is not None else [
-                f"hash{rep}_{i}" for i in range(4)],
+                f"hash{rep}"] * 4,
             "n_spikes": _spike_list(n_spikes, rep, spike_jitter),
             "mn9_hz": [10.0, 30.0, 60.0, hz],
         },
@@ -1439,3 +1444,99 @@ def test_package_split_is_byte_identical_on_regeneration():
                                             sort_keys=False) + "\n"
         second = hashlib.sha256(text.encode("utf-8")).hexdigest()
         assert first == second, f"{name} is not byte-identical on regeneration"
+
+
+# ---------------------------------------------------------------------------
+# G2 -- measurement isolation (audit F1, 2026-11-20)
+# ---------------------------------------------------------------------------
+
+
+class _RecordingSubstrate:
+    """A substrate double that records the ORDER of the calls the harness
+    makes. It exists to prove one thing: the measured substrate is DISARMED
+    before any probe, so the measurement cannot change what it measures."""
+
+    def __init__(self, log):
+        self.log = log
+        self._armed = False
+
+    def initialize(self):
+        self.log.append("initialize")
+
+    def resume(self):
+        self.log.append("resume")
+
+    def arm(self):
+        self.log.append("arm")
+        self._armed = True
+
+    def disarm(self):
+        self.log.append("disarm")
+        self._armed = False
+
+    def weight_hash(self):
+        return "h_armed" if self._armed else "h_idle"
+
+    def substrate_identity(self):
+        return {"api_version": spec.API_VERSION,
+                "schema_version": spec.SCHEMA_VERSION,
+                "pristine_hash": spec.PRISTINE_HASH,
+                "snapshot": "run-007"}
+
+    def acquire(self, cue_body_ids, drive_bodies=(), n_trials=1, seed_base=0):
+        self.log.append("acquire")
+        return {"id": "assoc_test", "footprint_sha256": "fp", "n_edges": 3}
+
+    def acquire_no_learning(self, cue_body_ids, drive_bodies=(), n_trials=1, seed_base=0):
+        self.log.append("acquire_no_learning")
+
+    def probe_cue(self, cue_body_ids, seed=0):
+        self.log.append(f"probe_cue:{'armed' if self._armed else 'disarmed'}")
+        return {"readout_hz": 0.0, "n_spikes": 0, "retrieved": False}
+
+    def probe_cue_against(self, cue_body_ids, seed=0, expected_assoc_id=None):
+        self.log.append(f"probe_cue_against:{'armed' if self._armed else 'disarmed'}")
+        return {"readout_hz": 0.0, "n_spikes": 0, "retrieved": False,
+                "association_id": expected_assoc_id, "confidence": 0.0}
+
+    def probe_cosugar(self, cue_body_ids, seed=0):
+        self.log.append(f"probe_cosugar:{'armed' if self._armed else 'disarmed'}")
+        return {"readout_hz": 0.0}
+
+    def footprint_census(self, acquire_record, drive_bodies=()):
+        return {"partners": 0, "zero_input_edges": 0, "z_edges": 0.0}
+
+
+def test_the_MEASURED_substrate_is_disarmed_before_any_probe():
+    """MEASUREMENT ISOLATION: the probes must not run with plasticity armed.
+
+    The probe advances the substrate (present_cue -> step), so an armed
+    probe can change the state it is measuring.
+    """
+    log = []
+    harness.run_cell(cue="L_B", definition="single", dose=20,
+                     drive_config="incumbent", rep=0, seed_base=900001,
+                     substrate_factory=lambda: _RecordingSubstrate(log),
+                     drive_bodies=(1, 2, 3))
+    after = log[log.index("acquire"):]
+    probes = [x for x in after if x.startswith("probe")]
+    assert probes, "the harness must probe after the acquisition"
+    assert all(x.endswith(":disarmed") for x in probes), (
+        f"a probe ran with plasticity armed: {probes}")
+    assert "disarm" in after, (
+        "the measured substrate must be disarmed after the acquisition")
+
+
+def test_a_rep_whose_STATE_CHANGED_during_measurement_is_INVALID():
+    """A measurement that altered the state it measured invalidates the rep."""
+    rec = make_rep(rep=0, trail=["h0", "h1"])
+    problems = spec.validate_rep(rec)
+    assert any("state_changed_during_measurement" in p for p in problems)
+    verdict = spec.cell_verdict([rec])
+    assert verdict["verdict"] == "INVALID"
+
+
+def test_a_rep_with_a_CONSTANT_trail_is_not_penalised():
+    rec = make_rep(rep=0, trail=["h0", "h0", "h0"])
+    problems = spec.validate_rep(rec)
+    assert not any("measurement_isolation" in p for p in problems)
