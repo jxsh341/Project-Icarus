@@ -28,6 +28,20 @@ import numpy as np
 from scipy import sparse
 
 from fly.dynamics.lif import LIFParams, LIFRun, simulate_lif
+#: THE COMPILED BACKEND IS IMPORTED **LAZILY**, ON FIRST USE, AND FROM
+#: THE HYBRID'S OWN DIRECTORY. Two reasons, and both matter:
+#:   1. the REFERENCE PATH MUST NOT DEPEND ON IT AT ALL. The compiled
+#:      backend lives in the Hybrid (`tools/sir_acceleration/`), which is
+#:      NOT a dependency of the substrate - so a module-level import would
+#:      make the substrate's reference path fail to import whenever the
+#:      Hybrid is absent. **THE REFERENCE PATH MUST BE EXACTLY AS
+#:      DEPENDENT AS IT ALWAYS WAS.**
+#:   2. the compiled backend needs `numba`, which the authorised environment
+#:      does not carry, and which the Hybrid's own environment prefix
+#:      supplies. Importing it eagerly would make the substrate's import
+#:      depend on the Hybrid's environment.
+#: The import is therefore resolved at CALL TIME, from the path the caller
+#: has already put on `sys.path`.
 from fly.embodiment.body_graph import BodyGraph, BodyState, default_body_graph, MN9_L
 from fly.plasticity import (  # noqa: E402
     HebbianRule, PlasticityConfig, PlasticityGuard, Semantics, StabilityThresholds,
@@ -282,10 +296,20 @@ class FlySubstrate:
     def __init__(self, matrix: sparse.csr_matrix, node_ids: list[int],
                  lif_params: Optional[LIFParams] = None,
                  body_graph: Optional[BodyGraph] = None,
-                 readout_body_id: int = MN9_L):
+                 readout_body_id: int = MN9_L,
+                 backend: str = "reference"):
         self.matrix = matrix.tocsr()
         self.node_ids = list(node_ids)
         self.lif_params = lif_params or LIFParams()
+        #: THE BACKEND SELECTION. "reference" is the DEFAULT, and the
+        #: reference path is byte-identical to what it has always been.
+        #: "compiled" is the proven-equivalent fused kernel. AN UNKNOWN VALUE
+        #: RAISES - IT NEVER FALLS BACK SILENTLY, because a silent fallback
+        #: would make a failed acceleration look like a successful one.
+        if backend not in ("reference", "compiled"):
+            raise ValueError(
+                "the backend %r is not one of ('reference', 'compiled')" % (backend,))
+        self.backend = backend
         self.body_graph = body_graph
         self.readout_body_id = readout_body_id
         self.learning = LearningController()
@@ -371,7 +395,15 @@ class FlySubstrate:
             by_slot[p.slot].extend(p.body_ids)
             rate[p.slot] = p.rate_hz
         params = dataclasses.replace(self.lif_params, r_poisson_Hz=rate.get(1, self.lif_params.r_poisson_Hz))
-        return simulate_lif(
+        if self.backend == "reference":
+            the_simulate = simulate_lif
+        else:
+            # THE LAZY IMPORT. See the note at the top of this module: the
+            # reference path must not depend on the compiled backend, and the
+            # compiled backend must not be imported until it is used.
+            from tools.sir_acceleration.lif_compiled import simulate_lif_compiled
+            the_simulate = simulate_lif_compiled
+        return the_simulate(
             self.matrix, self.node_ids, params, event.duration_ms,
             stimulated=by_slot[1] or None,
             stimulated2=by_slot[2] or None, r_poisson2_Hz=rate.get(2),
@@ -535,7 +567,8 @@ class FlySubstrate:
         return path
 
     @classmethod
-    def load_checkpoint(cls, path: Path | str) -> "FlySubstrate":
+    def load_checkpoint(cls, path: Path | str,
+                       backend: Optional[str] = None) -> "FlySubstrate":
         path = Path(path)
         man = json.loads((path / "manifest.json").read_text(encoding="utf-8"))
         if man.get("schema_version") != SCHEMA_VERSION:
@@ -550,8 +583,27 @@ class FlySubstrate:
         wh = weight_matrix_hash(m)
         if wh != man.get("weight_hash") or wh != st.get("weight_hash"):
             raise SchemaError(f"weight hash mismatch on load: {wh}")
+        # THE BACKEND IS CARRIED THROUGH THE CHECKPOINT RESTORE. **WITHOUT
+        # THIS, THE RESTORED SUBSTRATE SILENTLY REVERTS TO THE REFERENCE
+        # PATH** - the restore builds the substrate with `cls(...)`, whose
+        # default is the reference. The in-process restore is part of the
+        # preregistered R1 evidence, and a restore that changes the
+        # implementation UNDERNEATH the cell is exactly the kind of silent
+        # difference a byte comparison must catch. It was caught by the
+        # in-harness proof's path gate, which counted ONE reference call in
+        # the compiled arm.
+        # THE SELECTION COMES FROM THE ENVIRONMENT, NOT FROM A PARAMETER THE
+        # CALLER MUST PASS - so the bound harness needs NO CHANGE, and the
+        # restore inherits the same selection the cell was running with.
+        if backend is None:
+            import os as _os
+            backend = _os.environ.get("SIR_ICE_BACKEND", "reference")
+        if backend not in ("reference", "compiled"):
+            raise ValueError(
+                "the backend %r is not one of ('reference', 'compiled')" % (backend,))
         sub = cls(m, nodes, lif_params=LIFParams(**st["lif_params"]),
-                  readout_body_id=int(st["readout_body_id"]))
+                  readout_body_id=int(st["readout_body_id"]),
+                  backend=backend)
         sub.learning = LearningController.from_dict(st["learning"])
         sub.trial_index = int(st["trial_index"])
         sub.phase = Phase(st["phase"]) if Phase(st["phase"]) != Phase.SHUTDOWN else Phase.INITIALIZED
