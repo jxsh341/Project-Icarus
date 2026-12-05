@@ -120,3 +120,56 @@ Not comparable on: region (MB), readout resolution, located failures.
    Conclusion: positioning items 1-3 above STAND, now paper-grounded. The
    remaining honest qualifier is narrower: PGCN has no paper to read, so its
    claims are judged from its repo README/tests only.
+
+---
+
+## Addendum 2026-12-05 — three papers that appeared after this memo was written
+
+**Status.** This memo was written on 2026-10-09 and its paper-level reading was completed on 2026-11-04. **Three papers published between 24 October and 7 November 2026 were not in front of it, and one of them uses the same connectome dataset this repository's substrate is cut from.** This addendum records them, states what changes, and states what does not. **The positioning of §"Revised positioning" is amended in two places, and the basis for the amendment is the full assessment in the Hybrid repository: `SIR program/docs/SIR_CONNECTOME_PRIOR_ART_2026-12-05.md`.**
+
+### 1. arXiv 2610.10014 — Cho, Kang & Kim (KAIST): the same dataset, a different use
+
+*"A Drosophila Whole-Connectome Network Can Learn Human-Designed Cognitive Tasks."* The **MaleCNS v1.0** connectome is used as a **fixed recurrent topology mask** for a leaky **tanh rate network** — **not a spiking substrate** — with one trainable scalar per edge. Bounded addition 92.77% against 67.93% for degree-preserving rewires; grounded relational language 61.59% against 44.17%; first of 21 graphs at the canonical interface; sensory shuffle 60.94% → 19.27%. Code released.
+
+**This is the single most consequential item in the addendum, and it is a provenance fact rather than a competitive one.** `baseline/FLY-BASE-001.yaml` records that `manc:v1.x` is the **MaleCNS successor**, with raw v1.0 data for run-005 preserved locally, and C-1 records this repository's substrate as **MaleCNS v0.9 (run-007): 40,290 neurons, 336,245 signed edges**. **So the dataset the KAIST paper uses as a topology mask is the direct successor of the dataset this substrate is cut from**, and the scale gap is large and must be stated: 40,290 neurons against 166,700, and **336,245 edges against 25,582,938 — about 1.3% of the edges**.
+
+**What this changes:** the memo's axis was *where learning happens* (the mushroom body versus outside it), and that axis is untouched and remains the sharp one. **The new axis is separate and must now be stated in the positioning: the same anatomy has been used to show that connectome topology is a reusable inductive bias for artificial tasks, with a trainable-edge model and a degree-preserving null.** A reader who knows that paper will ask why this repository's cut of the same anatomy is used to study associative learning in gustatory circuitry instead. **The honest answer has two parts, and both belong in the external documents:** the scale gap is three orders of magnitude in edges, and the claims are of different kinds — topology-as-inductive-bias is not learning-in-a-substrate, and this repository's claims are about **learning outside the mushroom body**, where the closure contains zero Kenyon cells.
+
+### 2. arXiv 2610.33881 — Minnick, Gonzalez-Ferrer, Geng, Eshraghian, Mostajo-Radji, Haussler & Teodorescu (UCSC): the external corroboration of C-3
+
+*"Sensorimotor behavior from an untrained brain-and-nerve-cord connectome."* v2, 44 pages plus SI, **with one control of the learning rule added**. The BANC connectome becomes **172,433 LIF neurons with a published brain model's parameters left untuned**, run inside the NeuroMechFly body: **95% of 32 odor sources across nine arenas against 18% for a degree- and sign-preserving rewire twin**, and **2%** when the leg commands are replayed with the senses off. Thresholds and metrics were **written down before the tests ran**.
+
+**The taste pathway agrees with this repository's own probes, cell for cell.**
+
+| | Paper 2 (UCSC, BANC, untuned) | This repository (MaleCNS v0.9) |
+|---|---|---|
+| sugar | drives MN9 (1.9 Hz at 200 Hz drive) | **81.3 Hz** → MN9_L active |
+| bitter | suppresses it (to 0.76 / 0.02 Hz) | 81.3 Hz sugar → **0.0 with bitter** |
+| **Ir94e** | **sugar-driven MN9 → 0 Hz** | **82 → 2–8 Hz (mean 5.2)** |
+| water | essentially silent (2.6 / 2.4 Hz) | **no MN9_L expression, silent in 5/5** |
+| the null | the rewired twin gives **0 Hz at every rate** | the zero-baseline / wrong-cue controls |
+
+`results/phase2/WP0_BASELINE.md` already annotates the Ir94e result "Confirms literature: IR94e GRNs drive mild feeding aversion". **That literature now exists as a 44-page paper with an added control, and this substrate reproduced the same phenomenology independently.** **What this corroborates is the STRUCTURE of claim C-3 — sugar on, bitter off, Ir94e off, water silent. It does NOT corroborate the 41.5 Hz threshold**, which belongs to this substrate's parameterisation and to its rate scale; the papers' 1.9 Hz against this repository's 81.3 Hz shows the absolute number does not transfer between substrates.
+
+**This is now recorded as C-28 in the evidence register**, as an external corroboration, distinct from the internal evidence that already supports C-3.
+
+### 3. arXiv 2611.09930 — Asis: the paper-level counterpart of the `snuri00` repository, and a correction to its assessment
+
+*"Specific, cumulative and reversible odour learning in a whole-brain connectome model of Drosophila."* A whole-brain FlyWire LIF model with **only** the KC→MBON synapses plastic, under a rule where dopamine weakens each synapse in proportion to how strongly its KC fired. The paired odour's approach-MBON response falls **11.3 → 0.3 Hz in all five replicates**; a second odour on an already-trained brain is learned at **85.5%** of a naive brain's strength; and **with a timing rule in which dopamine arriving before the odour strengthens the synapse, a simulated fly body unlearned and relearned in four of four cycles, where the first rule got stuck after one.** Reward learning could not be tested, because sugar does not recruit the reward dopamine neurons at that weight and floor.
+
+**Two consequences for this memo.**
+
+**(i) A correction to the `snuri00/fruit-fly-connectome` assessment.** The memo records that repository as "comparable on: conditioning + reversal + decay on a real connectome", and reads its learning rule as dopamine-gated MB depression — which is the rule family this paper reports. **But this paper finds that the depression rule GETS STUCK after one cycle, and that reversal required a rule with a timing term.** **So the reversal result in that repository may rest on the timing rule rather than on the depression rule, and the memo's "reversal" comparison must be qualified accordingly.** This does not change the memo's main differentiators — located failures, spike-count-verified extinction, self-audit discipline, and the region (MB) — all of which stand. It sharpens one sentence.
+
+**(ii) A direct bearing on C-14.** The paper's own caveat is the question this repository's reversal negative result turns on: *"Learning depended on an authored plasticity rule… given these choices, the odour-specificity of learning followed from the structure of the connectome."* And the substrate-side fact is already recorded here: **the depression path exists in `fly/plasticity.py`** — under `Semantics.V_SIGNED`, `new = np.clip(w0 + delta, -w_max, w_max)`, so a negative delta does depress a signed edge — **while C-14 records that every delta across the 25-edge carrier footprint was positive.** **So C-14's failure was the protocol never producing a negative delta, not an absence of depression in the substrate**, and the external evidence says the mechanism, not the substrate, can be the deciding factor. **This does not reclassify C-14: it remains a negative result, and the item stays in class 6.** What it adds is the question C-14 does not answer — whether the failure is a property of the authored rule or of the substrate — and the fact that the substrate is already known to support removal by a different mechanism (C-10 graded unlearning PASS 16/16; C-11 rank-targeted forgetting).
+
+### What this addendum does NOT change
+
+- **The memo's central axis stands.** Prior connectome-plasticity work concentrates on the mushroom body; this repository demonstrates learn / retain / unlearn **outside** it, in a closure with zero Kenyon cells. **None of the three new papers changes that: 2611.09930 is KC→MBON, and the other two are not learning-in-a-substrate papers at all.**
+- **The located-failure, spike-count-resolution and self-audit differentiators stand.**
+- **No claim in this repository is reclassified by this addendum.** C-3 gains an external corroboration (C-28). C-14 keeps its class and its negative status.
+
+### The one item that must be fixed outside this repository
+
+**The Hybrid's SiR-ICE grid does not cross the learner with the substrate.** The ALS arm runs supervised backprop and the ICARUS arm a local synaptic rule, so the two arms are two different *classes* of learning mechanism, each perfectly confounded with its own substrate. **This disturbs nothing that has been executed** — the primary quantity is the interaction, and this repository's substrate claims rest on this repository's own P2/P3/P4b/E1 evidence — **but the literature now shows, on one substrate with one wiring and one task, that a different authored rule changed the qualitative outcome.** **The cheapest question in the whole programme is therefore whether C-14 is a rule property or a substrate property, and one new preregistered, separately authorised cell — this substrate under a second, independently authored rule, depression-capable, with an eligibility trace and a timing term, expressible in the existing accumulator — would answer it.** The full assessment and the proposal are in `SIR program/docs/SIR_CONNECTOME_PRIOR_ART_2026-12-05.md`; the decision is the owner's.
+

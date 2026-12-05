@@ -39,12 +39,14 @@
 | C-25 | Trial-boundary restoration supported | `fly/api.py` checkpoint save/load | 10 API contract tests | `d638b1b` | 10 contract tests pass | 1 — Experimentally demonstrated |
 | C-26 | ALS/Icarus integration boundary | `docs/ICARUS_COGNITIVE_READINESS.md` §A | No ALS/Icarus repo changes | — | Icarus repo only | 5 — Not demonstrated (by design) |
 | C-27 | Full test suite green | `tests/` (206 files) | `pytest` 206/206 (48c73b2 era) → 181/181 (02991f2) | `02991f2` / `8a757c7` | 206 passed, 297.80s | 1 — Experimentally demonstrated |
+| C-28 | **External corroboration of C-3's structure** — the taste boundary (sugar on, bitter off, Ir94e off, water silent) is independently reported on a different connectome, substrate construction and scale | arXiv:2610.33881v2 (Minnick et al., UCSC) — BANC, 172,433 LIF neurons, untuned published brain-model parameters | Paper's taste pathway: sugar drives MN9 (1.9 Hz); bitter suppresses it (0.76 / 0.02 Hz); **Ir94e drives it to 0 Hz**; water silent (2.6 / 2.4 Hz); rewired twin 0 Hz | `8a757c7` (this register) | Cross-checked against `results/phase2/WP0_BASELINE.md` (Ir94e 82→2–8 Hz, mean 5.2), `docs/WP9_BEHAVIOURAL_BASELINE.md` (81.3 Hz sugar → 0.0 bitter), `docs/FLY_LEARN_001_DECISIONS.md` (water: no MN9_L expression, silent 5/5) | **1 — Externally corroborated (structure only).** Does **not** corroborate the 41.5 Hz threshold, which is this substrate's parameterisation; absolute rates (1.9 Hz vs 81.3 Hz) do not transfer between substrates |
 
 ### Evidence classification summary
 
 | Class | Count | Meaning |
 |---|---|---|
 | 1 — Experimentally demonstrated | C-1, C-3, C-4, C-5, C-6, C-7, C-8, C-9, C-10, C-11, C-12, C-13, C-17, C-18, C-22, C-25, C-27 | Measured outcomes |
+| 1 — Externally corroborated | C-28 | **Structure corroborated by independent published work (arXiv:2610.33881v2); the threshold is not.** Addendum 2026-12-05, `docs/PRIOR_ART_MEMO.md` |
 | 2 — Implemented but not experimentally demonstrated | C-2 (referenced), C-21 (architectural fact), C-20 (protocol validated, never run) | Code exists, experiment scope-limited |
 | 3 — Partially demonstrated | — | (bounded-regime results carry class 1 with regime noted) |
 | 4 — Proposed | C-19 (n=8 execution recovered as historical report only) | Specified; execution not confirmed as evidence |
@@ -57,3 +59,4 @@
 - `docs/` additions (this dossier pair + completion report) committed at `8a757c7`+`recovery/wp4-g1` descendants; no file under `fly/` modified by any WP2 deliverable.
 - Recovered WP4-G1 branch `recovery/wp4-g1` @ `21e7686`; bundle backup verified at `C:/Users/user/backups/fly-cognition-recovery-wp4g1-21e7686.bundle`.
 - The historical n=8 report (`fbdfa3f`) is preserved as non-confirmatory evidence: raw JSONs unrecoverable locally, execution authorization unresolved. Per WP2 §6, it is not promoted to confirmatory evidence and the Hybrid Stage 2 verdict is unchanged.
+- **Addendum 2026-12-05.** Three connectome-substrate papers (arXiv:2610.10014, arXiv:2610.33881v2, arXiv:2611.09930) were examined in full after this register was written; `docs/PRIOR_ART_MEMO.md` carries the dated addendum and `SIR program/docs/SIR_CONNECTOME_PRIOR_ART_2026-12-05.md` the full assessment. **C-28 is the only register entry that rests on external work, and it is a corroboration of C-3's structure, not a new claim and not a reclassification of C-3.** C-14 remains class 6; the addendum records the question it does not answer (rule property or substrate property) and does not discharge it.
