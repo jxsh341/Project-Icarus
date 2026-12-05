@@ -13,9 +13,15 @@ center, chosen because the literature says that's where flies learn.**
 snuri00/fruit-fly-connectome: Kenyon cells + MBONs + PAM/PPL DANs, FlyWire whole
 brain but learning confined to MB compartments. mb-dual-dan: larval MB, DAN-c1,
 KC→MBON compartments (Winding 2023). PGCN: PN→KC→MBON + DAN ancillary, FlyWire.
-Our run-007 closure contains **zero Kenyon cells**; every plasticity-bearing edge
-we measured lives in local SEZ (subesophageal zone) gustatory/motor circuitry
-outside the known learning center. Learning outside the MB is a different claim
+**CORRECTED 2026-12-05 by the conduction map:** the run-007 closure does
+**NOT** contain zero Kenyon cells - it contains **1,208 Kenyon cells and 81
+MBONs**. **The claim that holds is the narrower one:** under the frozen
+**leg-1** acquisition window, **no cue has any candidate pair touching the
+mushroom body** (0 of 30, 0 of 47, 0 of 9), so the plasticity-bearing edges
+live in local SEZ (subesophageal zone) gustatory/motor circuitry outside the
+known learning center. Under the registered **leg-2** arm the mushroom body
+IS structurally reachable for two of the four cues. See
+`docs/CONDUCTION_MAP_2026-12-05.md`. Learning outside the MB is a different claim
 from learning inside it, and none of the three prior projects addresses it.
 
 Secondary differentiators, confirmed by reading:
@@ -82,15 +88,19 @@ Not comparable on: region (MB), readout resolution, located failures.
 
 1. Prior connectome-plasticity work concentrates on the mushroom body, the
    canonical learning center. This work demonstrates learn/retain/unlearn **outside
-   the mushroom body** — the closure contains no Kenyon cells — in local
-   gustatory/motor circuitry the substrate uses for an innate behavior.
+   the mushroom body** — **CORRECTED 2026-12-05 by the conduction map: the
+   closure DOES contain 1,208 Kenyon cells and 81 MBONs; what holds is that no
+   LEG-1 candidate pair touches the mushroom body** — in local gustatory/motor
+   circuitry the substrate uses for an innate behavior.
 2. Prior work adds a plasticity rule to connectome data and shows the cycle works.
    This work maps **where** learning can occur (narrow regime), **why** each
    conventional removal mechanism fails (each failure located to a measured
    structural cause), and **which of the substrate's own pathways** accomplish
    removal under a protocol derived from the measured anatomy.
 3. What is NOT claimed: priority on the cycle; generality beyond this closure;
-   anything about MB/Kenyon-cell learning (absent from the closure). Updated
+   anything about MB/Kenyon-cell learning (**CORRECTED 2026-12-05: the
+   closure does contain 1,208 KCs and 81 MBONs; what is absent is any LEG-1
+   candidate pair touching them**). Updated
    2026-11-04: GNG380 unlearning is CLOSED (WP-L6b + P2 PASS 8/8), graded
    unlearning EXISTS and is quantitative (P3 PASS 16/16), Experiment A ran
    (MIXED, non-aggregating) and its dose-tail question is answered by WP-L6a
@@ -133,7 +143,9 @@ Not comparable on: region (MB), readout resolution, located failures.
 
 **This is the single most consequential item in the addendum, and it is a provenance fact rather than a competitive one.** `baseline/FLY-BASE-001.yaml` records that `manc:v1.x` is the **MaleCNS successor**, with raw v1.0 data for run-005 preserved locally, and C-1 records this repository's substrate as **MaleCNS v0.9 (run-007): 40,290 neurons, 336,245 signed edges**. **So the dataset the KAIST paper uses as a topology mask is the direct successor of the dataset this substrate is cut from**, and the scale gap is large and must be stated: 40,290 neurons against 166,700, and **336,245 edges against 25,582,938 — about 1.3% of the edges**.
 
-**What this changes:** the memo's axis was *where learning happens* (the mushroom body versus outside it), and that axis is untouched and remains the sharp one. **The new axis is separate and must now be stated in the positioning: the same anatomy has been used to show that connectome topology is a reusable inductive bias for artificial tasks, with a trainable-edge model and a degree-preserving null.** A reader who knows that paper will ask why this repository's cut of the same anatomy is used to study associative learning in gustatory circuitry instead. **The honest answer has two parts, and both belong in the external documents:** the scale gap is three orders of magnitude in edges, and the claims are of different kinds — topology-as-inductive-bias is not learning-in-a-substrate, and this repository's claims are about **learning outside the mushroom body**, where the closure contains zero Kenyon cells.
+**CORRECTED 2026-12-05, LATER THE SAME DAY, BY THE CONDUCTION MAP: the sentence below repeated the broad form, and the broad form is FALSE. The closure contains 1,208 Kenyon cells and 81 MBONs. What holds is the narrow form — under the frozen leg-1 window no cue has any candidate pair touching the mushroom body — and the map also shows the leg-2 arm DOES reach it for two of the four cues. See `docs/CONDUCTION_MAP_2026-12-05.md`.**
+
+
 
 ### 2. arXiv 2610.33881 — Minnick, Gonzalez-Ferrer, Geng, Eshraghian, Mostajo-Radji, Haussler & Teodorescu (UCSC): the external corroboration of C-3
 
@@ -165,7 +177,9 @@ Not comparable on: region (MB), readout resolution, located failures.
 
 ### What this addendum does NOT change
 
-- **The memo's central axis stands.** Prior connectome-plasticity work concentrates on the mushroom body; this repository demonstrates learn / retain / unlearn **outside** it, in a closure with zero Kenyon cells. **None of the three new papers changes that: 2611.09930 is KC→MBON, and the other two are not learning-in-a-substrate papers at all.**
+- **The memo's central axis stands.** Prior connectome-plasticity work concentrates on the mushroom body; this repository demonstrates learn / retain / unlearn **outside** it, in a closure where **no leg-1 candidate pair touches the
+mushroom body** (**CORRECTED 2026-12-05: the closure does contain 1,208 KCs
+and 81 MBONs**). **None of the three new papers changes that: 2611.09930 is KC→MBON, and the other two are not learning-in-a-substrate papers at all.**
 - **The located-failure, spike-count-resolution and self-audit differentiators stand.**
 - **No claim in this repository is reclassified by this addendum.** C-3 gains an external corroboration (C-28). C-14 keeps its class and its negative status.
 
