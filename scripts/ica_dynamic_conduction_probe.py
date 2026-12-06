@@ -166,8 +166,36 @@ def the_main() -> int:
     the_params = dataclasses.replace(LIFParams(), r_poisson_Hz=THE_DRIVE_HZ)
     the_matrix = the_substrate.matrix.tocsr()
 
-    def the_trial(the_stimulated, the_silenced, the_seed):
-        return simulate_lif(the_matrix, the_nodes, the_params, THE_DURATION_MS,
+    # **THE PATHWAY-NULL's MATRIX, BUILT IN THE PROBE, AT O(nnz).**
+    # **THE SUBSTRATE's OWN `silenced` MECHANISM IS UNUSABLE FOR A WHOLE-REGION
+    # DRIVE: `weights[silenced_mask.nonzero()[0], :] = 0.0` EXPANDS TO
+    # silenced x n ELEMENTS - 543,466,770 FOR `other_central` - AND THE FIRST
+    # RUN DIED INSIDE SCIPY TRYING TO ALLOCATE 4.05 GiB FOR IT.** THE SEMANTICS
+    # ARE TRIVIAL TO REPRODUCE WITHOUT THE EXPANSION: **ZERO THE DATA OF THE
+    # DRIVEN REGION's ROWS, KEEPING THE STRUCTURE.** A ZERO WEIGHT AND AN
+    # ABSENT EDGE CONTRIBUTE THE SAME (NO) KICK, AND THE STRUCTURE IS KEPT SO
+    # THE MATRIX's SHAPE AND ITS EDGE SET ARE UNCHANGED.
+    the_null_cache = {}
+
+    def the_null_matrix(the_drive_nodes):
+        the_key = tuple(the_drive_nodes)
+        if the_key in the_null_cache:
+            return the_null_cache[the_key]
+        the_coo = the_matrix.tocoo()
+        the_new_data = the_coo.data.copy().astype(float)
+        the_indices = np.asarray([the_index[the_b] for the_b in the_drive_nodes
+                                  if the_b in the_index], dtype=np.int64)
+        if the_indices.size:
+            the_new_data[np.isin(the_coo.row, the_indices)] = 0.0
+        from scipy import sparse as _sparse
+        the_out = _sparse.csr_matrix((the_new_data, (the_coo.row, the_coo.col)),
+                                     shape=the_matrix.shape)
+        the_null_cache[the_key] = the_out
+        return the_out
+
+    def the_trial(the_stimulated, the_silenced, the_seed, the_matrix_override=None):
+        return simulate_lif(the_matrix_override if the_matrix_override is not None
+                            else the_matrix, the_nodes, the_params, THE_DURATION_MS,
                             stimulated=the_stimulated or None,
                             silenced=the_silenced or None, seed=the_seed)
 
@@ -231,7 +259,8 @@ def the_main() -> int:
                     the_rate_of_region(the_run, the_of_region[the_other]))
             # THE PATHWAY-NULL: THE SAME DRIVE WITH THE DRIVEN REGION's OUTGOING
             # WEIGHTS ZEROED, BY THE SUBSTRATE's OWN `silenced` MECHANISM.
-            the_run_n = the_trial(the_drive_nodes, the_drive_nodes, the_seed)
+            the_run_n = the_trial(the_drive_nodes, None, the_seed,
+                                  the_matrix_override=the_null_matrix(the_drive_nodes))
             the_null_spikes.append(the_run_n.n_spikes)
             for the_other in the_order:
                 the_null_rates[the_other].append(
