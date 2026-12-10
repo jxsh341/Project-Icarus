@@ -1,0 +1,50 @@
+{
+ "package_sha256": "fcbc5342b8a110b706157129300b1d1cb79151147f39c0da66269fa0c13cf8c6",
+ "execution_authorization": "user \"continue\" 2026-12-10 against that digest",
+ "n_reps": 8,
+ "guard_fired_any": false,
+ "means": {
+  "I0": {
+   "R_after_blanks": 8.5,
+   "R_A_after_B": 0.0,
+   "R_B": 72.875,
+   "R_wrong": 0.0,
+   "R_post_acq": 83.25
+  },
+  "I2": {
+   "R_after_blanks": 81.75,
+   "R_A_after_B": 70.25,
+   "R_B": 70.875,
+   "R_wrong": 0.0,
+   "R_post_acq": 83.25
+  }
+ },
+ "analysis": {
+  "B_retention": {
+   "n": 8,
+   "mean_diff": 73.25,
+   "cohen_dz": 5.54965194731772,
+   "ci95_bca": [
+    63.0,
+    80.5
+   ],
+   "p_raw": 1.0309512713210415e-06,
+   "p_holm": 1.0309512713210415e-06
+  },
+  "C_interference": {
+   "n": 8,
+   "mean_diff": 70.25,
+   "cohen_dz": 10.208303706054831,
+   "ci95_bca": [
+    63.375,
+    73.375
+   ],
+   "p_raw": 1.5381074621501833e-08,
+   "p_holm": 3.0762149243003667e-08
+  }
+ },
+ "binding_controls": {
+  "R_B_intact": false,
+  "wrong_cue_below_threshold": true
+ }
+}
