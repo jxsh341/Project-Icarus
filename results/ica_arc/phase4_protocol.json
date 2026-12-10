@@ -1,0 +1,131 @@
+{
+ "analysis": {
+  "effect_size": "Cohen d_z",
+  "multiple_comparisons": "Holm-Bonferroni across 5 primary endpoints, family alpha=0.05",
+  "n_paired_reps": 16,
+  "power_note": "n=16 paired detects d_z~0.73 @80% power alpha=0.05",
+  "primary_contrasts": "paired mean difference vs I0 (B:I2, D:I3, others:I1)",
+  "secondary": "unadjusted, exploratory",
+  "uncertainty": "95% CI paired bootstrap BCa 10000 resamples, seed pinned",
+  "verdicts": "non-aggregating per experiment: POSITIVE/NEGATIVE/INCONCLUSIVE"
+ },
+ "arc_params": {
+  "A_cap": 10.0,
+  "A_star": 2.0,
+  "C_thresh": 0.3,
+  "E_cap": 2.0,
+  "N_episode": 5,
+  "alpha": 0.1,
+  "eta_C": 0.05,
+  "eta_D": 0.1,
+  "eta_S_exc": 0.02,
+  "eta_S_inh": 0.005,
+  "g_max": 2.0,
+  "g_min": 0.5,
+  "kappa_max": 0.9,
+  "rho_A": 0.95,
+  "rho_C": 0.99,
+  "rho_E": 0.9,
+  "rho_x": 0.8,
+  "sigma_E": 100.0,
+  "theta_A": 5.0
+ },
+ "conditions": {
+  "I0": {
+   "arc": "disabled (baseline)"
+  },
+  "I1": {
+   "consolidation": true,
+   "homeostasis": true,
+   "persistent_C": true
+  },
+  "I2": {
+   "consolidation": true,
+   "homeostasis": false,
+   "persistent_C": true
+  },
+  "I3": {
+   "consolidation": false,
+   "homeostasis": true,
+   "persistent_C": null
+  },
+  "I4": {
+   "consolidation": true,
+   "homeostasis": true,
+   "persistent_C": false
+  }
+ },
+ "evidence_separation": "retention != task performance != general cognition; binding controls must survive",
+ "exclusions": "aborted rep quarantined never deleted; replacement new rep id same seed slot original preserved",
+ "execution_authorized": false,
+ "experiments": {
+  "A": {
+   "measures": [
+    "weight magnitude distributions",
+    "clipping frequency",
+    "fraction edges modified",
+    "activity stability",
+    "state bounds"
+   ],
+   "trials": 40
+  },
+  "B": {
+   "primary": "functional retention R after blanks (I2-I0)",
+   "secondary": [
+    "weight retention fraction",
+    "R post-acquisition"
+   ],
+   "sequence": "20 acq -> learned state -> 30 blank -> probe"
+  },
+  "C": {
+   "binding_control": "R_B >= I0 R_B - 5 Hz",
+   "primary": "R_A after task B (I1-I0)",
+   "secondary": [
+    "B acquisition",
+    "weight changes",
+    "recovery"
+   ],
+   "sequence": "acquire A -> R_A -> acquire B -> R_A,R_B"
+  },
+  "D": {
+   "binding": "R_post/R_pre >= 0.8 AND E/I ratio within [0.25,4.0] of I0",
+   "primary": "population activity end-sustained (I3-I0)",
+   "sequence": "30 sustained 400Hz -> 20 recovery -> probe"
+  },
+  "E": {
+   "primary": "trials-to-adapt (I1-I0); >2x slower = flexibility failure",
+   "sequence": "acquire A -> 10 blank -> contingency change -> adapt"
+  }
+ },
+ "module_commit_at_freeze": "ca57eea",
+ "package": "ICARUS-ARC-01 Phase 4",
+ "prerequisite_before_execution": "ArcConfig gains enable_consolidation/enable_homeostasis/persistent_C toggles + unit tests; execution commit recorded in manifest",
+ "seeds": {
+  "disjoint_from": "all prior Icarus seed spaces <=3.53M (asserted before any trial)",
+  "per_rep": "16 rep seeds + phase probe seeds recorded at execution",
+  "range": [
+   4000000,
+   4010000
+  ],
+  "rng": "random.Random(20261210)"
+ },
+ "spec_version": "v1.1 + erratum v1.1.1 (attenuation floor 0.1 vs equilibrium ~0.109 distinct)",
+ "status": "FROZEN PROTOCOL - NOT EXECUTED",
+ "stop_conditions": [
+  "NaN/Inf",
+  "invariant I1-I4 violation",
+  "state bound breach"
+ ],
+ "testbed": {
+  "full_substrate_in_scope": false,
+  "neurons": 16,
+  "readout": {
+   "R_max": 100.0,
+   "formula": "R = R_max*W_eff/(W_eff+sigma_R)",
+   "note": "synthetic readout, NOT MN9_L",
+   "sigma_R": 5.0,
+   "threshold_hz": 41.5
+  },
+  "type": "synthetic rate-sequence network"
+ }
+}
