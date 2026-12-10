@@ -1,0 +1,10 @@
+{
+ "created": "2026-12-10",
+ "execution_requires": "independent review + explicit authorization naming this digest",
+ "frozen_at_git_head": "157b41a98893cb0ce267aaeaf5152a705d4c7282",
+ "package": "ICARUS-ARC-01 Gate 1 I2 replication package",
+ "protocol_doc": "docs/ICARUS_ARC_GATE1_I2_REPLICATION_PACKAGE.md",
+ "protocol_sha256": "fcbc5342b8a110b706157129300b1d1cb79151147f39c0da66269fa0c13cf8c6",
+ "scope": "PREPARATION ONLY. Execution, substrate modification, production integration NOT authorized.",
+ "treatment_narrowing": "no homeostasis anywhere in this package"
+}
