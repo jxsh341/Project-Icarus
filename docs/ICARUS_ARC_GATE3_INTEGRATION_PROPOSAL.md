@@ -40,12 +40,17 @@ Explicitly out of scope: homeostasis and all `g`-scaling, the full-regulator con
 - Checkpoint round-trip with Arc sidecar; substrate-only load path unaffected.
 - Retention/interference validation **on the integrated implementation** (re-run of the Gate-1 B/C protocol against the integrated hook, same seeds) — the integrated result must reproduce Gate-1 numbers; any divergence is a blocking defect, not a new finding.
 - R_B binding-control deviation remains reported in the integrated validation; the 2/8 deviation is not treated as resolved by integration.
+- **Cross-configuration checkpoint compatibility (added by adjudication):** tests must cover enabled↔disabled transitions with missing, stale, and incompatible Arc sidecars; disabling the feature must leave NO hidden consolidation state influencing subsequent execution (state flushed on disable; load with absent sidecar = pristine consolidation state; stale/incompatible sidecar = explicit error, never silent reuse). Sidecar rollback must be demonstrated by restoration tests.
 
 ## 6. Explicit exclusions and open items
 
 - Homeostasis and full-regulator configurations are excluded; activity-gated homeostasis is a separate research proposal, not part of this integration.
 - Open item for reviewers: whether integration should also include an operational decay/interruption mechanism (Gate 1 used analytic pressure per the P3 convention) or only the consolidation state + attenuation machinery. This proposal recommends the latter; operational decay policy is a separate decision.
 
+**ADJUDICATED (2026-12-10):** consolidation state + attenuation machinery ONLY. Decay policy (when protection weakens, persistence duration, deconsolidation events) and interruption policy (learning suspension/interruption events) are explicitly excluded from this integration; no new operational rules for either. Experimental decay/interference protocols remain validation procedures, not production policies.
+
 ## 7. Authorization record
 
 Proposal prepared by Icarus agent, 2026-12-10, under the Gate-2 adjudication ("Gate 3 integration proposal preparation approved; production integration remains unauthorized"). Implementation on a dedicated branch, merge, and any production use each require separate explicit authorization. The Gate-1 binding-control deviation is part of this proposal's permanent evidence record.
+
+**Adjudication history:** 2026-12-10 — proposal direction ACCEPTED with consolidation-only scope; decay/interruption policy excluded (see §6); cross-configuration checkpoint compatibility added as a mandatory test (see §5); mandatory requirements confirmed: disabled-mode bit-identical, acquisition unchanged, Gate-1 B/C replication on integrated implementation, R_B deviation retained, homeostasis excluded. **Dedicated-branch implementation NOT yet authorized; merge/production use NOT authorized.** Reviewer noted the adjudication reviewed the proposal summary, not an independent inspection of the committed document or implementation.
