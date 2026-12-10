@@ -38,25 +38,40 @@ class ArcRegulator:
 
     def update_consolidation(
             self, hebbian_changes: dict[tuple[int, int], float]) -> None:
-        if self.enabled:
+        if self.enabled and self.config.enable_consolidation:
             consolidation.consolidation_step(self.state, hebbian_changes,
                                              self.config)
 
     def attenuation_for(self, pair: tuple[int, int], dw_hebbian: float) -> float:
-        if not self.enabled:
+        if not self.enabled or not self.config.enable_consolidation:
             return 1.0
         return consolidation.attenuation_for(self.state, pair, dw_hebbian,
                                              self.config)
 
     def record_applied(self, pair: tuple[int, int], written_delta: float,
                        total_mod_now: float) -> None:
-        if self.enabled:
+        if self.enabled and self.config.enable_consolidation:
+            if not self.config.persistent_C:
+                # I4: M is not accumulated across trials
+                return
             consolidation.record_applied(self.state, pair, written_delta,
                                          total_mod_now, self.config)
 
+    def protection_for(self, pair: tuple[int, int]) -> float:
+        """κ for decay/interference scaling by the experimental harness.
+        0.0 when disabled, unconsolidated, or below threshold; else kappa_max*C.
+        Decay/interference is applied by the CALLER as base_rate*(1-κ)."""
+        if not self.enabled or not self.config.enable_consolidation:
+            return 0.0
+        m = self.state.M.get(pair, 0.0)
+        c = self.state.C.get(pair, 0.0)
+        if m == 0.0 or c <= self.config.C_thresh:
+            return 0.0
+        return self.config.kappa_max * c
+
     # -- per-episode boundary ----------------------------------------------
     def update_homeostasis(self, class_of: dict[int, str]) -> None:
-        if self.enabled:
+        if self.enabled and self.config.enable_homeostasis:
             homeostasis.homeostasis_step(self.state, class_of, self.config)
 
     def effective_weight(self, post: int, w: float) -> float:

@@ -32,6 +32,10 @@ class ArcConfig:
     g_min: float = 0.5
     g_max: float = 2.0
     N_episode: int = 5
+    # Phase 4 condition toggles (defaults preserve pre-toggle behaviour)
+    enable_consolidation: bool = True   # I3: False disables C/M/attenuation
+    enable_homeostasis: bool = True     # I2: False -> g stays 1.0
+    persistent_C: bool = True           # I4: False -> C fresh per trial, M never accumulates
 
     def __post_init__(self) -> None:
         for name in ("rho_x", "rho_A", "rho_E", "rho_C"):

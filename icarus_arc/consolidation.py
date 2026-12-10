@@ -21,7 +21,9 @@ def consolidation_step(state: ArcState,
     """Update C from A/E and contradiction (raw Hebbian change vs M)."""
     keys = set(state.C) | set(state.E) | set(hebbian_changes)
     for p in keys:
-        c_prev = state.C.get(p, 0.0)
+        # I4 (persistent_C=False): C is recomputed from zero every trial,
+        # so no consolidation state persists across trials.
+        c_prev = state.C.get(p, 0.0) if cfg.persistent_C else 0.0
         a_pre = state.A.get(p[0], 0.0)
         e = state.E.get(p, 0.0)
         # spec: C' = rho_C*C + G*(1-C) with the PREVIOUS C in the saturating
@@ -62,7 +64,7 @@ def record_applied(state: ArcState, pair: tuple[int, int],
     """
     c = state.C.get(pair, 0.0)
     m = state.M.get(pair, 0.0)
-    if c > cfg.C_thresh:
+    if c > cfg.C_thresh and cfg.persistent_C:
         m += float(written_delta)
     state.M[pair] = _f(reconcile(m, total_mod_now, cfg))
 
