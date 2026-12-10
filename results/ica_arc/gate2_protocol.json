@@ -1,0 +1,63 @@
+{
+ "analysis": {
+  "effect_size": "Cohen d_z",
+  "multiplicity": "Holm-Bonferroni across 8 arm x endpoint tests, alpha=0.05",
+  "n_paired_reps": 16,
+  "uncertainty": "BCa 95% CI 10000 resamples seed pinned",
+  "verdicts": "non-aggregating per arm PASS/FAIL; no post-hoc tuning; no rescoring frozen Phase-4"
+ },
+ "arms": {
+  "H0": "no homeostasis (baseline)",
+  "H1": {
+   "N_episode": 5,
+   "eta_exc": 0.02,
+   "eta_inh": 0.005,
+   "role": "Phase-4 reference, not a success candidate"
+  },
+  "H2": {
+   "N_episode": 20,
+   "eta_exc": 0.02,
+   "eta_inh": 0.005
+  },
+  "H3": {
+   "N_episode": 5,
+   "eta_exc": 0.005,
+   "eta_inh": 0.00125
+  },
+  "H4": {
+   "N_episode": 20,
+   "eta_exc": 0.005,
+   "eta_inh": 0.00125
+  }
+ },
+ "artifacts": {
+  "aggregate": "results/ica_arc/gate2_results.json",
+  "git": "force-added at close-out",
+  "per_rep": "results/ica_arc/gate2/rep_XX.json"
+ },
+ "co_primary": {
+  "flexibility": "trials-to-adapt equivalence vs H0: paired 95% CI entirely inside [-0.25, +0.25]",
+  "regulation": "activity proxy end-sustained >=30% reduction vs H0, paired BCa CI lower bound beyond -30% of H0 mean"
+ },
+ "decision_rule": "PASS requires BOTH co-primary endpoints; else FAIL; no partial-credit aggregation",
+ "execution_authorized": false,
+ "expected_runtime": "seconds-minutes (synthetic testbed; no real-substrate trials)",
+ "isolation": "consolidation DISABLED in every arm; no claim on Gate-1 I2 result (adjudicated positive with binding-control deviation 2/8)",
+ "negative_result_policy": "no PASS arm = NEGATIVE, motivates redesign (e.g. activity-gated scaling), not silent parameter search",
+ "objective": "preserve >=30% sustained-activity reduction WITHOUT flexibility penalty (equivalence +/-0.25 trials)",
+ "package": "ICARUS-ARC-01 Gate 2 homeostasis-timescale study",
+ "retained_obligations": {
+  "ei_ratio": "[0.25,4]x H0 at end-sustained",
+  "retrieval_survival": ">=0.8"
+ },
+ "seeds": {
+  "disjoint_from": "<=3.53M, Phase4 4.0M-4.01M, Gate1 4.1M-4.11M; asserted before any trial",
+  "range": [
+   4200000,
+   4210000
+  ],
+  "rng": "random.Random(20261212)"
+ },
+ "status": "FROZEN PROTOCOL - NOT EXECUTED",
+ "testbed": "frozen Phase-4 synthetic harness experiments D and E only"
+}
