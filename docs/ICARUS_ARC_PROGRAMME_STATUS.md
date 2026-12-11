@@ -53,8 +53,8 @@
 
 ## Open research dependencies (not parameter-tuning problems)
 
-1. **Independent substrate** passing S1–S5 (different specimen or ≤5 % overlap with explicit regional-generalization qualification).
-2. **Functionally grounded alternative readout** — no candidate search for its own sake; any candidate must pass V1–V6 with disjoint calibration/validation.
+1. **FANC functional qualification** — structural gate CLOSED (adapter `8b5bfd7`, extended ≥1-synapse graph 1,721,933 edges, frozen K = 2.8853900817779268; structural adjudication PASS). Governing prereg digest: `6249c23c40ada55055646a1c46a78a5ed8b6231df1224430b11b22dfb446b35a`. Innate-baseline, cue qualification, and readout V1–V6 on FANC await a separate execution authorization naming that digest. Consolidation replication on FANC is a later, separately preregistered step.
+2. **Functionally grounded alternative readout on run-007** — MN9_R rejected at V3; no further candidate search without functional grounding.
 3. **Activity-gated homeostasis** — separate research proposal only, motivated by the Gate-2 trade-off (H4: zero flexibility cost but only 7 % regulation); Gate 2 remains negative.
 
 Each requires its own preregistration and explicit execution authorization. No experiment may be manufactured from non-independent data to fill these gaps.
