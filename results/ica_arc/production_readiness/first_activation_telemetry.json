@@ -1,0 +1,55 @@
+{
+ "authorization": "ea10281 restricted I2 activation",
+ "implementation": "5b1aa51",
+ "merge_doc": "00fa260",
+ "events": [
+  {
+   "event": "attach",
+   "config": "consolidation-only I2, homeostasis off",
+   "trial_index": 0
+  },
+  {
+   "event": "detach",
+   "flushed": true,
+   "trial_index": 4
+  }
+ ],
+ "checkpoints": [
+  {
+   "path": "C:\\Users\\user\\fly-cognition\\results\\ica_arc\\production_readiness\\activation_sidecar.json",
+   "format": "icarus-arc-state/1.1",
+   "trial_index": 3
+  }
+ ],
+ "attenuation_events": [],
+ "anomalies": [],
+ "probe": {
+  "readout_hz": 0.0,
+  "retrieved": false
+ },
+ "consolidation_summary": {
+  "footprint_n": 8,
+  "mean_kappa": 0.8918231233886764,
+  "n_C": 8,
+  "n_M": 8
+ },
+ "incidents": [
+  {
+   "kind": "unexpected_retrieval_failure",
+   "detail": {
+    "schema_version": 1,
+    "cue": [
+     15957,
+     16327
+    ],
+    "associations": [],
+    "readout_hz": 0.0,
+    "retrieved": false,
+    "confidence": 0.0,
+    "weight_hash": "a808e7310d86b228",
+    "trial_index": 3
+   }
+  }
+ ],
+ "status": "SUSPENDED"
+}
