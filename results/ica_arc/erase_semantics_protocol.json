@@ -1,0 +1,54 @@
+{
+ "analysis": "expected-vs-observed per condition, exact residuals/readouts; deterministic mechanistic expectations, no inferential stats; C2/C4 divergence = blocking defect",
+ "binding_controls": [
+  "wrong-cue GNG557 <41.5 Hz",
+  "non-footprint hash unchanged",
+  "sidecar hash before/after each op",
+  "guard silent else GUARD_FAILURE + cap",
+  "detach flush verified at run end"
+ ],
+ "conditions": {
+  "C1": {
+   "expectation": "readout may remain >=41.5 Hz (protection, not incident); non-recovery NOT expected",
+   "ops": "E1 only",
+   "residual": "r_prot = r_base^(1-kappa) >= r_base"
+  },
+  "C2": {
+   "expectation": "readout <41.5 Hz; non-recovery EXPECTED; otherwise incident unexpected_persistence_after_deprotected_erase",
+   "ops": "E2 -> E1",
+   "residual": "r_base"
+  },
+  "C3": {
+   "expectation": "association intact >=41.5 Hz, protection gone; subsequent E1 behaves as C2",
+   "ops": "E3 only"
+  },
+  "C4": {
+   "expectation": "matches C2; any C2/C4 mismatch = blocking defect",
+   "ops": "detached baseline erase comparator",
+   "residual": "r_base"
+  }
+ },
+ "erase_parameters": "amount a=1.0 (25 cycles, W_EPS snap), validated P3/P5 semantics unchanged",
+ "exclusions": [
+  "execution",
+  "irreversibility claims beyond E4",
+  "homeostasis",
+  "full regulator",
+  "activation scope expansion"
+ ],
+ "execution": {
+  "n_runs_per_condition": 4,
+  "records": "per-run JSON + results/ica_arc/erase_semantics_results.json, force-added; incidents suspend activation",
+  "seeds": "random.Random(20261213) in 4.8M-4.81M, disjoint from all prior spaces, asserted pre-trial"
+ },
+ "execution_authorized": false,
+ "expected_order": "E2 -> E1 -> E4 (E3 optional housekeeping)",
+ "operations": {
+  "E1": "erase association via validated P3/P5 rank-targeted decay with protection ACTIVE (decay scaled by 1-kappa); does not clear C/M/sidecar",
+  "E2": "explicit clearing of consolidation protection (C=0, M=0 on footprint, recorded operator action); weights unchanged",
+  "E3": "clear sidecar state; weights unchanged; protection ceases",
+  "E4": "verify non-recovery: post-erase readout <41.5 Hz AND wrong-cue <41.5 Hz AND non-footprint hash unchanged, immediately and after 10 further authorized trials"
+ },
+ "package": "ICARUS-ARC erase semantics under consolidation",
+ "status": "FROZEN PREREGISTRATION - NOT EXECUTED"
+}

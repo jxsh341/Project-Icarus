@@ -1,0 +1,9 @@
+{
+ "created": "2026-12-11",
+ "execution_requires": "separate authorization naming this digest",
+ "frozen_at_git_head": "e32a51fcbc973a7a7ea960a5d09c71c10799fb7e",
+ "package": "ICARUS-ARC erase-semantics preregistration",
+ "protocol_doc": "docs/ICARUS_ARC_ERASE_SEMANTICS_PREREG.md",
+ "protocol_sha256": "28f288fddc981546a608a7fdd8a24c94d2643a262739e18e0b5e5e90573b958b",
+ "scope": "PREREGISTRATION ONLY. Execution NOT authorized; restricted I2 activation unchanged."
+}
