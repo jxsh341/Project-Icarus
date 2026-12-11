@@ -1,9 +1,10 @@
 {
  "created": "2026-12-11",
- "execution_requires": "separate authorization naming this digest",
- "frozen_at_git_head": "d59fea4e357b9560c4c4286a4d02fc4b22a20cc4",
- "package": "ICARUS-ARC alternative-readout validation preregistration",
+ "execution_requires": "separate authorization naming THIS amended digest",
+ "frozen_at_git_head": "733b93b4202a2d1574b4b4bbe3e0da7e42f2d99c",
+ "package": "ICARUS-ARC alternative-readout validation preregistration (V6-amended)",
  "protocol_doc": "docs/ICARUS_ARC_READOUT_VALIDATION_PREREG.md",
- "protocol_sha256": "bf0021b7e4d826ea4f57787530edab4161e3279e4d85b6a3cc313e01884e890f",
- "scope": "PREREGISTRATION ONLY. Execution NOT authorized; contingent generalization study separately gated."
+ "protocol_sha256": "a09c1a6369f1cdeca6e160f8c57e15b523a0a082bfa0a2a6ca5b4334d3b937e0",
+ "scope": "PREREGISTRATION ONLY. Execution NOT authorized; contingent generalization study separately gated.",
+ "supersedes": "bf0021b7e4d826ea4f57787530edab4161e3279e4d85b6a3cc313e01884e890f (V6 calibration-on-evaluation-set defect)"
 }

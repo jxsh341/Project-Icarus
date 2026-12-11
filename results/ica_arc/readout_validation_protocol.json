@@ -1,4 +1,5 @@
 {
+ "amendment": "2026-12-11 V6 disjoint calibration/validation split added at reviewer requirement; supersedes digest bf0021b (which had calibration-on-evaluation-set); fresh execution authorization required",
  "candidate": {
   "bodyId": 16949,
   "name": "MN9_R",
@@ -28,8 +29,9 @@
     12595
    ]
   },
-  "n_seeds": 4,
-  "partial_erase": "GNG521 protected a in {0.2,0.4,0.6}, n=4, dose-response procedures unchanged",
+  "estimated_scope": "~40 acquisition runs + probes across both splits",
+  "n_seeds": "8 total: 4 calibration (drawn first) + 4 held-out validation; split recorded in aggregate artifact",
+  "partial_erase": "GNG521 protected a in {0.2,0.4,0.6}, n=4 per split, dose-response procedures unchanged",
   "records": "per-run JSON + results/ica_arc/readout_validation_results.json, force-added; incidents suspend activation",
   "seeds": "random.Random(20261216) in 5.1M-5.11M, disjoint from all prior, asserted pre-trial"
  },
@@ -40,9 +42,9 @@
   "V1": "identity/trace: present, nonzero downstream paths for >=1 study cue else REJECTED",
   "V2": "silent innate baseline: 0 Hz without acquisition across all study cues x 4 seeds",
   "V3": "acquisition response in same probes as MN9_L: above-baseline for >=2 cues with above-threshold MN9_L retrieval; silent where MN9_L retrieves = REJECTED",
-  "V4": "correspondence across 4 cues x 4 seeds + GNG521 partial-erase {0.2,0.4,0.6}: classification agreement documented, Pearson r descriptive, systematic inversions = REJECTED",
+  "V4": "correspondence evaluated on the HELD-OUT VALIDATION set; calibration-set correspondence reported separately, never pooled",
   "V5": "determinism: identical-seed probes bit-identical",
-  "V6": "threshold calibration: threshold_R reproduces MN9_L above/below classification on validation set with zero disagreements; non-calibratable = generalization study does not run; never adjusted later"
+  "V6": "AMENDED disjoint split: CALIBRATION set = 4 calibration seeds across 4 cues + GNG521 partial-erase {0.2,0.4,0.6}; HELD-OUT VALIDATION set = 4 further disjoint seeds never used for threshold choice. Rule: on CALIBRATION only, find all threshold_R with zero above/below disagreements vs MN9_L; nonempty interval -> threshold_R = midpoint; empty -> NON-CALIBRATABLE, generalization does not run. Threshold FROZEN and recorded with its calibration set BEFORE any validation observation is examined. Zero disagreements required on the untouched HELD-OUT VALIDATION set; any disagreement = MN9_R REJECTED for generalization. Threshold never adjusted after freezing."
  },
  "status": "FROZEN PREREGISTRATION - NOT EXECUTED"
 }

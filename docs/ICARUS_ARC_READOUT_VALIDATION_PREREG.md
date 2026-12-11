@@ -13,15 +13,16 @@ Machine-readable twin: `results/ica_arc/readout_validation_protocol.json`; diges
 | V3 acquisition response | Validated 20-trial + sugar-drive acquisition per cue; MN9_R readout measured in the SAME probes as MN9_L (paired measurement, no extra acquisition) | Above-baseline response for ≥2 cues with above-threshold MN9_L retrieval; if MN9_R is silent where MN9_L retrieves, REJECTED |
 | V4 correspondence | Paired MN9_R vs MN9_L readouts across 4 cues × 4 seeds, plus partial-erase levels a ∈ {0.2, 0.4, 0.6} on GNG521 | Above/below-threshold classification agreement documented; Pearson r reported descriptively (no threshold on r alone; systematic sign/rank inversions = REJECTED) |
 | V5 determinism | Identical-seed repeated probes at MN9_R | Bit-identical readouts |
-| V6 threshold calibration | Readout-specific threshold proposed from the V3/V4 data BEFORE any boundary measurement, using a preregistered rule: threshold_R = the Hz value that reproduces MN9_L's above/below classification on the validation set with zero disagreements; if no such value exists, the readout is reported as NON-CALIBRATABLE and the generalization study does not run | Calibrated threshold recorded with its validation set; never adjusted during the later boundary study |
+| V6 threshold calibration (amended 2026-12-11: disjoint calibration/validation) | **Two disjoint observation sets from disjoint seeds.** CALIBRATION set: 4 calibration seeds across the 4 cues + GNG521 partial-erase levels {0.2, 0.4, 0.6}. HELD-OUT VALIDATION set: 4 further seeds never used for threshold choice, across the same cues and erase levels. **Rule:** on the CALIBRATION set only, find all threshold_R values giving zero above/below classification disagreements with MN9_L; if the zero-disagreement interval is nonempty, threshold_R = its midpoint; if empty, MN9_R is NON-CALIBRATABLE and the generalization study does not run. **The threshold is then FROZEN and recorded (with its calibration set) BEFORE any validation observation is examined.** | **Zero disagreements required on the untouched HELD-OUT VALIDATION set**; any disagreement = MN9_R REJECTED for generalization purposes. Threshold never adjusted after freezing, including during the later boundary study |
 
 ## 2. Execution design (validation study only)
 
-- Cues GNG521, GNG491, GNG380, GNG557 (the boundary-generalization set); validated 20-trial + sugar-drive acquisition; 4 seeds, `random.Random(20261216)`, range 5_100_000–5_110_000, disjoint from ALL prior spaces and within-draw; asserted before any trial.
+- Cues GNG521, GNG491, GNG380, GNG557 (the boundary-generalization set); validated 20-trial + sugar-drive acquisition; **8 seeds total — 4 calibration + 4 held-out validation**, `random.Random(20261216)`, range 5_100_000–5_110_000, disjoint from ALL prior spaces and within-draw; asserted before any trial. The calibration seeds are drawn first, then the validation seeds; the split is recorded in the aggregate artifact.
 - MN9_R and MN9_L readouts are collected in the same probes (readout measurement only; no change to acquisition, consolidation, or erase parameters).
-- GNG521 partial-erase levels reuse the exact protected/decay procedures of the dose-response protocol (a ∈ {0.2, 0.4, 0.6}, protected condition only, n = 4).
+- GNG521 partial-erase levels reuse the exact protected/decay procedures of the dose-response protocol (a ∈ {0.2, 0.4, 0.6}, protected condition only, n = 4 per split).
+- V4 correspondence is evaluated on the HELD-OUT VALIDATION set; calibration-set correspondence is reported separately and never pooled with it.
 - Per-run JSON records + aggregate `results/ica_arc/readout_validation_results.json`; artefacts force-added; wrong-cue, non-footprint, detach, and guard controls as in prior protocols; any incident suspends activation.
-- Estimated scope: ~20 acquisition runs + probes (validation only, not the full boundary study).
+- Estimated scope: ~40 acquisition runs + probes across both splits (validation only, not the full boundary study).
 
 ## 3. Contingent readout-generalization study (GATED — does NOT run unless V1–V6 pass and is separately authorized)
 
