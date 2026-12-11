@@ -1,0 +1,12 @@
+{
+ "cue": "GUSP1",
+ "readout": 648518346459825924,
+ "split": "validation",
+ "run": 2,
+ "seed": 5206169,
+ "ref_n": 441,
+ "incidents": [],
+ "spontaneous_hz": 0.0,
+ "pre_acq_readout_hz": 152.0,
+ "pre_acq_ref_hz": 102.97505668934241
+}

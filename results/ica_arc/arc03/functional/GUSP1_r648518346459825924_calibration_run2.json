@@ -1,0 +1,14 @@
+{
+ "cue": "GUSP1",
+ "readout": 648518346459825924,
+ "split": "calibration",
+ "run": 2,
+ "seed": 5205403,
+ "ref_n": 441,
+ "incidents": [
+  "guard: stability guard fired: max_spikes_per_trial exceeded: 1249943 > 150000"
+ ],
+ "spontaneous_hz": 0.0,
+ "pre_acq_readout_hz": 0.0,
+ "pre_acq_ref_hz": 38.30385487528345
+}
