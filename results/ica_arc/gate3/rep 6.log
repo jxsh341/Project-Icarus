@@ -1,0 +1,2 @@
+gate3 rep 6 I0: R_blank=0.0 R_A=0.0 R_B=74.0 guard=False
+gate3 rep 6 I2: R_blank=79.0 R_A=83.0 R_B=77.0 guard=False

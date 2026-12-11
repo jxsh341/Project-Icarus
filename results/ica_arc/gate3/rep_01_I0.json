@@ -1,0 +1,16 @@
+{
+ "condition": "I0",
+ "rep_seed": 4102410,
+ "guard_fired": false,
+ "innate_hz": 0.0,
+ "R_post_acq": 87.0,
+ "footprint_n": 25,
+ "footprint_sha": "fcd1a2a809cf8be8",
+ "R_after_blanks": 0.0,
+ "weight_retention_frac": 0.21463876394293735,
+ "kappa_mean_footprint": 0.0,
+ "R_A_after_B": 0.0,
+ "R_B": 74.0,
+ "R_wrong": 0.0,
+ "runtime_s": 1072.1978735001758
+}

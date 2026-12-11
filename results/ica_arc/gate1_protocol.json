@@ -1,0 +1,95 @@
+{
+ "acq_trials": 20,
+ "analysis": {
+  "effect_size": "Cohen d_z",
+  "multiple_comparisons": "Holm-Bonferroni across 2 primary endpoints, alpha=0.05",
+  "n_paired_reps": 8,
+  "power_note": "n=8 paired detects d_z~1.1 @80% power",
+  "uncertainty": "BCa 95% CI 10000 resamples seed pinned",
+  "verdicts": "non-aggregating POSITIVE/NEGATIVE/INCONCLUSIVE"
+ },
+ "artifacts": {
+  "aggregate": "results/ica_arc/gate1_results.json",
+  "git": "force-added at close-out (WP4-G1 artefact-loss lesson)",
+  "per_rep": "results/ica_arc/gate1/rep_XX.json"
+ },
+ "conditions": {
+  "I0": "Arc disabled",
+  "I2": {
+   "enable_consolidation": true,
+   "enable_homeostasis": false,
+   "persistent_C": true
+  }
+ },
+ "cue_rate_hz": 200.0,
+ "cues": {
+  "A": [
+   15957,
+   16327
+  ],
+  "B": [
+   14094
+  ],
+  "wrong": [
+   12595
+  ]
+ },
+ "drive": "sugar_R 17 bodies @200Hz",
+ "estimated_runtime": "~736 LIF trials, ~3-4 h at 15-20 s/trial",
+ "execution_authorized": false,
+ "experiments": {
+  "B": {
+   "primary": "R_after_blanks paired I2-I0",
+   "secondary": [
+    "footprint retention fraction",
+    "R_post",
+    "non-footprint hash",
+    "Arc C/kappa"
+   ],
+   "sequence": "acquire A(20, LIF) -> present_cue(A) -> 30 analytic blank-decay steps (lambda=0.05*(1-kappa), footprint only) -> present_cue(A)"
+  },
+  "C": {
+   "binding_controls": {
+    "R_B": ">= I0 R_B - 5 Hz",
+    "wrong_cue": "< 41.5 Hz every condition"
+   },
+   "primary": "R_A_after_B paired I2-I0",
+   "sequence": "acquire A(20) -> acquire B(20, LIF) with A footprint interference lambda_int=0.1*(1-kappa) per B trial -> probes A,B,wrong"
+  }
+ },
+ "failure_discipline": "guard firing -> GUARD_FAILURE + aggregate cap; quarantine never delete; replacement new id same seed slot original preserved",
+ "integrity_gate": [
+  "pristine hash",
+  "API version",
+  "package digest",
+  "Arc module commit",
+  "numpy 1.26.4/scipy 1.17.1",
+  "env -u PYTHONPATH"
+ ],
+ "package": "ICARUS-ARC-01 Gate 1 real-substrate I2 replication",
+ "parallelism": "up to 4 workers, BLAS pinned, per-rep fresh process/substrate (infrastructure only)",
+ "seeds": {
+  "disjoint_from": "all prior <=3.53M and Phase4 4.0M-4.01M; asserted before any trial",
+  "range": [
+   4100000,
+   4110000
+  ],
+  "rng": "random.Random(20261211)"
+ },
+ "status": "FROZEN PROTOCOL - NOT EXECUTED",
+ "substrate": {
+  "frozen": [
+   "V_CLIP",
+   "cue->1-hop",
+   "eta=1e-4",
+   "w_max=766",
+   "guard 150000",
+   "MN9_L 41.5 Hz"
+  ],
+  "full_LIF": true,
+  "pristine_hash": "384406e9278ae0c0",
+  "snapshot": "run-007"
+ },
+ "treatment": "consolidation-only I2; NO homeostasis (g == 1, w_eff == w)",
+ "trial_ms": 1000.0
+}

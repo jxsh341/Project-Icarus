@@ -253,6 +253,56 @@ class FlySubstrate:
         self.associations: dict[str, dict] = {}  # REQ-ICA-9 registry
         self.trial_index = 0
         self._pristine: Optional[sparse.csr_matrix] = None
+        # ICARUS-ARC consolidation-only integration (Gate 3, proposal b7b3ad3):
+        # opt-in, default None -> zero behavioural change. Homeostasis excluded.
+        self._arc = None
+        self._arc_prev_w: dict = {}
+        self._arc_pristine_w: dict = {}
+
+    # -- ICARUS-ARC consolidation-only attachment (opt-in) ------------------
+    def attach_consolidation(self, arc) -> None:
+        """Attach an ArcRegulator (consolidation-only configuration required).
+        The hook is inert unless arc.enabled and arc.config.enable_consolidation."""
+        cfg = getattr(arc, "config", None)
+        if arc.enabled and cfg is not None and cfg.enable_homeostasis:
+            raise ValueError("homeostasis is excluded from the Icarus integration")
+        self._arc = arc
+        self._arc_prev_w = {}
+        self._arc_pristine_w = {}
+
+    def detach_consolidation(self) -> None:
+        """Complete state flush: after this call no consolidation state can
+        influence subsequent execution (bit-identical to never-attached)."""
+        self._arc = None
+        self._arc_prev_w = {}
+        self._arc_pristine_w = {}
+
+    def save_arc_checkpoint(self, path) -> None:
+        """Versioned sidecar checkpoint; never inside the substrate format."""
+        if self._arc is None:
+            raise RuntimeError("no consolidation attached")
+        from icarus_arc.checkpoint import save_checkpoint
+        save_checkpoint(self._arc.state, path)
+
+    def load_arc_checkpoint(self, path) -> None:
+        """Missing sidecar = pristine consolidation state (no hidden state).
+        Stale/incompatible sidecar raises SchemaError (never silent reuse)."""
+        if self._arc is None:
+            raise RuntimeError("no consolidation attached")
+        from pathlib import Path as _P
+        from icarus_arc.checkpoint import load_checkpoint
+        from icarus_arc.arc_state import ArcState
+        if not _P(path).exists():
+            self._arc.state = ArcState()
+            self._arc_prev_w = {}
+            self._arc_pristine_w = {}
+            return
+        try:
+            self._arc.state = load_checkpoint(path)
+        except ValueError as e:
+            raise SchemaError(f"incompatible Arc sidecar: {e}") from e
+        self._arc_prev_w = {}
+        self._arc_pristine_w = {}
 
     @classmethod
     def from_snapshot(cls, run_dir: Path | str = BASE, **kw) -> "FlySubstrate":
@@ -383,20 +433,46 @@ class FlySubstrate:
                     ci = idx_of[cue_id]
                     lo, hi = self.matrix.indptr[ci], self.matrix.indptr[ci + 1]
                     targets[ci] = [int(self.matrix.indices[k]) for k in range(lo, hi)]
+            arc_active = (self._arc is not None and self._arc.enabled
+                          and self._arc.config.enable_consolidation)
+            arc_pairs = []
+            cue_rate_of = {cid: p.rate_hz for p in cue_ports for cid in p.body_ids}
             for ci, tgts in targets.items():
                 pre_id = self.node_ids[ci]
                 if rates.get(pre_id, 0.0) <= 0:
                     continue
                 for tj in tgts:
-                    if rates.get(self.node_ids[tj], 0.0) > 0:
-                        self.learning.rule.observe_rate_pair(ci, tj, self.matrix,
-                                                             rates[self.node_ids[ci]],
-                                                             rates[self.node_ids[tj]])
+                    post_id = self.node_ids[tj]
+                    if rates.get(post_id, 0.0) > 0:
+                        x, y = rates[pre_id], rates[post_id]
+                        if arc_active:
+                            raw = self.learning.rule.config.eta * x * y
+                            factor = self._arc.attenuation_for((pre_id, post_id), raw)
+                            x *= factor  # attenuation via stock write path (1.0 in stock acquisition)
+                            arc_pairs.append((pre_id, post_id, ci, tj, cue_rate_of.get(pre_id, x), y,
+                                              float(self.matrix[ci, tj])))
+                        self.learning.rule.observe_rate_pair(ci, tj, self.matrix, x, y)
             self.matrix = self.learning.rule.apply(self.matrix).tocsr()
+        else:
+            arc_pairs = []
         obs = self._observe(event, result)
         fired = self.learning.guard.check(trial_spikes=result.n_spikes)
         if fired is not None:
             raise LifecycleError(f"stability guard fired: {fired}")
+        if arc_pairs:
+            # Consolidation bookkeeping/protection only; w_eff = w (no g scaling).
+            arc = self._arc
+            arc.observe_activity(rates)
+            arc.update_eligibility([(pre, post, x, y) for pre, post, _, _, x, y, _ in arc_pairs])
+            arc.update_consolidation({(pre, post): self.learning.rule.config.eta * x * y
+                                      for pre, post, _, _, x, y, _ in arc_pairs})
+            for pre, post, ci, tj, _, _, w_old in arc_pairs:
+                pair = (pre, post)
+                pristine = self._arc_pristine_w.setdefault(pair, w_old)
+                prev = self._arc_prev_w.get(pair, pristine)
+                w_new = float(self.matrix[ci, tj])
+                arc.record_applied(pair, w_new - prev, w_new - pristine)
+                self._arc_prev_w[pair] = w_new
         self.trial_index += 1
         return obs
 

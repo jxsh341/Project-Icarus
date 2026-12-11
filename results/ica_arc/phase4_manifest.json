@@ -1,0 +1,11 @@
+{
+ "created": "2026-12-10",
+ "erratum_preserved": "v1.1.1 versioned correction inside spec v1.1 (not silently rewritten)",
+ "execution_requires": "independent review of protocol doc + protocol JSON + this manifest, then explicit authorization naming this digest",
+ "frozen_at_git_head": "ca57eea2cac98bf108b725ed8ea4e6ed0f149663",
+ "module_commit_at_freeze": "ca57eea",
+ "package": "ICARUS-ARC-01 Phase 4 package",
+ "protocol_doc": "docs/ICARUS_ARC_PHASE4_PACKAGE.md",
+ "protocol_sha256": "7e74f05ac879eb85eb7310b10f4ae56fb44d95b0b83bd2a6462288314b69b382",
+ "scope": "PREPARATION ONLY. Execution of I0-I4, production integration, and modification of frozen evidence are NOT authorized."
+}

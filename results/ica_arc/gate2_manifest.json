@@ -1,0 +1,10 @@
+{
+ "created": "2026-12-10",
+ "execution_requires": "independent review + explicit authorization naming this digest",
+ "frozen_at_git_head": "5490033999678b29684e3551e185a9eaa3eb495b",
+ "isolation": "consolidation disabled in every arm; Gate-1 I2 result untouched",
+ "package": "ICARUS-ARC-01 Gate 2 homeostasis-timescale package",
+ "protocol_doc": "docs/ICARUS_ARC_GATE2_HOMEOSTASIS_PACKAGE.md",
+ "protocol_sha256": "ed3034922d6ff60dbbedd88887cab9354413d94bef8e61c462f9e32696c6a092",
+ "scope": "DESIGN ONLY. Execution NOT authorized."
+}

@@ -1,0 +1,2 @@
+rep 3 I0: R_blank=1.0 R_A=0.0 R_B=66.0 guard=False (2222s)
+rep 3 I2: R_blank=88.0 R_A=70.0 R_B=79.0 guard=False (1963s)

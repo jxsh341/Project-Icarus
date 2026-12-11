@@ -1,0 +1,135 @@
+{
+ "n_divergences": 0,
+ "divergences": [],
+ "rows": [
+  {
+   "rep": 0,
+   "condition": "I0",
+   "R_blank_g1": 14.0,
+   "R_blank_g3": 14.0,
+   "R_A_g1": 0.0,
+   "R_A_g3": 0.0
+  },
+  {
+   "rep": 0,
+   "condition": "I2",
+   "R_blank_g1": 78.0,
+   "R_blank_g3": 78.0,
+   "R_A_g1": 69.0,
+   "R_A_g3": 69.0
+  },
+  {
+   "rep": 1,
+   "condition": "I0",
+   "R_blank_g1": 0.0,
+   "R_blank_g3": 0.0,
+   "R_A_g1": 0.0,
+   "R_A_g3": 0.0
+  },
+  {
+   "rep": 1,
+   "condition": "I2",
+   "R_blank_g1": 80.0,
+   "R_blank_g3": 80.0,
+   "R_A_g1": 75.0,
+   "R_A_g3": 75.0
+  },
+  {
+   "rep": 2,
+   "condition": "I0",
+   "R_blank_g1": 34.0,
+   "R_blank_g3": 34.0,
+   "R_A_g1": 0.0,
+   "R_A_g3": 0.0
+  },
+  {
+   "rep": 2,
+   "condition": "I2",
+   "R_blank_g1": 85.0,
+   "R_blank_g3": 85.0,
+   "R_A_g1": 55.0,
+   "R_A_g3": 55.0
+  },
+  {
+   "rep": 3,
+   "condition": "I0",
+   "R_blank_g1": 1.0,
+   "R_blank_g3": 1.0,
+   "R_A_g1": 0.0,
+   "R_A_g3": 0.0
+  },
+  {
+   "rep": 3,
+   "condition": "I2",
+   "R_blank_g1": 88.0,
+   "R_blank_g3": 88.0,
+   "R_A_g1": 70.0,
+   "R_A_g3": 70.0
+  },
+  {
+   "rep": 4,
+   "condition": "I0",
+   "R_blank_g1": 0.0,
+   "R_blank_g3": 0.0,
+   "R_A_g1": 0.0,
+   "R_A_g3": 0.0
+  },
+  {
+   "rep": 4,
+   "condition": "I2",
+   "R_blank_g1": 85.0,
+   "R_blank_g3": 85.0,
+   "R_A_g1": 76.0,
+   "R_A_g3": 76.0
+  },
+  {
+   "rep": 5,
+   "condition": "I0",
+   "R_blank_g1": 19.0,
+   "R_blank_g3": 19.0,
+   "R_A_g1": 0.0,
+   "R_A_g3": 0.0
+  },
+  {
+   "rep": 5,
+   "condition": "I2",
+   "R_blank_g1": 79.0,
+   "R_blank_g3": 79.0,
+   "R_A_g1": 68.0,
+   "R_A_g3": 68.0
+  },
+  {
+   "rep": 6,
+   "condition": "I0",
+   "R_blank_g1": 0.0,
+   "R_blank_g3": 0.0,
+   "R_A_g1": 0.0,
+   "R_A_g3": 0.0
+  },
+  {
+   "rep": 6,
+   "condition": "I2",
+   "R_blank_g1": 82.0,
+   "R_blank_g3": 82.0,
+   "R_A_g1": 74.0,
+   "R_A_g3": 74.0
+  },
+  {
+   "rep": 7,
+   "condition": "I0",
+   "R_blank_g1": 0.0,
+   "R_blank_g3": 0.0,
+   "R_A_g1": 0.0,
+   "R_A_g3": 0.0
+  },
+  {
+   "rep": 7,
+   "condition": "I2",
+   "R_blank_g1": 77.0,
+   "R_blank_g3": 77.0,
+   "R_A_g1": 75.0,
+   "R_A_g3": 75.0
+  }
+ ],
+ "verdict": "REPRODUCED"
+}
