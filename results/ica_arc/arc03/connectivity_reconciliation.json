@@ -1,0 +1,26 @@
+{
+ "raw_source_records_pairs_countthresh3": 1878389,
+ "duplicate_pre_post_pairs": 0,
+ "raw_synapse_level_rows_full_table": 45055925,
+ "sum_num_synapses_countthresh3": 11803885,
+ "pairs_retained_valid_both_endpoints": 598890,
+ "pairs_excluded_at_least_one_endpoint_invalid": 1279499,
+ "excluded_breakdown": {
+  "pre": {
+   "excluded_endpoints": 593376,
+   "present_in_cellids_file": 0,
+   "superseded_chain_into_valid_set": 0
+  },
+  "post": {
+   "excluded_endpoints": 1032825,
+   "present_in_cellids_file": 0,
+   "superseded_chain_into_valid_set": 0
+  }
+ },
+ "valid_root_ids": 21976,
+ "all_root_ids_in_cellids_file": 21976,
+ "synapse_count_range": [
+  3,
+  870
+ ]
+}
