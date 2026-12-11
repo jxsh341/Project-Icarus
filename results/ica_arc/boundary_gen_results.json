@@ -1,0 +1,289 @@
+{
+ "protocol_sha256": "a4641b2b8c002b017f87a0e08d36d9b4030e8277e2498ac8debdec356c10aa76",
+ "execution_authorization": "user decision 2026-12-11 naming that digest, prereg commit 266dfbf",
+ "runs": 72,
+ "incidents": [],
+ "per_cue": {
+  "GNG491": {
+   "a_star": 0.4,
+   "baseline_retrieval_ok": true,
+   "verdict": "SHIFTED (a*=0.4)",
+   "post_acq": [
+    76.0,
+    77.0,
+    75.0,
+    73.0
+   ],
+   "table": {
+    "0.2": {
+     "P_immediate": [
+      74.0,
+      73.0,
+      62.0,
+      63.0
+     ],
+     "P_delayed": [
+      72.0,
+      73.0,
+      71.0,
+      72.0
+     ],
+     "P_residual": [
+      0.57989,
+      0.57972,
+      0.58004,
+      0.57983
+     ],
+     "D_immediate": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "0.4": {
+     "P_immediate": [
+      0.0,
+      0.0,
+      0.0,
+      25.0
+     ],
+     "P_delayed": [
+      0.0,
+      56.0,
+      17.0,
+      31.0
+     ],
+     "P_residual": [
+      0.33628,
+      0.33613,
+      0.33644,
+      0.33625
+     ],
+     "D_immediate": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "0.6": {
+     "P_immediate": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "P_delayed": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "P_residual": [
+      0.19501,
+      0.19491,
+      0.19515,
+      0.19501
+     ],
+     "D_immediate": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  "GNG557": {
+   "a_star": 0.2,
+   "baseline_retrieval_ok": false,
+   "verdict": "SHIFTED (a*=0.2) BUT QUALIFIED: no above-threshold post-acquisition retrieval (post_acq=[8.0, 8.0, 7.0, 6.0]); not a functional-persistence boundary of the GNG521/GNG491 kind",
+   "post_acq": [
+    8.0,
+    8.0,
+    7.0,
+    6.0
+   ],
+   "table": {
+    "0.2": {
+     "P_immediate": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "P_delayed": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "P_residual": [
+      0.5801,
+      0.5801,
+      0.5801,
+      0.5801
+     ],
+     "D_immediate": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "0.4": {
+     "P_immediate": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "P_delayed": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "P_residual": [
+      0.33652,
+      0.33652,
+      0.33652,
+      0.33652
+     ],
+     "D_immediate": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "0.6": {
+     "P_immediate": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "P_delayed": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "P_residual": [
+      0.19521,
+      0.19521,
+      0.19521,
+      0.19521
+     ],
+     "D_immediate": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  "GNG380": {
+   "a_star": ">0.6",
+   "baseline_retrieval_ok": true,
+   "verdict": "SHIFTED (a*=>0.6)",
+   "post_acq": [
+    84.0,
+    82.0,
+    81.0,
+    85.0
+   ],
+   "table": {
+    "0.2": {
+     "P_immediate": [
+      88.0,
+      61.0,
+      89.0,
+      82.0
+     ],
+     "P_delayed": [
+      91.0,
+      90.0,
+      73.0,
+      93.0
+     ],
+     "P_residual": [
+      0.57877,
+      0.5793,
+      0.57975,
+      0.5777
+     ],
+     "D_immediate": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "0.4": {
+     "P_immediate": [
+      89.0,
+      89.0,
+      85.0,
+      90.0
+     ],
+     "P_delayed": [
+      89.0,
+      85.0,
+      85.0,
+      87.0
+     ],
+     "P_residual": [
+      0.33542,
+      0.33589,
+      0.33619,
+      0.3347
+     ],
+     "D_immediate": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "0.6": {
+     "P_immediate": [
+      86.0,
+      84.0,
+      84.0,
+      83.0
+     ],
+     "P_delayed": [
+      85.0,
+      84.0,
+      82.0,
+      86.0
+     ],
+     "P_residual": [
+      0.19442,
+      0.19479,
+      0.19496,
+      0.19401
+     ],
+     "D_immediate": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  }
+ },
+ "headline": "BOUNDARY IS CUE-DEPENDENT: a*=0.4 (GNG491), a*>0.6 (GNG380), undefined (GNG557, no above-threshold baseline retrieval); GNG521 reference a*=0.6",
+ "controls": {
+  "deprotected_loss_all_nonzero": true,
+  "wrong_cue_all_below": true,
+  "nonfootprint_all_unchanged": true,
+  "detach_all_flushed": true,
+  "guard_all_silent": true
+ }
+}

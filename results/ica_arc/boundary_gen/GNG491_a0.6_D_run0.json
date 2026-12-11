@@ -1,0 +1,23 @@
+{
+ "cue": "GNG491",
+ "amount": 0.6,
+ "condition": "DEPROTECTED",
+ "seed": 5005839,
+ "guard_fired": false,
+ "incidents": [],
+ "R_post_acq": 76.0,
+ "footprint_n": 37,
+ "w_before": 1080.8769000000002,
+ "kappa_mean": 0.8906256215011534,
+ "residual_post_snap": 3.059023205018258e-07,
+ "residual_raw_expected": 3.059023205018258e-07,
+ "R_after_erase": 0.0,
+ "wrong_cue_hz": {
+  "12595": 0.0,
+  "50843": 0.0,
+  "15957": 0.0
+ },
+ "nonfootprint_hash_unchanged": true,
+ "R_delayed": 0.0,
+ "detach_flushed": true
+}
