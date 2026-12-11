@@ -1,0 +1,16 @@
+{
+ "fanc_valid_root_ids": 21976,
+ "run007_body_ids": 40290,
+ "id_overlap": 0,
+ "overlap_fraction": 0.0,
+ "primary_classes": {
+  "central neuron": 15645,
+  "sensory neuron": 3804,
+  "glia": 1969,
+  "motor neuron": 532,
+  "efferent non-motor neuron": 28
+ },
+ "edges": 1878389,
+ "unique_pre": 102102,
+ "unique_post": 728908
+}
