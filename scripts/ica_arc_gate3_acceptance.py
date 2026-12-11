@@ -80,6 +80,14 @@ def run_condition(cond, rep_seed):
         rec["footprint_sha"] = weight_matrix_hash(sub.matrix)[:16]
         w_acq = sum(get_w(e) for e in changed)
         for _ in range(30):
+            # Validation-procedure blank steps must drive Arc state decay
+            # explicitly (the integrated hook only acts on run_trial, by design).
+            # Initial version omitted these calls -> C frozen at kappa~0.89 vs
+            # Gate-1's ~0.79; root-caused divergence, fixed, I2 rerun.
+            if cond != "I0":
+                arc.observe_activity({})
+                arc.update_eligibility([])
+                arc.update_consolidation({})
             for e in changed:
                 k = arc.protection_for(e)
                 set_w(e, get_w(e) * (1.0 - 0.05 * (1.0 - k)))
@@ -124,13 +132,16 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--rep", type=int)
     ap.add_argument("--compare", action="store_true")
+    ap.add_argument("--i2-only", action="store_true",
+                    help="rerun I2 only after the blank-step fix; I0 results unaffected")
     args = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     if args.compare:
         compare()
     else:
         seed = seed_plan()[args.rep]
-        for cond in ("I0", "I2"):
+        conds = ("I0", "I2") if not args.i2_only else ("I2",)
+        for cond in conds:
             rec = run_condition(cond, seed)
             (OUT / f"rep_{args.rep:02d}_{cond}.json").write_text(json.dumps(rec, indent=1), encoding="utf-8")
             print(f"gate3 rep {args.rep} {cond}: R_blank={rec.get('R_after_blanks')} "
