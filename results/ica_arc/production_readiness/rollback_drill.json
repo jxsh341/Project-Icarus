@@ -1,0 +1,12 @@
+{
+ "merged_main": "5b1aa51",
+ "drill": "enable/checkpoint/disable/re-enable/restore",
+ "acquisition_unchanged_on_enable": true,
+ "disable_flushes_state": true,
+ "post_disable_bit_identical": true,
+ "substrate_hash_matches_baseline": true,
+ "rollback_restores_saved_state": true,
+ "missing_sidecar_pristine": true,
+ "final_detached_clean": true,
+ "all_pass": true
+}
