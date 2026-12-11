@@ -1,0 +1,23 @@
+{
+ "cue": "GNG491",
+ "split": "validation",
+ "run": 0,
+ "seed": 5108642,
+ "amount": null,
+ "guard_fired": false,
+ "incidents": [],
+ "innate": {
+  "L": 0.0,
+  "R": 0.0
+ },
+ "post_acq": {
+  "L": 76.0,
+  "R": 0.0
+ },
+ "post_acq_repeat": {
+  "L": 76.0,
+  "R": 0.0
+ },
+ "determinism_ok": true,
+ "detach_flushed": true
+}

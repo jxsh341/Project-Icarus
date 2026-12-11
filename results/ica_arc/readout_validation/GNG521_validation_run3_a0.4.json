@@ -1,0 +1,29 @@
+{
+ "cue": "GNG521",
+ "split": "validation",
+ "run": 3,
+ "seed": 5102593,
+ "amount": 0.4,
+ "guard_fired": false,
+ "incidents": [],
+ "innate": {
+  "L": 0.0,
+  "R": 0.0
+ },
+ "post_acq": {
+  "L": 84.0,
+  "R": 0.0
+ },
+ "post_acq_repeat": {
+  "L": 84.0,
+  "R": 0.0
+ },
+ "determinism_ok": true,
+ "footprint_n": 25,
+ "kappa_mean": 0.8895491158066143,
+ "post_erase": {
+  "L": 75.0,
+  "R": 0.0
+ },
+ "detach_flushed": true
+}

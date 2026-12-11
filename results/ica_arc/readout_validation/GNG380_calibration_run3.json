@@ -1,0 +1,23 @@
+{
+ "cue": "GNG380",
+ "split": "calibration",
+ "run": 3,
+ "seed": 5109033,
+ "amount": null,
+ "guard_fired": false,
+ "incidents": [],
+ "innate": {
+  "L": 0.0,
+  "R": 0.0
+ },
+ "post_acq": {
+  "L": 72.0,
+  "R": 0.0
+ },
+ "post_acq_repeat": {
+  "L": 72.0,
+  "R": 0.0
+ },
+ "determinism_ok": true,
+ "detach_flushed": true
+}

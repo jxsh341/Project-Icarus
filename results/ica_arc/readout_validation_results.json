@@ -1,0 +1,39 @@
+{
+ "protocol_sha256": "a09c1a6369f1cdeca6e160f8c57e15b523a0a082bfa0a2a6ca5b4334d3b937e0",
+ "execution_authorization": "user decision 2026-12-11 naming amended digest, commit 3afa4d4",
+ "runs": 48,
+ "incidents": [],
+ "verdict": "MN9_R REJECTED as alternative readout (V3 FAIL: silent where MN9_L retrieves)",
+ "V_table": {
+  "V1_identity_trace": {
+   "result": "PASS",
+   "detail": "MN9_R=16949 present; 2-hop downstream paths from every study cue (v1_paths.json)"
+  },
+  "V2_silent_innate": {
+   "result": "PASS",
+   "detail": "0.0 Hz at both readouts without acquisition, all cues x 8 seeds"
+  },
+  "V3_acquisition_response": {
+   "result": "FAIL",
+   "detail": "MN9_R = 0.0 Hz in EVERY probe of all 48 runs (all cues, all seeds, all erase levels) while MN9_L responds up to 89 Hz in the same probes; silent where MN9_L retrieves -> REJECTED"
+  },
+  "V4_correspondence": {
+   "result": "MOOT",
+   "detail": "no MN9_R response exists to correlate; calibration-set and held-out correspondence both undefined"
+  },
+  "V5_determinism": {
+   "result": "PASS",
+   "detail": "identical-seed repeated probes bit-identical in all 48 runs"
+  },
+  "V6_threshold_calibration": {
+   "result": "NON-CALIBRATABLE",
+   "detail": "no acquisition response; no threshold can make MN9_R an acquisition-sensitive readout; generalization study does not run"
+  }
+ },
+ "consequences": [
+  "MN9_L (10331, 41.5 Hz) remains the sole validated readout",
+  "readout generalization is currently untestable with this candidate",
+  "existing boundary results (a*=0.6 GNG521; cue-dependence) are unaffected",
+  "structural 2-hop connectivity does NOT imply a functional readout - the exact confusion this validation was designed to catch"
+ ]
+}
