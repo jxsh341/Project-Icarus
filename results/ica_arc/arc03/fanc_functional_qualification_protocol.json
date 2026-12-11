@@ -9,6 +9,13 @@
  "WS4_readouts": "motor candidates nominated structurally only; V1-V6 with FANC semantics; V6 disjoint calibration/validation, threshold frozen before validation, zero held-out disagreements else REJECTED; degenerate reference = NON-CALIBRATABLE",
  "WS5_admission": "QUALIFIED iff >=1 cue + >=1 readout pass all gates + WS1 green + zero incidents; else documented gap, no relaxation",
  "adapter_implementation": "AWAITING REVIEWED SCOPE (WP design approved only)",
+ "amendment_2026_12_11": {
+  "K": "recomputed once from extended-table median log1p at adapter requalification; same frozen rule; frozen before any functional result; prior K=1.2426698691192237 (>=3 graph) preserved as provenance artifact",
+  "decision": "structural input EXTENDED to >=1 synapse via full synapse-level table (45055925 records); pairs re-aggregated at >=1",
+  "functional_execution": "NOT authorized by this amendment",
+  "measured_basis": "run-007 pristine graph includes 1-synapse connections (min weight 1.0, 93182 single-synapse edges); publisher >=3-threshold graph is NOT parity",
+  "trigger": "final structural adjudication: sub-threshold inclusion must be resolved in-protocol before functional execution"
+ },
  "execution_authorized": false,
  "frozen_decisions": {
   "innate_baseline": "measured on FANC; active cue population disqualified",
@@ -27,5 +34,5 @@
  ],
  "scope_limits": "success = FANC acquires and expresses a measurable association under its own validated pathway; nothing more",
  "splits": "4 cal + 4 val seeds per candidate; Random(20261217) in 5.2M-5.21M; disjoint from all prior; asserted pre-trial",
- "status": "FROZEN PREREGISTRATION - NOT EXECUTED"
+ "status": "AMENDED PREREGISTRATION - NOT EXECUTED"
 }

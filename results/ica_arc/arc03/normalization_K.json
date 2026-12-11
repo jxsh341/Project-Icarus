@@ -1,9 +1,15 @@
 {
- "K": 1.2426698691192237,
+ "K": 2.8853900817779268,
  "frozen": true,
+ "structural_input": "extended_v1816 (>=1 synapse, run-007 parity)",
+ "supersedes": {
+  "K": 1.2426698691192237,
+  "input": "countthresh3 (>=3)"
+ },
  "derivation": {
   "run007_median_nonzero_weight": 2.0,
-  "fanc_median_log1p_synapses": 1.6094379124341003,
+  "fanc_extended_median_log1p_synapses": 0.6931471805599453,
+  "fanc_extended_median_synapses": 1.0,
   "rule": "w = log1p(num_synapses) * K",
   "no_result_driven_adjustment": true
  }

@@ -19,6 +19,10 @@
   "synapses_nov2022_human_readable_connectioncounts_countthresh3.parquet": {
    "sha256": "510d0c15671033e0abb45efed9e15ce1f2d0bdd61058cbd3790c4c2a6d9c3b7d",
    "size": 12221336
+  },
+  "synapses_nov2022_human_readable_id_size_prerootid_postrootid_prex_prey_prez_neuropil.parquet": {
+   "sha256": "c92aa70c664589100a6ff5416503b3c869bf6107cb359bb998ac6ffc1378aded",
+   "size": 786547467
   }
  },
  "version": "v1816"

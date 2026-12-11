@@ -1,17 +1,22 @@
 {
  "run007_pristine_hash": "384406e9278ae0c0",
  "run007_hash_unchanged_after_adapter_work": true,
+ "structural_input": "extended_v1816: >=1 synapse (prereg amendment, run-007 parity)",
  "fanc_nodes": 21976,
- "fanc_edges_in_graph": 598890,
- "source_pairs": 1878389,
- "pairs_mapped_into_valid_subgraph": 598890,
- "median_weight_in_graph": 2.226565505118757,
+ "fanc_edges_in_graph": 1721933,
+ "source_pairs_ge1synapse": 31481536,
+ "pairs_mapped_into_valid_subgraph": 1721933,
+ "source_synapse_records": 45055925,
+ "weight_range_synapses": [
+  1.0,
+  870.0000000000001
+ ],
+ "median_weight_in_graph": 3.1699250014423126,
  "ingestion_determinism": true,
  "identity_roundtrip_save_load": true,
- "determinism_method": "two independent ingestions: identical node_ids, matrix nnz-equal, identical weight hash, identical K",
  "provenance": {
   "version": "v1816",
-  "files_pinned": 5
+  "files_pinned": 6
  },
  "functional_experiments_executed": false,
  "no_simulation_no_cue_presentation": true

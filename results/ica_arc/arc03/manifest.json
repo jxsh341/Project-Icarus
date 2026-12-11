@@ -1,10 +1,12 @@
 {
+ "amendment": "extended structural input >=1 synapse for run-007 parity",
  "created": "2026-12-11",
  "execution_requires": "separate authorization naming this digest",
- "frozen_at_git_head": "777db60c4707406fa9a90d512eb331813ff391e8",
+ "frozen_at_git_head": "cb59a91e1f74a864eaec1fff43be8eb16d794d3f",
  "normalization_frozen_before": "any functional measurement",
  "package": "ICARUS-ARC-03 FANC functional qualification preregistration",
  "protocol_doc": "docs/ICARUS_ARC03_PREREG.md",
- "protocol_sha256": "2e449bd9f3fc8ade364a275b5c947e940bd0366faa5227ec4686888559eef63d",
- "scope": "PREREGISTRATION ONLY. Execution NOT authorized; adapter implementation awaits reviewed scope."
+ "protocol_sha256": "6249c23c40ada55055646a1c46a78a5ed8b6231df1224430b11b22dfb446b35a",
+ "scope": "PREREGISTRATION ONLY. Execution NOT authorized; adapter implementation awaits reviewed scope.",
+ "supersedes": "6249c23c40ada55055646a1c46a78a5ed8b6231df1224430b11b22dfb446b35a"
 }

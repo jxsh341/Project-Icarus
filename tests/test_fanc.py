@@ -31,9 +31,10 @@ def test_provenance_pin():
 
 
 def test_ingestion_scale(fanc):
+    # extended structural input (prereg amendment): >=1 synapse, run-007 parity
     assert len(fanc.node_ids) == 21976
     assert fanc.matrix.shape == (21976, 21976)
-    assert int(fanc.matrix.nnz) == 598890
+    assert int(fanc.matrix.nnz) == 1721933
     assert fanc.matrix.has_sorted_indices
     assert np.all(fanc.matrix.data > 0)
 
@@ -60,7 +61,7 @@ def test_frozen_normalization(fanc):
     # the relation holds for every edge: weights invert to integer synapse counts
     s = np.expm1(fanc.matrix.data / K)
     assert np.allclose(s, np.round(s), atol=1e-6)
-    assert np.isclose(s.min(), 3) and np.isclose(s.max(), 870)
+    assert np.isclose(s.min(), 1) and np.isclose(s.max(), 870)
 
 
 def test_determinism(fanc):

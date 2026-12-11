@@ -35,7 +35,11 @@ EXPECTED_FILES = {
     "synapses_nov2022_human_readable_connectioncounts_countthresh3.parquet": 12_221_336,
     "proofread_first_pass.parquet": 385_437,
     "proofread_second_pass.parquet": 100_307,
+    # extended structural input (prereg amendment 2026-12-11): >=1 synapse parity
+    # with run-007's inclusion semantics (run-007 min weight = 1.0, measured)
+    "synapses_nov2022_human_readable_id_size_prerootid_postrootid_prex_prey_prez_neuropil.parquet": 786_547_467,
 }
+EXTENDED_SYNAPSE_FILE = "synapses_nov2022_human_readable_id_size_prerootid_postrootid_prex_prey_prez_neuropil.parquet"
 
 
 def _sha256(path: Path) -> str:
@@ -61,13 +65,20 @@ def verify_provenance() -> dict:
     return provenance
 
 
-def compute_k(run007_median_nonzero_weight: float) -> float:
-    """Frozen normalization scale K from structural medians only."""
+def compute_k(run007_median_nonzero_weight: float, pair_synapse_counts=None) -> float:
+    """Frozen normalization scale K from structural medians only.
+
+    pair_synapse_counts: optional precomputed per-pair synapse counts (>=1) for
+    the extended structural input; falls back to the >=3 threshold table when
+    omitted (legacy provenance only — the extended input is the qualified input).
+    """
     import pandas as pd
-    conn = pd.read_parquet(
-        FANC_DIR / "synapses_nov2022_human_readable_connectioncounts_countthresh3.parquet",
-        columns=["num_synapses"])
-    med_log = float(np.median(np.log1p(conn["num_synapses"].to_numpy())))
+    if pair_synapse_counts is None:
+        conn = pd.read_parquet(
+            FANC_DIR / "synapses_nov2022_human_readable_connectioncounts_countthresh3.parquet",
+            columns=["num_synapses"])
+        pair_synapse_counts = conn["num_synapses"].to_numpy()
+    med_log = float(np.median(np.log1p(np.asarray(pair_synapse_counts))))
     K = run007_median_nonzero_weight / med_log
     return float(K)
 
@@ -91,18 +102,23 @@ class FancSubstrate:
         import pandas as pd
         cells = pd.read_parquet(FANC_DIR / "cell_ids_v2.parquet")
         info = pd.read_parquet(FANC_DIR / "neuron_information.parquet")
-        conn = pd.read_parquet(
-            FANC_DIR / "synapses_nov2022_human_readable_connectioncounts_countthresh3.parquet")
 
         valid = cells[cells["valid"] == True]  # noqa: E712
         root_ids = np.sort(valid["pt_root_id"].astype("int64").unique())
         index = {int(r): i for i, r in enumerate(root_ids)}
 
-        K = compute_k(run007_median_nonzero_weight)
+        # Extended structural input (prereg amendment): >=1-synapse parity with
+        # run-007. Aggregate the full synapse-level table to directed pairs.
+        syn = pd.read_parquet(FANC_DIR / EXTENDED_SYNAPSE_FILE,
+                              columns=["pre_root_id", "post_root_id"])
+        pairs = (syn.assign(pre=syn["pre_root_id"].astype("int64"),
+                            post=syn["post_root_id"].astype("int64"))
+                    .groupby(["pre", "post"], sort=False).size().reset_index(name="n"))
+        del syn
+        K = compute_k(run007_median_nonzero_weight, pairs["n"].to_numpy())
         rows, cols, data = [], [], []
-        for pre, post, n in zip(conn["pre_root_id"].to_numpy(),
-                                conn["post_root_id"].to_numpy(),
-                                conn["num_synapses"].to_numpy()):
+        for pre, post, n in zip(pairs["pre"].to_numpy(), pairs["post"].to_numpy(),
+                                pairs["n"].to_numpy()):
             i, j = index.get(int(pre)), index.get(int(post))
             if i is None or j is None:
                 continue

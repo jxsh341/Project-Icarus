@@ -1,12 +1,14 @@
-# ICARUS-ARC-03 — FANC Functional Qualification Preregistration (FROZEN — NOT EXECUTED)
+# ICARUS-ARC-03 — FANC Functional Qualification Preregistration (AMENDED 2026-12-11 — NOT EXECUTED)
 
-Machine-readable twin: `results/ica_arc/arc03/fanc_functional_qualification_protocol.json`; digest in `results/ica_arc/arc03/manifest.json`. **Execution is NOT authorized. Adapter implementation also awaits review of the WP scope.**
+Machine-readable twin: `results/ica_arc/arc03/fanc_functional_qualification_protocol.json`; digest in `results/ica_arc/arc03/manifest.json`. **Execution is NOT authorized.**
+
+**Amendment (structural-input definition, resolved per final structural adjudication):** the qualified v1816 graph used the publisher's ≥3-synapse table, while **run-007's pristine graph includes 1-synapse connections** (measured: min weight 1.0; 93,182 single-synapse edges). For structural parity of connection-inclusion semantics, the FANC structural input is **extended to ≥1 synapse** by acquiring the publisher's full synapse-level table (45,055,925 records, 786 MB) and re-aggregating to directed pairs at ≥1 synapse. K is **recomputed once** from the extended table's median log1p synapse count at adapter requalification (same frozen rule, same run-007 median), recorded in the manifest, and frozen **before any functional result is observed**. The prior ≥3 graph and its K (1.2427) are preserved as artifacts for provenance; the extended graph supersedes them as the structural input. No functional execution is authorized by this amendment.
 
 ## 1. Frozen decisions (made BEFORE any functional result is observed)
 
 ### Normalization (requirement C — frozen now)
 
-- **Rule:** `w_ij = log1p(num_synapses_ij) × K`, where `K` is a single global scale fixed at adapter qualification time by `K = (median nonzero weight of run-007's pristine matrix) / (median log1p synapse count over FANC v1816 pairs)`, computed once from structural data, recorded in the manifest, and never adjusted. Rationale: log1p bounds the 3–870 synapse-count range without discarding it; K aligns weight *scale* only — it encodes no outcome information.
+- **Rule:** `w_ij = log1p(num_synapses_ij) × K`, where `K` is a single global scale fixed at adapter (re)qualification time by `K = (median nonzero weight of run-007's pristine matrix) / (median log1p synapse count over FANC pairs)`, computed once from structural data, recorded in the manifest, and never adjusted. Rationale: log1p bounds the synapse-count range without discarding it; K aligns weight *scale* only — it encodes no outcome information.
 - Any deviation is a protocol incident: normalization is never tuned against measured responses.
 
 ### Frozen FANC-specific choices (each a preregistered new choice, not an MN9_L transfer — requirement A)
