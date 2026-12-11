@@ -1,0 +1,22 @@
+{
+ "authorization": "corrected activation run, adjudication dbe40c8",
+ "regime": "20 trials + sugar drive (validated)",
+ "criterion_hz": 41.5,
+ "probe": {
+  "readout_hz": 81.0,
+  "retrieved": true
+ },
+ "consolidation_summary": {
+  "footprint_n": 25,
+  "mean_kappa": 0.8907423633515584,
+  "n_C": 25,
+  "n_M": 25
+ },
+ "detach_flushed": true,
+ "baseline": {
+  "readout_hz": 81.0,
+  "weight_hash_matches": true
+ },
+ "incidents": [],
+ "status": "ACTIVE - restricted I2 scope (validated regime)"
+}

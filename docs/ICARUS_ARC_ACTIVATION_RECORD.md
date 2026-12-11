@@ -17,3 +17,15 @@
 The reviewer accepted the diagnostic: the original incident was a harness-regime defect, not a consolidation defect. **The original `unexpected_retrieval_failure` incident remains in `incidents.jsonl`, unerased and undowngraded**; this adjudication is its separate diagnostic resolution. **One corrected controlled activation run is AUTHORIZED** at the validated 20-trial + sugar-drive regime, I2 only, parameters unchanged, established retrieval criterion applied, detached baseline comparator on the identical corrected workload. A successful probe does NOT retroactively validate the original three-trial workload. Broader production activation remains suspended pending the corrected run.
 
 **Record-integrity note:** an earlier write to this file was refused by the file-mutation verifier because the file already existed (written during an interrupted turn). The existing file was inspected, its contents verified to match the reported incident and diagnostic, and this adjudication was appended by targeted edit rather than overwrite. Incident log and telemetry remain intact.
+
+## Corrected activation run — SUCCESS, activation ACTIVE (restricted I2 scope)
+
+Executed after record commit `dbe40c8`, per the conditional authorization. Validated regime: 20 acquisition trials + sugar drive, I2 only, parameters unchanged. Results (`results/ica_arc/production_readiness/corrected_activation_telemetry.json`):
+
+- Probe readout **81.0 Hz ≥ 41.5 Hz criterion — retrieved = true**.
+- Consolidation summary: 25-edge footprint (validated size), mean κ = 0.891, |C| = |M| = 25.
+- Sidecar checkpoint written (`activation_corrected_sidecar.json`); detach flushed completely.
+- Detached baseline comparator on the IDENTICAL corrected workload: **81.0 Hz, weight hash matches** (acquisition bit-identical under I2).
+- **Zero new incidents**; original incident remains in `incidents.jsonl` with its separate adjudication above. A successful probe does not retroactively validate the original three-trial workload.
+
+**Status: ACTIVE — controlled consolidation-only I2 activation within `ea10281`.** Broader/unrestricted production deployment remains unauthorized; all operating restrictions and stop conditions remain in force.
