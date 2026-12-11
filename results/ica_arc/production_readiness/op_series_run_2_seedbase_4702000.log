@@ -1,0 +1,17 @@
+{
+ "run": 2,
+ "seed_base": 4702000,
+ "regime": "20 trials + sugar drive",
+ "readout_hz": 85.0,
+ "retrieved": true,
+ "criterion_met": true,
+ "footprint_n": 25,
+ "mean_kappa": 0.8848479676479413,
+ "n_C": 25,
+ "n_M": 25,
+ "detach_flushed": true,
+ "baseline_readout_hz": 85.0,
+ "baseline_hash_matches": true,
+ "sidecar": "op_series_sidecar_run2.json",
+ "status": "NOMINAL"
+}
