@@ -1,0 +1,66 @@
+{
+ "acquisition": "validated 20-trial + sugar-drive per cue",
+ "analysis": {
+  "controls": {
+   "deprotected": "retrieval lost at every nonzero amount else blocking defect",
+   "detach": "flushed",
+   "guard": "silent else cap",
+   "incidents": "suspend activation",
+   "nonfootprint": "unchanged"
+  },
+  "per_cue_boundary": "a*_cue = smallest tested amount with protected immediate <41.5 Hz in ALL 4 runs; else a*_cue >0.6, no extrapolation",
+  "residual_relation": "protected residual vs r_base_raw^(1-kappa) pre-snap; Jensen reported never corrected",
+  "stability_verdict": "STABLE if a*_cue=0.6 and protected retrieval preserved at 0.2 and 0.4 in all runs; else SHIFTED; exact per-run values either way",
+  "statistics": "none required; exact per-run values are the evidence; no post-hoc adjustments"
+ },
+ "conditions": {
+  "DEPROTECTED": "explicit C/M clearing before erase",
+  "PROTECTED": "decay scaled by 1-kappa"
+ },
+ "cues": {
+  "GNG380": [
+   50843,
+   53901,
+   103327,
+   129624,
+   556072,
+   559464
+  ],
+  "GNG491": [
+   14094
+  ],
+  "GNG557": [
+   12595
+  ]
+ },
+ "erase_amounts": [
+  0.2,
+  0.4,
+  0.6
+ ],
+ "execution_authorized": false,
+ "interpretation_limits": [
+  "STABLE supports cue-independence within one substrate+readout only",
+  "SHIFTED localizes cue-dependence, not mechanism failure",
+  "other readouts/substrates require separate validation studies"
+ ],
+ "n_paired_runs_per_cell": 4,
+ "objective": "is a*=0.6 (GNG521/MN9_L) stable across cues; mechanism vs cue/readout pairing",
+ "package": "ICARUS-ARC boundary generalization across cues",
+ "reference": "GNG521 a*=0.6 (not re-run)",
+ "scope_limits": {
+  "readout": "NOT tested - MN9_L is the only validated readout; alternatives need their own validation study",
+  "substrate": "NOT tested - only run-007 exists; declared open requirement"
+ },
+ "seeds": {
+  "disjoint_from": "all prior spaces through 4.9M-4.91M; asserted pre-trial; paired across cells",
+  "range": [
+   5000000,
+   5010000
+  ],
+  "rng": "random.Random(20261215)"
+ },
+ "status": "FROZEN PREREGISTRATION - NOT EXECUTED",
+ "total_runs": 72,
+ "wrong_cue_controls": "the two other study cues plus GNG521, all <41.5 Hz"
+}

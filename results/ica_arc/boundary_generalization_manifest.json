@@ -1,0 +1,9 @@
+{
+ "created": "2026-12-11",
+ "execution_requires": "separate authorization naming this digest",
+ "frozen_at_git_head": "cb1ae24e6124f2f609cb6030e034081ba318f792",
+ "package": "ICARUS-ARC boundary-generalization preregistration",
+ "protocol_doc": "docs/ICARUS_ARC_BOUNDARY_GENERALIZATION_PREREG.md",
+ "protocol_sha256": "a4641b2b8c002b017f87a0e08d36d9b4030e8277e2498ac8debdec356c10aa76",
+ "scope": "PREREGISTRATION ONLY. Execution NOT authorized; restricted I2 activation unchanged."
+}
