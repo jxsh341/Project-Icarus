@@ -1,0 +1,9 @@
+{
+ "created": "2026-12-11",
+ "execution_requires": "separate authorization naming this digest",
+ "frozen_at_git_head": "a267b47fff5eab71614ff837c22e97ca049cfbc6",
+ "package": "ICARUS-ARC partial-erase dose-response preregistration",
+ "protocol_doc": "docs/ICARUS_ARC_PARTIAL_ERASE_PREREG.md",
+ "protocol_sha256": "bd5ca7c69f29a13e7c73ef5a6883dbc8ce87d3085d4a31b932404e9efa57ac49",
+ "scope": "PREREGISTRATION ONLY. Execution NOT authorized; restricted I2 activation unchanged."
+}

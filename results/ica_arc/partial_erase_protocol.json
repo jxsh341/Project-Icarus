@@ -1,0 +1,57 @@
+{
+ "acquisition": "validated 20-trial + sugar-drive GNG521 under I2, parameters unchanged",
+ "analysis": {
+  "boundary": "a* = smallest amount with protected immediate readout <41.5 Hz in ALL 4 runs; report a* and protected residual at a*; a*=none if any run >=41.5 at 1.0",
+  "controls": {
+   "deprotected_a1": "0.0 Hz immediate+delayed else blocking defect",
+   "detach": "flushed",
+   "guard": "silent else cap",
+   "incidents": "suspend activation",
+   "nonfootprint": "unchanged",
+   "wrong_cue": "<41.5 everywhere"
+  },
+  "primary": "per-amount protected vs deprotected table, all 4 runs per cell, immediate+delayed+residual",
+  "residual_relation": "protected residual vs r_base_raw^(1-kappa) pre-snap; Jensen effects reported not corrected",
+  "statistics": "none required (deterministic mechanistic expectations); exact per-run values are the evidence; no post-hoc adjustments"
+ },
+ "conditions": {
+  "DEPROTECTED": "explicit C/M clearing before erase (= baseline)",
+  "PROTECTED": "decay scaled by 1-kappa per edge"
+ },
+ "erase_amounts": [
+  0.0,
+  0.2,
+  0.4,
+  0.6,
+  0.8,
+  1.0
+ ],
+ "execution_authorized": false,
+ "interpretation_limits": [
+  "a* is specific to MN9_L 41.5 Hz readout and this decay protocol",
+  "weight-level protection and retrieval-level persistence reported separately",
+  "negative/boundary-free outcomes reported as such; Gate-1 and erase-semantics results not weakened"
+ ],
+ "measurements": [
+  "immediate readout",
+  "delayed readout after 10 blank trials",
+  "wrong-cue GNG557",
+  "post-snap footprint residual",
+  "non-footprint hash",
+  "detach flush",
+  "guard events"
+ ],
+ "n_paired_runs_per_cell": 4,
+ "objective": "quantify boundary between weight-level protection and retrieval-level persistence",
+ "package": "ICARUS-ARC partial-erase dose-response",
+ "seeds": {
+  "disjoint_from": "<=3.53M, 4.0M-4.01M, 4.1M-4.11M, 4.2M-4.21M, 4.4M-4.7M, 4.8M-4.81M; asserted pre-trial",
+  "range": [
+   4900000,
+   4910000
+  ],
+  "rng": "random.Random(20261214)"
+ },
+ "status": "FROZEN PREREGISTRATION - NOT EXECUTED",
+ "total_runs": 48
+}
