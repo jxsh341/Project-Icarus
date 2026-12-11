@@ -1,0 +1,18 @@
+{
+ "amount": 0.2,
+ "condition": "DEPROTECTED",
+ "seed": 4905605,
+ "guard_fired": false,
+ "incidents": [],
+ "R_post_acq": 83.0,
+ "footprint_n": 25,
+ "w_before": 812.8521000000002,
+ "kappa_mean": 0.89055761123471,
+ "residual_post_snap": 0.006737946999085466,
+ "residual_raw_expected": 0.006737946999085467,
+ "R_after_erase": 0.0,
+ "wrong_cue_hz": 0.0,
+ "nonfootprint_hash_unchanged": true,
+ "R_delayed": 0.0,
+ "detach_flushed": true
+}
