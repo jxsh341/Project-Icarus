@@ -1,0 +1,19 @@
+{
+ "condition": "C3",
+ "seed": 4808600,
+ "guard_fired": false,
+ "incidents": [],
+ "R_post_acq": 82.0,
+ "footprint_n": 25,
+ "w_before": 828.4531,
+ "kappa_mean": 0.8906622702375014,
+ "sidecar_sha": "423260e390853890",
+ "R_after_sidecar_clear": 82.0,
+ "association_intact_after_E3": true,
+ "R_after_erase": 0.0,
+ "residual_post_snap": 0.0,
+ "wrong_cue_hz": 0.0,
+ "nonfootprint_hash_unchanged": true,
+ "R_delayed": 0.0,
+ "detach_flushed": true
+}

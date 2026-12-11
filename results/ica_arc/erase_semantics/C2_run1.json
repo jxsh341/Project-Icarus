@@ -1,0 +1,18 @@
+{
+ "condition": "C2",
+ "seed": 4805808,
+ "guard_fired": false,
+ "incidents": [],
+ "R_post_acq": 84.0,
+ "footprint_n": 25,
+ "w_before": 817.3088000000001,
+ "kappa_mean": 0.8905691127563216,
+ "sidecar_sha": "74aca77caca5ecb4",
+ "E2_cleared": true,
+ "R_after_erase": 0.0,
+ "residual_post_snap": 0.0,
+ "wrong_cue_hz": 0.0,
+ "nonfootprint_hash_unchanged": true,
+ "R_delayed": 0.0,
+ "detach_flushed": true
+}

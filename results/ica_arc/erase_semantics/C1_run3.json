@@ -1,0 +1,20 @@
+{
+ "condition": "C1",
+ "seed": 4807699,
+ "guard_fired": false,
+ "incidents": [],
+ "R_post_acq": 86.0,
+ "footprint_n": 25,
+ "w_before": 807.8426,
+ "kappa_mean": 0.8908029712862738,
+ "sidecar_sha": "24ac0447b68c98ff",
+ "r_prot_measured": 0.06567783337933367,
+ "r_base_raw_expected": 1.3887943864964021e-11,
+ "r_prot_raw_expected": 0.06522413447757126,
+ "R_after_erase": 0.0,
+ "residual_post_snap": 0.06567783337933367,
+ "wrong_cue_hz": 0.0,
+ "nonfootprint_hash_unchanged": true,
+ "R_delayed": 0.0,
+ "detach_flushed": true
+}

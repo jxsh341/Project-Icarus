@@ -1,0 +1,82 @@
+{
+ "protocol_sha256": "28f288fddc981546a608a7fdd8a24c94d2643a262739e18e0b5e5e90573b958b",
+ "execution_authorization": "user decision 2026-12-11 naming that digest, prereg commit 3761672",
+ "n_runs_per_condition": 4,
+ "incidents": [],
+ "C1": {
+  "residual_measured": [
+   0.06563,
+   0.06567,
+   0.06567,
+   0.06568
+  ],
+  "residual_raw_expected": [
+   0.06193,
+   0.06484,
+   0.065,
+   0.06522
+  ],
+  "readout_after_erase": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "unexpected_report": "readout <41.5 Hz despite residual ~6.6% > r_base: preregistered 'report as unexpected' clause triggered; mechanistic explanation: above-threshold MN9_L retrieval requires substantially more than ~6.6% of acquired footprint weight (nonlinear spiking readout), so weight-level protection does not imply retrieval-level persistence at erase amount 1.0",
+  "residual_relation_note": "relation r_prot = r_base^(1-kappa) evaluated pre-snap as preregistered; small excess of measured over mean-kappa expectation is the Jensen effect of per-edge kappa variation on the convex exponential"
+ },
+ "C2": {
+  "readout_after_erase": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "delayed": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "non_recovery_verified": true
+ },
+ "C3": {
+  "association_intact_after_E3": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "readout_after_sidecar_clear": [
+   84.0,
+   77.0,
+   82.0,
+   89.0
+  ],
+  "subsequent_erase_behaves_as_C2": true
+ },
+ "C4": {
+  "readout_after_erase": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "delayed": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "C2_C4_blocking_defect_check": {
+  "match": true,
+  "verdict": "PASS"
+ },
+ "controls": {
+  "wrong_cue_all_zero": true,
+  "nonfootprint_hash_all_unchanged": true,
+  "detach_all_flushed": true,
+  "guard_all_silent": true
+ }
+}
