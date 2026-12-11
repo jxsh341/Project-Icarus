@@ -1,0 +1,31 @@
+{
+ "WS1_adapter_qualification": [
+  "21,976 ids load, v1816 pin verified",
+  "identity round-trip",
+  "determinism: 3 seed pairs bit-identical",
+  "run-007 pristine hash unchanged; fly/api.py untouched"
+ ],
+ "WS3_cues": "89 gustatory neurons, structural nomination only; qualify = silent innate AND measured above-baseline downstream response; cross-activation measured for wrong-cue controls",
+ "WS4_readouts": "motor candidates nominated structurally only; V1-V6 with FANC semantics; V6 disjoint calibration/validation, threshold frozen before validation, zero held-out disagreements else REJECTED; degenerate reference = NON-CALIBRATABLE",
+ "WS5_admission": "QUALIFIED iff >=1 cue + >=1 readout pass all gates + WS1 green + zero incidents; else documented gap, no relaxation",
+ "adapter_implementation": "AWAITING REVIEWED SCOPE (WP design approved only)",
+ "execution_authorized": false,
+ "frozen_decisions": {
+  "innate_baseline": "measured on FANC; active cue population disqualified",
+  "normalization": "w = log1p(num_synapses) * K; K = (run-007 median nonzero weight)/(median log1p FANC synapse count), computed once at adapter qualification, recorded in manifest, never adjusted; deviation = incident",
+  "parameters": "substrate-engine neutral defaults, NOT run-007 sugar-drive; drive = activation of qualified gustatory cue population only",
+  "threshold": "re-derived on FANC by V6 calibration; run-007 41.5 Hz NOT imported"
+ },
+ "objective": "FANC supports interpretable acquisition/retrieval/consolidation experiment; functional qualification is the entire objective; consolidation replication OUT OF SCOPE",
+ "package": "ICARUS-ARC-03 FANC functional qualification",
+ "prohibitions": [
+  "consolidation/I2 on FANC",
+  "retrieval-persistence/erase on FANC",
+  "homeostasis",
+  "run-007 modifications",
+  "frozen SiR-ICE evidence changes"
+ ],
+ "scope_limits": "success = FANC acquires and expresses a measurable association under its own validated pathway; nothing more",
+ "splits": "4 cal + 4 val seeds per candidate; Random(20261217) in 5.2M-5.21M; disjoint from all prior; asserted pre-trial",
+ "status": "FROZEN PREREGISTRATION - NOT EXECUTED"
+}
