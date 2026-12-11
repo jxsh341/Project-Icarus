@@ -1,0 +1,18 @@
+{
+ "run007_pristine_hash": "384406e9278ae0c0",
+ "run007_hash_unchanged_after_adapter_work": true,
+ "fanc_nodes": 21976,
+ "fanc_edges_in_graph": 598890,
+ "source_pairs": 1878389,
+ "pairs_mapped_into_valid_subgraph": 598890,
+ "median_weight_in_graph": 2.226565505118757,
+ "ingestion_determinism": true,
+ "identity_roundtrip_save_load": true,
+ "determinism_method": "two independent ingestions: identical node_ids, matrix nnz-equal, identical weight hash, identical K",
+ "provenance": {
+  "version": "v1816",
+  "files_pinned": 5
+ },
+ "functional_experiments_executed": false,
+ "no_simulation_no_cue_presentation": true
+}

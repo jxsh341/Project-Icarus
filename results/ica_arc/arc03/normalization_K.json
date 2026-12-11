@@ -1,0 +1,10 @@
+{
+ "K": 1.2426698691192237,
+ "frozen": true,
+ "derivation": {
+  "run007_median_nonzero_weight": 2.0,
+  "fanc_median_log1p_synapses": 1.6094379124341003,
+  "rule": "w = log1p(num_synapses) * K",
+  "no_result_driven_adjustment": true
+ }
+}

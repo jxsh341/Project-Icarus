@@ -1,0 +1,25 @@
+{
+ "files": {
+  "cell_ids_v2.parquet": {
+   "sha256": "a3938e3360107bb05e9d7ee1cbadf1c03119823369e43a2ecd3c11fa6e5486cb",
+   "size": 1053689
+  },
+  "neuron_information.parquet": {
+   "sha256": "f058e14a793265417ccaf8dba72e13377b3f9440701d05947a004e3ee186020a",
+   "size": 2422046
+  },
+  "proofread_first_pass.parquet": {
+   "sha256": "0810d4edcf103f3331655934f5a814a7f202b0f969ce16b3675dca9fcd9aa3a2",
+   "size": 385437
+  },
+  "proofread_second_pass.parquet": {
+   "sha256": "bc0b3f2adc2e963981f65a4515de1b3573e840328a6e7b73c2f3d12a773f8525",
+   "size": 100307
+  },
+  "synapses_nov2022_human_readable_connectioncounts_countthresh3.parquet": {
+   "sha256": "510d0c15671033e0abb45efed9e15ce1f2d0bdd61058cbd3790c4c2a6d9c3b7d",
+   "size": 12221336
+  }
+ },
+ "version": "v1816"
+}
