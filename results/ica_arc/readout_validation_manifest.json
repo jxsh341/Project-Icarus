@@ -1,0 +1,9 @@
+{
+ "created": "2026-12-11",
+ "execution_requires": "separate authorization naming this digest",
+ "frozen_at_git_head": "d59fea4e357b9560c4c4286a4d02fc4b22a20cc4",
+ "package": "ICARUS-ARC alternative-readout validation preregistration",
+ "protocol_doc": "docs/ICARUS_ARC_READOUT_VALIDATION_PREREG.md",
+ "protocol_sha256": "bf0021b7e4d826ea4f57787530edab4161e3279e4d85b6a3cc313e01884e890f",
+ "scope": "PREREGISTRATION ONLY. Execution NOT authorized; contingent generalization study separately gated."
+}

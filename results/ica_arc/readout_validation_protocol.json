@@ -1,0 +1,48 @@
+{
+ "candidate": {
+  "bodyId": 16949,
+  "name": "MN9_R",
+  "presence": "confirmed in run-007 with instance MN9_R",
+  "reference": "MN9_L 10331, threshold 41.5 Hz"
+ },
+ "contingent_generalization": "GATED on V1-V6 pass + separate authorization: boundary at MN9_R on GNG521/491/380, amounts {0.2,0.4,0.6}, P+D, n=4, same a* verdicts; bounded to two validated readouts on run-007",
+ "execution": {
+  "acquisition": "validated 20-trial + sugar-drive; paired readout measurement only, no parameter changes",
+  "cues": {
+   "GNG380": [
+    50843,
+    53901,
+    103327,
+    129624,
+    556072,
+    559464
+   ],
+   "GNG491": [
+    14094
+   ],
+   "GNG521": [
+    15957,
+    16327
+   ],
+   "GNG557": [
+    12595
+   ]
+  },
+  "n_seeds": 4,
+  "partial_erase": "GNG521 protected a in {0.2,0.4,0.6}, n=4, dose-response procedures unchanged",
+  "records": "per-run JSON + results/ica_arc/readout_validation_results.json, force-added; incidents suspend activation",
+  "seeds": "random.Random(20261216) in 5.1M-5.11M, disjoint from all prior, asserted pre-trial"
+ },
+ "execution_authorized": false,
+ "negative_result_policy": "silent/uncorrelated/non-deterministic/non-calibratable MN9_R = REJECTED candidate, V-table filled; MN9_L remains only validated readout; boundary results not weakened",
+ "package": "ICARUS-ARC alternative-readout validation (MN9_R)",
+ "requirements": {
+  "V1": "identity/trace: present, nonzero downstream paths for >=1 study cue else REJECTED",
+  "V2": "silent innate baseline: 0 Hz without acquisition across all study cues x 4 seeds",
+  "V3": "acquisition response in same probes as MN9_L: above-baseline for >=2 cues with above-threshold MN9_L retrieval; silent where MN9_L retrieves = REJECTED",
+  "V4": "correspondence across 4 cues x 4 seeds + GNG521 partial-erase {0.2,0.4,0.6}: classification agreement documented, Pearson r descriptive, systematic inversions = REJECTED",
+  "V5": "determinism: identical-seed probes bit-identical",
+  "V6": "threshold calibration: threshold_R reproduces MN9_L above/below classification on validation set with zero disagreements; non-calibratable = generalization study does not run; never adjusted later"
+ },
+ "status": "FROZEN PREREGISTRATION - NOT EXECUTED"
+}
