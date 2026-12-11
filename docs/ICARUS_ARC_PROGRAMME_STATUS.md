@@ -1,6 +1,8 @@
-# ICARUS-ARC-01 — Programme Status (milestone: CONTROLLED ACTIVATION ACTIVE)
+# ICARUS-ARC-01 — Programme Status (2026-12-11, all adjudications accepted)
 
-**As of 2026-12-11, main @ merge `5b1aa51` + records.** Reviewer verdict: "ICARUS-ARC consolidation-only I2: CONTROLLED ACTIVATION SUCCESSFUL — ACTIVE WITH RESTRICTIONS" — a distinct SiR programme milestone.
+## Defensible claim
+
+**ICARUS-ARC-01 demonstrates consolidation-dependent weight protection and cue-dependent retrieval persistence on the run-007 substrate, measured through the validated MN9_L readout (10331, 41.5 Hz criterion).**
 
 ## Established chain
 
@@ -15,12 +17,44 @@
 
 **What is NOT established:** general memory, reasoning, cognition, improved task performance. Homeostasis excluded; full regulator prohibited; operational decay/interruption policies prohibited; unrestricted production deployment not authorized.
 
-## Current priority: operational evidence, not scope expansion
+## Evidence ledger (accepted, main branch)
 
-- `results/ica_arc/production_readiness/operational_evidence.jsonl` — independent authorized runs (validated 20-trial + sugar-drive workload, I2, probe criterion, sidecar, detach, identical detached baseline comparator).
-- `incidents.jsonl` remains open; any anomaly suspends activation. Original incident retained with separate adjudication.
+| Stage | Result | Commit |
+|---|---|---|
+| Implementation + Gate 3 + merge | Consolidation-only I2 on main, opt-in, detached-by-default | `5b1aa51`, `00fa260` |
+| Production activation | Corrected activation ACTIVE; rollback drill 8/8; incident preserved and adjudicated | `ea10281` |
+| Operational evidence | 3/3 nominal runs, retrieval 83–85 Hz, κ ≈ 0.89, baseline-equivalent | operational series |
+| Erase semantics | 16/16 runs: protected erase leaves ~6.6 % residual WITHOUT retrieval persistence; deprotected erase 0 Hz; sidecar clear distinct; detach restores baseline | `a267b47` |
+| Partial-erase dose-response | 48 runs, zero incidents. **a\* = 0.6** on GNG521; protected retrieval persists at a ≤ 0.4 (one run 51/44 Hz near threshold), fails at 0.6 despite ~19.5 % residual | `cb1ae24` |
+| Boundary generalization (cues) | 72 runs, zero incidents. **Boundary is CUE-DEPENDENT:** GNG491 a\* = 0.4, GNG380 a\* > 0.6, GNG557 qualified (6–8 Hz baseline, no functional boundary). Weight-level residuals cue-uniform (0.580/0.336/0.195) | `d59fea4` |
+| Alternative readout validation | 48 runs, zero incidents. **MN9_R (16949) REJECTED at V3:** 0 Hz in every probe despite 2-hop structural paths; V6-amended disjoint calibration/validation split honoured; MN9_L remains sole validated readout | `3afa4d4`, `af561be` |
+| Substrate-generalization readiness | **run-006 REJECTED as second substrate:** same male-cns:v0.9 specimen, 58.6 % node overlap measured; S1–S5 acceptance gates preregistered; no independent substrate exists locally | `2baf9f1` |
 
-## Flagged for future definition (not blocking current scope)
+## Evidence position by dimension
 
-- **Erase under consolidation:** operational persistence expectations are undefined — protection (κ ≈ 0.89) mechanistically resists decay-based erasure, so the validated P3/P5 erase expectations do not directly apply to consolidated associations. Before erase is used operationally on consolidated associations, a small preregistered expectation note (what post-erase readout is expected at given κ and erase amount) is required. The operational evidence series therefore excludes erase.
-- **Activity-gated homeostasis:** separate research proposal only, motivated by the Gate-2 trade-off (H4: zero flexibility cost but only 7 % regulation).
+| Dimension | Status |
+|---|---|
+| Consolidation-dependent weight protection | Demonstrated (residual relation pre-snap, Jensen effects reported) |
+| Retrieval persistence after partial erasure | Demonstrated, **cue-dependent** |
+| Deprotected erasure | Retrieval abolished across all tested nonzero amounts |
+| Cue generalization | Demonstrated with qualifications (GNG557 separately qualified) |
+| Readout generalization | **Not established** (MN9_R rejected; no second candidate) |
+| Substrate generalization | **Not tested** (no independent substrate; S1–S5 gates defined) |
+| General cognitive capability | Not demonstrated |
+
+## Operational status
+
+- Restricted I2 activation: **ACTIVE** within validated envelope (20-trial + sugar-drive research workloads).
+- MN9_L: sole validated readout. Run-007: sole validated substrate.
+- Homeostasis: EXCLUDED. Full regulator: NOT AUTHORIZED. Unrestricted production: NOT AUTHORIZED.
+- Gate-1 R_B deviation (2/8 binding-control repetitions) remains permanently attached to the scientific claim.
+- First-activation incident remains in `incidents.jsonl`; diagnostic resolution recorded separately.
+- `results/ica_arc/production_readiness/operational_evidence.jsonl` — independent authorized runs; any anomaly suspends activation.
+
+## Open research dependencies (not parameter-tuning problems)
+
+1. **Independent substrate** passing S1–S5 (different specimen or ≤5 % overlap with explicit regional-generalization qualification).
+2. **Functionally grounded alternative readout** — no candidate search for its own sake; any candidate must pass V1–V6 with disjoint calibration/validation.
+3. **Activity-gated homeostasis** — separate research proposal only, motivated by the Gate-2 trade-off (H4: zero flexibility cost but only 7 % regulation); Gate 2 remains negative.
+
+Each requires its own preregistration and explicit execution authorization. No experiment may be manufactured from non-independent data to fill these gaps.
