@@ -70,6 +70,7 @@ def main():
         row_cols = {}
         for m, r in zip(members, member_rows):
             row = f.matrix.getrow(r)
+            row_cols[r] = row.indices.tolist()
             for c, w in zip(row.indices.tolist(), row.data.tolist()):
                 elig.append((m, int(f.node_ids[c]), float(w)))
         # 1-hop target set (ref set)
