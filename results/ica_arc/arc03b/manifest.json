@@ -1,10 +1,12 @@
 {
+ "clarification": "lexicographic selection + mechanical condition definitions",
  "created": "2026-12-12",
  "execution_requires": "separate authorization naming this digest",
- "frozen_at_git_head": "f9024c8a44fca79456e654e0838dc47e1bfa044a",
+ "frozen_at_git_head": "44dcedbe395548529556ef64086caf828f130c11",
  "package": "ICARUS-ARC-03B stimulus-regime preregistration",
  "predecessor_failure_preserved": "6249c23c digest execution: V2 FAIL + guard incident, both readouts rejected",
  "protocol_doc": "docs/ICARUS_ARC03B_STIMULUS_REGIME_PREREG.md",
- "protocol_sha256": "e18480cf71b59513fee67a31eb00e41ec56ec7927b5b99b3939b1f1fbb1cf166",
- "scope": "PREREGISTRATION ONLY. Stage S screening is functional measurement and requires the same authorization."
+ "protocol_sha256": "a73122cffa9c4ea5f45a41bd5d1514b2c80589913afe3fb4396d5812d6232b63",
+ "scope": "PREREGISTRATION ONLY. Stage S screening is functional measurement and requires the same authorization.",
+ "supersedes": "e18480cf71b59513fee67a31eb00e41ec56ec7927b5b99b3939b1f1fbb1cf166"
 }

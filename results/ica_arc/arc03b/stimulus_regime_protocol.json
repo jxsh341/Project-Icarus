@@ -1,4 +1,5 @@
 {
+ "clarification": "2026-12-12: lexicographic selection order + mechanical condition definitions/denominators added at reviewer requirement",
  "context": "ARC-03 functional failures preserved: both readout candidates REJECTED, V2 bistable baseline (O1) + acquisition guard overflow (O2) retained as SEPARATE observations, no thresholds frozen, K unchanged",
  "execution_authorized": false,
  "integrity": {
@@ -23,6 +24,12 @@
   "wrong_cue": "GUSP0 (15 structurally disconnected gustatory neurons)"
  },
  "stage_S_screening": {
+  "conditions_mechanical": {
+   "a_recruitment": "Observation.n_spikes (all neurons, one 1000ms cue probe) < 75000 on every calibration seed; denominator = frozen guard limit 150000 spikes/trial, 50% margin; measured without plasticity",
+   "b_baseline_silence": "cue-evoked readout spike count exactly 0 (rates_hz == 0.0) at BOTH prior readout candidates on EVERY calibration seed - 8 readout x seed observations per combination, any single nonzero spike fails",
+   "c_1hop_transmission": "at least one neuron in the selected cue subset's 1-hop target set (union of direct graph successors of the k members in the frozen graph) fires >=1 spike on every calibration seed - 4 seed observations, all required",
+   "partial_satisfaction": "fails; no qualifying combination = documented regime-qualification gap, no re-execution"
+  },
   "cue_pool": "GUSP1 members sorted by root id, first k",
   "freeze": "selected combination + all screening measurements frozen before Stage F",
   "grid": {
@@ -39,7 +46,7 @@
   },
   "measurements": "calibration seeds only, no acquisition, learning disarmed: spontaneous rate, cue-evoked readout at both prior candidates, total spikes/trial, 1-hop reference response",
   "no_combination": "documented regime-qualification gap; FANC functional qualification terminates without re-execution",
-  "selection_rule": "largest (rate, then size) with ALL of: spikes/trial < 75000 on every calibration seed; cue-evoked readout = 0 Hz on every calibration seed; 1-hop reference response > 0 Hz on every calibration seed"
+  "selection_rule": "explicit lexicographic: (1) maximize stimulus rate; (2) among combinations at that rate, maximize cue size; no other tie-breaking"
  },
- "status": "FROZEN PREREGISTRATION - NOT EXECUTED"
+ "status": "AMENDED PREREGISTRATION (selection-rule clarification) - NOT EXECUTED"
 }
