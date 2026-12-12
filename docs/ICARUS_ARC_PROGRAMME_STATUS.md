@@ -53,7 +53,7 @@
 
 ## Open research dependencies (not parameter-tuning problems)
 
-1. **FANC functional qualification** — structural gate CLOSED (adapter `8b5bfd7`, extended ≥1-synapse graph 1,721,933 edges, frozen K = 2.8853900817779268; structural adjudication PASS). Governing prereg digest: `6249c23c40ada55055646a1c46a78a5ed8b6231df1224430b11b22dfb446b35a`. Innate-baseline, cue qualification, and readout V1–V6 on FANC await a separate execution authorization naming that digest. Consolidation replication on FANC is a later, separately preregistered step.
+1. **FANC functional qualification: TERMINATED — gap documented** (ARC-03B `d8733cd`, adjudicated `e9a19cc`). The grid-selected regime (100 Hz × 20) operationally resolved both ARC-03 failure conditions (baseline silent under cue; guard silent), but V3 FAILED — transmission without measurable readout expression (1-hop spiking demonstrates transmission only; learning not demonstrated in FANC); V6 non-calibratable; both readouts rejected. Terminal per prereg — no further FANC functional search under it. Any future attempt requires a new preregistration + explicit authorization.
 2. **Functionally grounded alternative readout on run-007** — MN9_R rejected at V3; no further candidate search without functional grounding.
 3. **Activity-gated homeostasis** — separate research proposal only, motivated by the Gate-2 trade-off (H4: zero flexibility cost but only 7 % regulation); Gate 2 remains negative.
 
