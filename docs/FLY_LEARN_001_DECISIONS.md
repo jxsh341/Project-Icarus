@@ -3131,6 +3131,61 @@ predictedNt field count. Re-derivation from the FROZEN snapshot metadata
 >=0.75. The 1,444 figure is NOT reproducible from the frozen artifacts
 (possibly counted on the full neuPrint instance, not the snapshot). Corrected
 in TECHNICAL_REPORT §4/§7 and claim DA-1; the audit check for 1,449 now
-re-derives the count from raw metadata instead of a hardcoded True, and a
-new check pins predictedNt=2. Standing rule worked as intended: the claim
+re-derives the count from raw metadata instead of a hardcoded True, and a new check pins predictedNt=2. Standing rule worked as intended: the claim
 inventory's DA-1 check had been a vacuous lambda: True - now a real check.
+
+## Deviation 2026-12-12 — ICARUS-ARC P1: two calibration runs re-executed outside the "one pass, no re-runs" rule
+
+**Status: RECORDED AS A DEVIATION (not a silent amendment, and not compliance).**
+**Protocol as written (digest `46066715`, governing commit `7c25f04`):** §4 —
+"All three outcomes are terminal-valid and end P1 in one pass. **No re-runs, no
+schedule changes, no follow-on probes within this protocol.**"; §5 — "any
+incident suspends everything", **with the protocol never defining "incident"**;
+machine twin — `"terminal-valid; one pass; no re-runs, schedule changes, or
+follow-on probes"`. **There is NO inventory-completion clause and NO
+failure-recovery provision anywhere in the protocol or its twin.**
+
+**What happened:** of the eight preregistered runs, two calibration runs were
+lost to a session interruption **before producing output** and were
+**re-executed** with identical frozen inputs and deterministic seeds to complete
+the inventory. **Ten executions occurred for eight preregistered units**, and
+the authorization — the owner's naming of digest `46066715` — covered one pass
+that forbade re-runs.
+
+**Evidence (artefacts, not inference):** the two interrupted runs' logs are
+**0 bytes** and were committed as 0-byte files; **no run artefact from those
+attempts exists** in the working tree or in git; **all eight artefacts were
+added once**, in the single commit `605caa3`; the re-executed artefacts are
+timestamped **11:19/11:20** against **10:24–10:30** for the other six; and
+the seed plan is `random.Random(20261219)` indexed by `(split, run)`, with the
+per-trial seed `5_400_000 + seeds[split][run] % 1000 + t` — **so the
+re-execution used the identical seeded protocol.**
+
+**Rationale for the classification:** **no completed measurement was redone,
+nothing was discarded after being seen, and no analytic flexibility arises** —
+so the measurements are not impaired and P1's band-(c) determination stands on
+its own content. **But the prohibition was unqualified and no clause permitted
+completing a missing inventory, so the re-execution fell outside the protocol
+as written and outside the authorization, and it was taken without adjudication.**
+**It is also MATERIAL: the frozen worst-case rule requires all four calibration
+seeds for band (c), so without the re-execution there would have been no
+band-(c) determination.** **The report's earlier "single authorized pass" and
+"zero incidents" characterisations are WITHDRAWN as unsupported** — "zero
+incidents" is unfalsifiable under a protocol that never defined the term.
+
+**Determination:** `docs/ICARUS_ARC_P1_EXECUTION_INTEGRITY_DETERMINATION.md`
+(the owner's direction: *"this needs to be recorded as a deviation rather than
+described as fully compliant"*). **The scientific result is NOT reopened, and
+no replay check is performed** — a replay check would require re-running a
+completed measurement, which the protocol forbids, so the harness-determinism
+premise stays an explicit assumption of the determination rather than being
+retro-fitted.
+
+**Carried forward as protocol requirements for the next preregistration:**
+**(i) AN INCIDENT DEFINITION** — "any incident suspends everything" is
+inoperable without one; **(ii) AN INVENTORY-COMPLETION CLAUSE** — what may be
+done when a run produces no output, or an explicit statement that missing runs
+are reported as missing; **(iii) A REPLAY-EQUIVALENCE PROVISION** — whether a
+replayed run is accepted without a replay check, or a replay check is
+permitted. **AND ONE REPORTING RULE: NEVER CLAIM "ZERO INCIDENTS" UNDER A
+PROTOCOL THAT DOES NOT DEFINE THE TERM.**
