@@ -1,0 +1,19 @@
+{
+ "readout": 648518346459825924,
+ "split": "validation",
+ "run": 2,
+ "seed": 5307317,
+ "rate": 100,
+ "size": 20,
+ "ref_set_size": 203,
+ "K": 2.8853900817779268,
+ "incidents": [],
+ "spontaneous_hz": 0.0,
+ "pre_acq_readout_hz": 0.0,
+ "pre_acq_ref_firing": 24,
+ "post_acq_readout_hz": 0.0,
+ "post_acq_ref_firing": 25,
+ "wrong_cue_hz": 0.0,
+ "repeat_hz": 0.0,
+ "determinism_ok": true
+}
