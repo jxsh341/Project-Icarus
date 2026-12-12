@@ -16,6 +16,11 @@
   "any FANC qualification (ARC-03B terminal, immutable)"
  ],
  "design": "smallest sufficient measurement: passive-telemetry replay of frozen ARC-03B Stage F, readout 648518346459825924 configuration ONLY, 8 runs, frozen Random(20261218) seeds and split assignment; identical build/regime/trials/probes; only addition = read-only per-neuron rates at 5 probe stages",
+ "evidence_interpretation": {
+  "can_establish": "firing behavior under REPRODUCED ARC-03B conditions; D_R vs frozen activation requirement; H1-vs-H2 separation under S3/S4 rules; H3 evidence under S5 bands",
+  "cannot_establish": "retroactive historical firing EXCEPT as conditional inference-to-history (S0) requiring replay equivalence independently sufficient; why neurons fired as they did; readout expression, memory, retrieval, adaptation, cognition; proven L4 cause; FANC qualification (ARC-03B terminal, immutable)",
+  "p1_discipline_preserved": "observed learning-rule engagement distinct from the four-seed calibration determination (unverified replay-equivalence assumption, permanently recorded); P3 replay equivalence is TESTED per run - that difference is part of the record"
+ },
  "execution_authorized": false,
  "frozen_invariants": {
   "K": 2.8853900817779268,
@@ -29,6 +34,55 @@
   "seeds": "Random(20261218) frozen plan, 4+4 disjoint",
   "telemetry": "read-only, no state mutation"
  },
+ "h1_quantitative_criterion": {
+  "D_act_determination": "computed at implementation time by direct deterministic computation on FROZEN simulate_lif: single synthetic target, noiseless regular presynaptic trains, (rho,a) grid scan, minimum delivered drive giving >=1 spike/1000ms; no substrate, no experimental seeds, no graph access; recorded in manifest BEFORE any telemetry observation; analytic bounds recorded as consistency checks",
+  "E5_anomaly": "if D_R >= D_act while readout 0 Hz in any admissible calibration run: suspend everything, adjudicate, no interpretation offered",
+  "analytic_bounds": {
+   "mean_field": "D_R = sum(w_jR(j)*r_j) > Lambda = u_th/(w_syn*tau_s) = 7.0/(0.275*0.005) = 5090.9 weight*Hz",
+   "single_kick": "a > 44.6 mV => w_jR > 162; measured max w_jR=10.57 => peak 0.457 mV << 7 mV (sparse-kick activation impossible on measured routes)"
+  },
+  "frozen_constants": {
+   "c_gain": "tau_syn/(tau_mbr-tau_syn)=1/3",
+   "dt_ms": 0.1,
+   "single_kick_peak": "0.157*a at t=9.24ms",
+   "sustained": "u_ss = g",
+   "t_delay_ms": 1.8,
+   "t_refractory_ms": 2.2,
+   "tau_mbr_ms": 20.0,
+   "tau_syn_ms": 5.0,
+   "u_th_mV": 7.0,
+   "v0_mV": -52.0,
+   "v_reset_mV": -52.0,
+   "v_thresh_mV": -45.0,
+   "w_syn_mV": 0.275
+  },
+  "h1_decision_rule": "H1 SUPPORTED iff H2 REFUTED (S3) AND D_R < D_act in all 4 calibration runs",
+  "mechanism": "presynaptic spike of j injects g_R += w_jR(j) * w_syn, delayed 1.8ms; g decays tau_syn; u driven via exact coupled linear solution",
+  "run007_sanity": "w=96.0 route: D>Lambda => r(12364)>53 Hz, consistent with observed 79-83 Hz MN9_L expression"
+ },
+ "h2_decision_criteria": {
+  "experimental_unit": "seed",
+  "h2_confirmed": "ALL 4 calibration runs j* SILENT AND D_R=0 via j* in all 4",
+  "h2_mixed": "everything else (3+1, 2+2): heterogeneity is itself a finding; per-seed reported in full, never pooled; no H1-vs-H2 adjudication claimed",
+  "h2_refuted": "ALL 4 calibration runs H2-REFUTED-class AND D_R>0 in all 4 (drive delivered, readout 0 Hz)",
+  "per_seed": "H2-REFUTED-class (j* FIRED at P2) vs H2-CONFIRMED-class (j* SILENT at P2), drive state recorded (D_R>0 vs =0)",
+  "precedent": "worst-case four-seed aggregation per P1 adjudication",
+  "rejected_rule": "informal 'fired anywhere in 8 runs' - explicitly rejected (fragmentation, concealment, split conflation)",
+  "validation_role": "independent replication; CANNOT upgrade or downgrade the calibration determination; disagreement disclosed; splits never pooled"
+ },
+ "h3_discrimination": {
+  "engagement_basis": "REPLAYED-acquisition engagement (ARC-03B seeds); P1 records = different seed space, contextual only, never pooled",
+  "intermediate": "otherwise; reported as such, never silently merged",
+  "negligible": "|delta_r| < 1.0 Hz (2.4% of scale; engine deterministic so any nonzero delta_r is real signal)",
+  "rule": "saturation SUPPORTED iff EVERY replayed-engaged intermediate shows negligible delta_r in ALL 4 calibration runs; REFUTED iff AT LEAST ONE shows substantial delta_r in ALL 4; else MIXED (reported, not adjudicated); worst-case symmetric",
+  "scale": "RETRIEVAL_HZ = 41.5 Hz (frozen run-007 activation scale)",
+  "substantial": "delta_r >= 5.0 Hz (12% of scale)"
+ },
+ "historical_vs_replay": {
+  "binding": "original ARC-03B executions did NOT record per-neuron rates; P3 measures firing during a NEW replay; comparator matching establishes aggregate-level equivalence ONLY, not internal trajectory identity (per-neuron spike timing, kick-level state)",
+  "layer_i_direct": "firing behavior under REPRODUCED ARC-03B conditions",
+  "layer_ii_conditional": "any statement about the ORIGINAL executions is a conditional inference-to-history, valid only insofar as replay equivalence independently supports it; flagged as untested at trajectory level; never stated as fact"
+ },
  "incident_classes": {
   "E1_integrity": "hash mismatch -> suspend everything",
   "E2_replay_equivalence": "comparator mismatch -> quarantine, one re-run, persistent = stop",
@@ -38,31 +92,43 @@
   "deviations": "any deviation = incident, suspend, adjudication required; no silent corrections",
   "inventory": "all 8 runs complete before analysis; missing = relaunch missing only with disclosure; no completed measurement redone"
  },
+ "non_endpoint_records": "per-neuron rates at W and R stages: context only, NO decision rule",
+ "non_interference": {
+  "data_source": "per-neuron rates exclusively from the Observation object step() already returns; nothing written to engine state, matrix, RNG, or scheduler",
+  "empirical_per_run_proof": "engine determinism means any interference necessarily surfaces as replay-comparator mismatch; comparator match = per-run empirical certificate of non-interference",
+  "no_rng_consumption": "all randomness inside simulate_lif loop; telemetry executes strictly BETWEEN simulate calls, draws nothing; InputEvent seeds fixed by frozen plan; stochastic stream reproduced exactly",
+  "no_scheduling_change": "no additional step() calls, no pause/resume, no lifecycle transitions beyond frozen Stage F sequence; ring buffer and slot order untouched",
+  "read_only_matrix_access": "getrow() constructs fresh row, no mutation of data/indices/indptr (same accessor as P1/P2); state-hash guard: weight_matrix_hash(engine.matrix) before AND after every snapshot; any difference = E1 incident",
+  "static_constraint": "telemetry module imports nothing from fly.dynamics/fly.plasticity; no engine mutation; verified in implementation review before execution"
+ },
  "package": "ICARUS-ARC P3 per-neuron-rate telemetry on FANC (H2 resolution)",
- "primary_endpoint": "r_post(j*) across all 8 replayed runs (8 observations)",
+ "primary_endpoint": "per-seed firing state of j* at P2 (FIRED/SILENT), all 8 runs - seed = experimental unit",
  "record_association": "per (split,run,seed) join to frozen ARC-03B Stage F JSON, P2 route table (w_ij pre/post, w_jR), P1 records (engagement context only, different seed space 20261219, NEVER pooled)",
  "replay_equivalence": {
-  "comparators_per_run": [
-   "spontaneous_hz",
-   "pre_acq_readout_hz",
-   "post_acq_readout_hz",
-   "wrong_cue_hz",
-   "repeat_hz",
-   "post_acq_ref_firing count",
-   "ref_set_size=203",
+  "comparators": [
+   "spontaneous_hz==0.0",
+   "pre_acq_readout_hz==0.0",
+   "post_acq_readout_hz==0.0",
+   "wrong_cue_hz==0.0",
+   "repeat_hz==post_acq_readout_hz",
+   "post_acq_ref_firing==frozen integer (exact)",
+   "ref_set_size==203",
    "guard silent",
    "determinism exact"
   ],
-  "preserved_discipline": "distinction between observed learning-rule engagement and the four-seed calibration determination (which depended on unverified replay equivalence) is preserved permanently per adjudication",
-  "rule": "ANY mismatch -> run telemetry QUARANTINED (never associated with frozen records); one re-run permitted; persistent mismatch = incident, stop and adjudicate. Every replay has per-run frozen comparators - the replay-equivalence assumption is TESTED, not assumed (closes the gap the P1 calibration determination relied on)"
+  "comparison_rule": "EXACT equality - engine deterministic given (seed, call sequence); bit-identical reproduction expected; near-misses are mismatches, not tolerance events",
+  "on_mismatch": "affected run telemetry QUARANTINED (non-associable, excluded from every endpoint/decision rule); ONE re-run permitted under a NEW run label with the failed attempt PERMANENTLY logged; re-run enters analysis only if ALL comparators pass; a re-run NEVER silently replaces a failed attempt - both records persist; persistent mismatch = E2 incident, suspend, adjudicate",
+  "under_quarantine": "determinations use only non-quarantined runs; admissible-run gaps explicitly stated (e.g. '3/4 admissible'); determination labeled conditional"
  },
  "research_question": "was the strongest downstream intermediate j*=648518346496387157 (w_jR=10.57) firing during the ARC-03B V3-failing probes; separate H1 (drive weight deficit) from H2 (firing-subset overlap) with H3 evidence",
+ "revision_2": "2026-12-12: historical-vs-replay distinction (S0); per-seed+across-seed H2 criteria with worst-case 4-seed rule (S3); fully specified drive-to-activation derivation with frozen LIF constants, analytic bounds, D_act scan procedure and H1 decision rule + E5 anomaly class (S4); frozen delta-r bands negligible<1.0Hz substantial>=5.0Hz vs RETRIEVAL_HZ=41.5 scale with worst-case H3 rule (S5); exact replay comparators + quarantine + labeled-rerun rules (S6); implementation-level non-interference argument with state-hash guards (S7); R/W as frozen stages, non-endpoint records (S8); layered evidence interpretation with conditional inference-to-history (S9)",
  "secondary_endpoints": [
-  "r_post/r_pre for all j in W",
-  "delivered drive D_R = sum(w_jR(j) * r_post(j)) over firing j in J, per readout per run",
-  "delta_r for engaged intermediates (H3)",
-  "replayed-acquisition engagement per eligible edge (free byproduct, ARC-03B seeds)"
+  "r_pre/r_post for all j in W (P1/P2 stages only)",
+  "D_R = sum(w_jR(j)*r_post(j)) over firing j in J, per run (weight-units x Hz)",
+  "delta_r(j) = r_post - r_pre for replayed-engaged intermediates (H3)",
+  "replayed-acquisition engagement dw per eligible edge (byproduct, ARC-03B seeds)"
  ],
+ "stage_definitions": "S/P1/P2/W/R are EXACTLY the five frozen Stage F stages (original runs executed all five; repeat_hz and wrong_cue_hz are frozen recorded observables); R = determinism check with frozen comparator repeat_hz==post_acq_readout_hz; replay introduces ZERO new stages/measurement classes; per-neuron rates at W and R = context, enter NO decision rule; anything not enumerated = out of scope by definition",
  "stages_recorded": [
   "S spontaneous",
   "P1 pre-acq cue probe (per-neuron rates over W)",
@@ -70,7 +136,7 @@
   "W wrong-cue GUSP0 probe",
   "R determinism repeat"
  ],
- "status": "FROZEN PREREGISTRATION - NOT EXECUTED (PREPARATION ONLY)",
+ "status": "REVISED PREREGISTRATION (reviewer requirements 1-8) - FROZEN - NOT EXECUTED (PREPARATION ONLY)",
  "watched_set": {
   "J_source": "results/ica_arc/arc03/p2_pathway_budget/pathway_budgets.json",
   "W": "all 203 one-hop targets + both readouts + J={648518346496387157:10.57, 648518346491789423:2.0, 648518346494558834:2.0}"
