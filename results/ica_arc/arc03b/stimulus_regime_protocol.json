@@ -1,0 +1,45 @@
+{
+ "context": "ARC-03 functional failures preserved: both readout candidates REJECTED, V2 bistable baseline (O1) + acquisition guard overflow (O2) retained as SEPARATE observations, no thresholds frozen, K unchanged",
+ "execution_authorized": false,
+ "integrity": {
+  "K": 2.8853900817779268,
+  "K_frozen": true,
+  "prohibited": [
+   "consolidation on FANC",
+   "retrieval-persistence",
+   "homeostasis",
+   "run-007 changes",
+   "HebbianRule/V_CLIP/I2 changes",
+   "guard changes",
+   "post-hoc threshold/parameter adjustment"
+  ],
+  "seeds": "Random(20261218) in 5.3M-5.31M, disjoint from all prior, asserted pre-trial"
+ },
+ "package": "ICARUS-ARC-03B FANC-specific stimulus regime",
+ "stage_F": {
+  "acquisition": "engine-default structure (20 trials, 1000ms, armed) at selected combination; O2 gate: guard silent on all calibration acquisitions else incident+stop",
+  "discrimination": "report must state separately whether regime eliminated O1, O2, both, or neither",
+  "gates": "V1-V6 as ARC-03: paired probes, reference = 1-hop population, disjoint 4+4 seeds, threshold frozen from calibration (zero-disagreement midpoint) before validation examined, zero held-out disagreements, degenerate reference rejected",
+  "wrong_cue": "GUSP0 (15 structurally disconnected gustatory neurons)"
+ },
+ "stage_S_screening": {
+  "cue_pool": "GUSP1 members sorted by root id, first k",
+  "freeze": "selected combination + all screening measurements frozen before Stage F",
+  "grid": {
+   "cue_sizes": [
+    1,
+    5,
+    20
+   ],
+   "rates_hz": [
+    25,
+    50,
+    100
+   ]
+  },
+  "measurements": "calibration seeds only, no acquisition, learning disarmed: spontaneous rate, cue-evoked readout at both prior candidates, total spikes/trial, 1-hop reference response",
+  "no_combination": "documented regime-qualification gap; FANC functional qualification terminates without re-execution",
+  "selection_rule": "largest (rate, then size) with ALL of: spikes/trial < 75000 on every calibration seed; cue-evoked readout = 0 Hz on every calibration seed; 1-hop reference response > 0 Hz on every calibration seed"
+ },
+ "status": "FROZEN PREREGISTRATION - NOT EXECUTED"
+}
