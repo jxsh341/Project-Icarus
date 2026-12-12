@@ -1,0 +1,48 @@
+{
+ "K_interpretation": {
+  "K": "fixed unit of account 2.8853900817779268; NEVER adjusted/refitted/re-derived; violation = incident",
+  "delta_s_equiv": "expm1((w_pre+dW)/K) - s_pre; equivalent integer synapse-count change"
+ },
+ "decision_interpretation": {
+  "a": "non-engagement at engine defaults - L3 failure primary; cross-substrate work shifts to regime redesign or alternative candidates",
+  "all": "terminal-valid; one pass; no re-runs, schedule changes, or follow-on probes",
+  "b": "sub-threshold engagement - locates FANC gap inside L3; readout re-attempt irrational without preregistered schedule change",
+  "c": "learning-rule engagement ONLY - not memory formation, not behavioural adaptation, not readout expression, not consolidation transfer"
+ },
+ "exclusions": [
+  "readout gates",
+  "threshold calibration",
+  "consolidation",
+  "homeostasis",
+  "run-007 changes",
+  "HebbianRule/V_CLIP/guard changes",
+  "additional parameter search"
+ ],
+ "execution_authorized": false,
+ "frozen_bands": {
+  "a_no_engagement": "zero eligible edges with delta_w > 0 across all 8 seeds",
+  "b_subthreshold": "delta_w > 0 on >=1 edge but median delta_s_equiv among engaged edges < 1",
+  "c_engagement": "median delta_s_equiv among engaged edges >= 1",
+  "evaluation": "band determined on calibration seeds and recorded BEFORE validation examined; validation = replication, splits reported separately, never pooled"
+ },
+ "frozen_inputs": {
+  "K": 2.8853900817779268,
+  "acquisition": "engine defaults: 20 trials, 1000ms, armed, cue-only",
+  "regime": {
+   "rate": 100,
+   "size": 20
+  },
+  "seeds": "Random(20261219) in 5.4M-5.41M, 4 calibration + 4 validation, disjoint from all prior, asserted pre-trial"
+ },
+ "measurement": {
+  "clipped": "V_CLIP w_max=766.0 hits flagged clipped=True, reported separately, never adjusted",
+  "delta_w": "w_post - w_pre per eligible edge per seed; w_pre = frozen qualified-graph weight (pristine start verified by full-matrix hash per run)",
+  "eligible_set_E": "ALL directed edges (i,j): i in frozen 20-member cue subset, j a direct graph successor of i in the frozen qualified graph; denominator = sum of out-degrees, recorded before execution; no subset, no sampling",
+  "per_trial_trajectory": "eligible submatrix snapshotted after each of 20 trials",
+  "unchanged": "delta_w = 0 edges counted in denominator, never excluded",
+  "zeroed": "flagged and reported; unexpected zeroing = preserved and reported"
+ },
+ "package": "ICARUS-ARC P1 learning-engagement measurement on FANC",
+ "research_question": "does the armed engine-default plasticity rule measurably modify association-footprint weights on FANC under the frozen ARC-03B regime, and at what magnitude vs the frozen weight scale",
+ "status": "FROZEN PREREGISTRATION - NOT EXECUTED"
+}
