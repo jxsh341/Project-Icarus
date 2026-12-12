@@ -1,8 +1,9 @@
 {
  "K_interpretation": {
   "K": "fixed unit of account 2.8853900817779268; NEVER adjusted/refitted/re-derived; violation = incident",
-  "delta_s_equiv": "expm1((w_pre+dW)/K) - s_pre; equivalent integer synapse-count change"
+  "delta_s_equiv": "expm1((w_pre+dW)/K) - s_pre; equivalent synapse-count change, real-valued and generally FRACTIONAL, not necessarily integer"
  },
+ "clarification_2": "2026-12-12: per-seed median aggregation + frozen worst-case across-seed rule replacing pooled median; delta-s_equiv stated as fractional equivalent synapse-count change",
  "decision_interpretation": {
   "a": "non-engagement at engine defaults - L3 failure primary; cross-substrate work shifts to regime redesign or alternative candidates",
   "all": "terminal-valid; one pass; no re-runs, schedule changes, or follow-on probes",
@@ -20,10 +21,25 @@
  ],
  "execution_authorized": false,
  "frozen_bands": {
-  "a_no_engagement": "zero eligible edges with delta_w > 0 across all 8 seeds",
-  "b_subthreshold": "delta_w > 0 on >=1 edge but median delta_s_equiv among engaged edges < 1",
-  "c_engagement": "median delta_s_equiv among engaged edges >= 1",
-  "evaluation": "band determined on calibration seeds and recorded BEFORE validation examined; validation = replication, splits reported separately, never pooled"
+  "across_seed_decision_rule": {
+   "a_no_engagement": "ALL 4 calibration seeds classified (a)",
+   "b_subthreshold_or_mixed": "everything else, including heterogeneous outcomes (e.g. 3x(c)+1x(a) reported as (b) with heterogeneity explicit); a strong seed can never conceal a failing one",
+   "c_engagement": "ALL 4 calibration seeds classified (c) - worst-case, conservative",
+   "reporting": "per-seed medians and classifications reported for ALL seeds in every outcome"
+  },
+  "aggregation_rule": "seed = experimental unit; per-seed median of delta_s_equiv over that seed's ENGAGED edges only (delta_w > 0 in that seed); no pooling across seeds; every seed contributes one median regardless of edge count",
+  "calibration_freeze": "band determined on calibration seeds and recorded BEFORE validation examined; validation applies the same frozen per-seed + across-seed rule as replication (cannot upgrade/downgrade the calibration determination; disagreement reported, not resolved); splits reported separately, never pooled",
+  "interpretation": {
+   "a": "non-engagement at engine defaults - L3 failure primary; cross-substrate work shifts to regime redesign or alternative candidates",
+   "all": "terminal-valid; one pass; no re-runs, schedule changes, or follow-on probes",
+   "b": "sub-threshold engagement - locates FANC gap inside L3; readout re-attempt irrational without preregistered schedule change",
+   "c": "learning-rule engagement ONLY on every calibration seed (worst-case) - not memory formation, not behavioural adaptation, not readout expression, not consolidation transfer"
+  },
+  "per_seed_classification": {
+   "a": "zero engaged edges in that seed",
+   "b": ">=1 engaged edge and median < 1",
+   "c": "per-seed median delta_s_equiv >= 1"
+  }
  },
  "frozen_inputs": {
   "K": 2.8853900817779268,
@@ -44,5 +60,5 @@
  },
  "package": "ICARUS-ARC P1 learning-engagement measurement on FANC",
  "research_question": "does the armed engine-default plasticity rule measurably modify association-footprint weights on FANC under the frozen ARC-03B regime, and at what magnitude vs the frozen weight scale",
- "status": "FROZEN PREREGISTRATION - NOT EXECUTED"
+ "status": "AMENDED PREREGISTRATION (aggregation-rule clarification) - NOT EXECUTED"
 }

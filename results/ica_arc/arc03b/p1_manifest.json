@@ -1,10 +1,12 @@
 {
+ "clarification_2": "per-seed median aggregation + worst-case across-seed rule; fractional delta-s_equiv",
  "created": "2026-12-12",
  "direction_approved": "2026-12-12 (research direction only)",
  "execution_requires": "separate authorization naming this digest",
  "frozen_at_git_head": "fab1c79b09ffa6911792a3eabdc9d9073323cfbe",
  "package": "ICARUS-ARC P1 learning-engagement preregistration",
  "protocol_doc": "docs/ICARUS_ARC_P1_LEARNING_ENGAGEMENT_PREREG.md",
- "protocol_sha256": "91cff51d8ce32f1d4ee1eeb2361649d11c211f86cd3387d8e384fa5703e4b702",
- "scope": "PREREGISTRATION ONLY. Execution NOT authorized."
+ "protocol_sha256": "4606671547496546a452dcbf03be11ff385e025744d8869cf49f1aa4bd1746c7",
+ "scope": "PREREGISTRATION ONLY. Execution NOT authorized.",
+ "supersedes": "91cff51d8ce32f1d4ee1eeb2361649d11c211f86cd3387d8e384fa5703e4b702"
 }
