@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "C:\Users\user\fly-cognition\scripts\ica_arc_p3_telemetry.py", line 180, in <module>
+    main()
+  File "C:\Users\user\fly-cognition\scripts\ica_arc_p3_telemetry.py", line 132, in main
+    engage = [{"i": i, "j": j, "w_pre": w_pre_map[(i, j)], "w_post": w_post_map[(i, j)],
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\fly-cognition\scripts\ica_arc_p3_telemetry.py", line 134, in <listcomp>
+    for (i, j, _) in elig if w_post_map[(i, j)] > w_pre_map[(i, j)]]
+                             ~~~~~~~~~~^^^^^^^^
+KeyError: (648518346459427076, 648518346459427076)
