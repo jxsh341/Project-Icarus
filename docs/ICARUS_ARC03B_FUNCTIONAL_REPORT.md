@@ -13,7 +13,7 @@ All 9 grid combinations qualified the three conditions (recruitment 88–2,036 s
 | **O1** bistable cue-evoked baseline | 0–152 Hz, seed-dependent | **0.0 Hz on all 16 runs, both readouts** | **RESOLVED** by the regime |
 | **O2** acquisition instability | 1.05–1.30M spikes/trial, guard fired 4/4 | **guard silent, all 16 acquisitions** | **RESOLVED** by the regime |
 
-The regime eliminated both prior failure modes. This confirms they were properties of the stimulus-regime/graph-density interaction, not of the consolidation mechanism or the substrate per se — while remaining two distinct, separately documented resolutions.
+The regime eliminated both prior failure modes **operationally**: O1 was eliminated under the new regime and O2 did not recur under it. This demonstrates that the new regime avoids both observed failure conditions; it does **not** independently prove that the original failures were exclusively stimulus-regime artifacts. The underlying causal mechanism remains undetermined — the two observations stay separately documented.
 
 ## Gate results (V1–V6)
 
@@ -30,8 +30,8 @@ Wrong-cue control: GUSP0 (15 structurally disconnected gustatory neurons) → 0.
 
 ## What this establishes (bounded)
 
-1. **The ARC-03 failures were regime artifacts, and the regime fix worked on its own terms** — stable acquisition, silent baselines, deterministic execution. The stimulus-regime methodology (preregistered grid + mechanical selection) is validated as the way to adapt regimes across substrates of different density.
-2. **Signal transmission is not learning expression.** The qualified regime transmits cue activity to 1-hop targets (24–25 firing) and the engine-default learning rule (η = 1e-4, 20 trials, V_CLIP) updates those weights — yet no measurable activity reaches the 2-hop motor readouts. On FANC, 20-trial engine-default acquisition does not produce functional motor expression at the frozen weight scale. Whether a longer/different acquisition schedule could is a question for a NEW preregistration — this protocol is terminal and no further search is performed under it.
+1. **The regime fix worked on its own terms** — stable acquisition, silent baselines, deterministic execution under the preregistered grid + mechanical selection. The methodology is validated as the way to adapt regimes across substrates of different density; the causal status of the original failures remains open (see O1/O2 discrimination above).
+2. **Signal transmission is not learning, and learning was not demonstrated.** The qualified regime transmits cue activity to 1-hop targets (24–25 firing). The acquisition ran under the armed engine-default rule (η = 1e-4, 20 trials, V_CLIP), but these results provide **no direct evidence** that the rule produced the intended synaptic changes — 1-hop spiking demonstrates transmission only. No measurable activity reached the 2-hop motor readouts, and no claim of learning in FANC is made from these results. Whether a different acquisition schedule could produce measurable expression is a question for a NEW preregistration — this protocol is terminal and no further search is performed under it.
 3. **FANC functional qualification: NOT ACHIEVED.** FANC remains structurally qualified (independent specimen, complete cell-level graph, frozen normalization) with a documented functional-qualification gap — a valid scientific outcome per the prereg's negative-result policy.
 4. **ARC-01 results are unaffected:** consolidation-dependent weight protection and cue-dependent retrieval persistence remain demonstrated on run-007 through MN9_L. Restricted I2 activation remains ACTIVE and unchanged. Homeostasis, full-regulator activation, and unrestricted production remain unauthorized.
 
