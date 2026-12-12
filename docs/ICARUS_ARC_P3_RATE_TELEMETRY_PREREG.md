@@ -26,16 +26,41 @@ Passive-telemetry replay of the frozen ARC-03B Stage F configuration for readout
 - **Non-endpoint records:** per-neuron rates at W and R stages are recorded as context and enter **no** decision rule.
 - **Association with frozen records:** every telemetry record carries `(split, run, seed)` joining it to the frozen ARC-03B Stage F JSON, the P2 route table (w_ij pre/post, w_jR), and — engagement context only, different seed space (20261219), never pooled — the P1 records.
 
-## 3. H2 decision criteria (per-seed and across-seed — the seed is the experimental unit)
+## 3. Decision criteria — two INDEPENDENT axes (per-seed and across-seed; the seed is the experimental unit)
 
-An informal "fired anywhere in eight runs" rule is explicitly rejected: it treats runs as exchangeable fragments, lets one strong seed conceal divergence in others, and conflates the disjoint splits. The frozen rule:
+An informal "fired anywhere in eight runs" rule is explicitly rejected. So is any coupling between H2 recruitment and total delivered drive: **H2 concerns only whether j\* fired**; total delivery is a separate classification; H1 is assessed on the delivery axis alone. The frozen rules:
 
-- **Per-seed classification (calibration runs 0–3):** each run is H2-REFUTED-class (j\* FIRED at P2), H2-CONFIRMED-class (j\* SILENT at P2), with drive state recorded (D̂_R > 0 vs = 0).
-- **H2 REFUTED** requires **all 4 calibration runs** classify H2-REFUTED-class **and** D̂_R > 0 in all 4 (drive was actually delivered while the readout stayed 0 Hz).
-- **H2 CONFIRMED** requires **all 4 calibration runs** classify j\* SILENT **and** D̂_R = 0 via j\* in all 4 (the strongest intermediate never delivered drive).
-- **H2 MIXED/UNRESOLVED** = everything else — including 3+1 or 2+2 splits. Heterogeneity is itself a finding: firing overlap is seed-dependent; per-seed classifications are reported in full, never pooled, and no H1-vs-H2 adjudication is claimed.
-- **Validation's role:** independent replication under the frozen discipline — it **cannot upgrade or downgrade** the calibration determination; per-seed validation classifications are reported and any disagreement is disclosed as such. Splits are never pooled.
-- This mirrors the worst-case four-seed aggregation fixed by the P1 adjudication as programme discipline.
+**Axis 1 — H2 recruitment classification (j\* firing status at P2, nothing else):**
+- Per-seed: j\* FIRED (r_post(j\*) > 0) or SILENT (r_post(j\*) = 0).
+- **H2 REFUTED**: all 4 calibration runs j\* FIRED (worst-case rule).
+- **H2 CONFIRMED**: all 4 calibration runs j\* SILENT (worst-case rule).
+- **H2 MIXED**: otherwise — heterogeneity is itself a finding (firing overlap is seed-dependent); per-seed status reported in full, never pooled, no H2 adjudication claimed.
+
+**Axis 2 — Total downstream delivery classification (D̂_R across ALL firing intermediates in J, independent of j\*'s status):**
+- Per-seed: D̂_R > 0 (positive) or D̂_R = 0 (zero).
+- **DELIVERY-POSITIVE**: D̂_R > 0 in all 4 calibration runs.
+- **DELIVERY-ZERO**: D̂_R = 0 in all 4 calibration runs (no J intermediate fired in any).
+- **DELIVERY-MIXED**: otherwise — reported per-seed, never pooled.
+
+**Axis 3 — H1 (delivered drive vs frozen activation requirement; assessed on Axis 2 alone):**
+- **H1 SUPPORTED**: DELIVERY-POSITIVE **and** D̂_R < D_act in all 4 calibration runs (readout 0 Hz is comparator-guaranteed by §6). Drive was delivered; it fell below the frozen activation requirement — the deficit is in delivered magnitude.
+- **E5 anomaly**: D̂_R ≥ D_act in any admissible calibration run while the readout remains 0 Hz → suspend everything, adjudicate, no interpretation offered.
+- **H1 INDETERMINATE**: DELIVERY-ZERO or DELIVERY-MIXED (insufficient admissible delivered-drive observations to assess the requirement comparison across the seed set).
+
+**Validation's role (both axes):** independent replication — it **cannot upgrade or downgrade** any calibration classification; per-seed validation results are reported and disagreements disclosed. Splits never pooled. Worst-case four-seed aggregation per the P1-adjudication discipline.
+
+**Joint decision table (calibration axis):**
+
+| Axis 1: H2 recruitment (j\*) | Axis 2: Delivery (D̂_R) | Reachability | Axis 3: H1 | Joint reading |
+|---|---|---|---|---|
+| REFUTED (4/4 FIRED) | POSITIVE | **only reachable REFUTED cell** (j\* fired ⟹ D̂_R ≥ w_jR(j\*)·r > 0) | D̂_R < D_act ∀4 → **SUPPORTED**; ≥ any → E5 | j\* fired; failure = delivered drive below activation requirement (weight deficit) |
+| REFUTED | ZERO or MIXED | **structurally unreachable** | — | observed = internal inconsistency → **E6 incident, suspend, adjudicate** |
+| CONFIRMED (4/4 SILENT) | ZERO | reachable | INDETERMINATE (no delivered drive to compare) | classic overlap bottleneck: no J intermediate fired anywhere |
+| CONFIRMED (4/4 SILENT) | POSITIVE | reachable | D̂_R < D_act ∀4 → **SUPPORTED**; ≥ any → E5 | **H2 confirmed AND positive-but-insufficient delivery** — dual bottleneck (overlap + drive deficit); NOT mixed H2 evidence |
+| CONFIRMED (4/4 SILENT) | MIXED | reachable | INDETERMINATE (per-seed D̂_R reported) | overlap confirmed; delivery heterogeneous |
+| MIXED (heterogeneous j\*) | any | reachable | delivery axis classified independently; SUPPORTED iff POSITIVE ∀4 ∧ D̂_R < D_act ∀4; INDETERMINATE otherwise | recruitment unresolved (per-seed reported); no H2 adjudication; delivery/H1 still informative |
+
+**Logical-validity demonstration.** The only coupling between the axes is one-directional and structural: j\* ∈ J and w_jR(j\*) = 10.57 > 0, so j\* FIRED ⟹ D̂_R > 0 in that run. Hence (REFUTED, ZERO) and (REFUTED, MIXED) — j\* firing in all 4 while total delivery is zero or heterogeneous — are **arithmetically unreachable**; if observed they falsify the measurement pipeline itself and trigger E6 (internal inconsistency: suspend, adjudicate) rather than any hypothesis classification. Every other cell is reachable and carries a determinate reading: H2 recruitment is decided on j\* alone; H1 is decided on delivered drive vs the frozen D_act alone; a j\*-silent-but-weaker-intermediates-fire result classifies as **H2 CONFIRMED with DELIVERY-POSITIVE**, where H1 may be independently SUPPORTED (positive but below requirement) — never as mixed H2 evidence. No cell requires an interpretation invented after observation; no threshold is adjustable by any outcome.
 
 ## 4. H1 quantitative criterion — drive-to-activation, fully specified and frozen BEFORE telemetry
 
@@ -48,7 +73,7 @@ An informal "fired anywhere in eight runs" rule is explicitly rejected: it treat
 
 **Frozen determination of the exact activation threshold D_act:** the two analytic bounds bracket the true threshold (sparse-kick vs dense-drive regimes). D_act is computed at implementation time **by direct deterministic computation on the frozen `simulate_lif` function** — a single synthetic target neuron driven by noiseless regular presynaptic spike trains at total kick rate ρ and per-kick amplitude a = w̄·w_syn, scanning the (ρ, a) plane on a frozen grid to find the minimum delivered drive Σ w·r producing ≥ 1 spike in 1000 ms. This is code-level calibration of the frozen activation function: no substrate, no experimental seeds, no graph access, executed and recorded in the run manifest **before any telemetry observation is examined**. The manifest also records the two analytic bounds as consistency checks.
 
-**H1 decision rule (frozen):** H1 SUPPORTED (quantitatively) iff H2 REFUTED per §3 **and** D̂_R < D_act in all 4 calibration runs (drive delivered but below the frozen activation requirement). If D̂_R ≥ D_act while the readout remains 0 Hz in any admissible calibration run → **E5 activation-semantics anomaly**: suspend everything, adjudicate; no interpretation is offered.
+**H1 decision rule (frozen; Axis 3 of §3 — independent of H2 recruitment):** H1 SUPPORTED (quantitatively) iff DELIVERY-POSITIVE **and** D̂_R < D_act in all 4 calibration runs (drive delivered but below the frozen activation requirement). H1 is assessed whenever the delivery axis is admissible — including under H2 CONFIRMED (j\* silent, weaker intermediates delivering positive-but-insufficient drive). If D̂_R ≥ D_act while the readout remains 0 Hz in any admissible calibration run → **E5 activation-semantics anomaly**: suspend everything, adjudicate; no interpretation is offered.
 
 ## 5. H3 discrimination — frozen Δr bands
 
@@ -79,8 +104,8 @@ The five stages S/P1/P2/W/R are **exactly** the frozen Stage F stage set: the or
 
 ## 9. Evidence interpretation (frozen phrasing)
 
-P3 **can** establish: firing behavior of the watched set **under reproduced ARC-03B conditions**; delivered drive D̂_R versus the frozen activation requirement; an H1-vs-H2 separation for the measured routes under the §3/§4 rules; H3 evidence under the §5 bands. P3 **cannot**: retroactively establish unrecorded historical firing except as a **conditional inference-to-history** flagged per §0; establish *why* any neuron fired as it did; establish readout expression, memory, retrieval, adaptation, or cognitive capability; prove the L4 cause (hypothesis support only, per the P2 discipline); or reopen FANC qualification — ARC-03B's terminal result and all historical failures remain immutable. The P1 discipline stands: observed learning-rule engagement is distinct from the four-seed calibration determination, which depended on an unverified replay-equivalence assumption; P3's replay equivalence is **tested per run** (§6), and that difference is part of the record.
+P3 **can** establish: firing behavior of the watched set **under reproduced ARC-03B conditions**; the H2 recruitment classification (j\* alone, Axis 1); the total delivered-drive classification and its comparison to the frozen activation requirement (Axes 2–3); H3 evidence under the §5 bands — with the three axes reported **independently**, so a j\*-silent-but-delivery-positive result is H2 CONFIRMED with (possibly) H1 SUPPORTED, never blended. P3 **cannot**: retroactively establish unrecorded historical firing except as a **conditional inference-to-history** flagged per §0; establish *why* any neuron fired as it did; establish readout expression, memory, retrieval, adaptation, or cognitive capability; prove the L4 cause (hypothesis support only, per the P2 discipline); or reopen FANC qualification — ARC-03B's terminal result and all historical failures remain immutable. The P1 discipline stands: observed learning-rule engagement is distinct from the four-seed calibration determination, which depended on an unverified replay-equivalence assumption; P3's replay equivalence is **tested per run** (§6), and that difference is part of the record.
 
 ## 10. Frozen invariants and boundaries
 
-Graph (pristine hash verified per run, plus pre/post-snapshot state-hash guards), K = 2.8853900817779268, learning rule, V_CLIP, guard, ARC parameters, stimulus regime, seed plan — unchanged. Run-007: no execution, hash check only, restricted I2 activation ACTIVE and unchanged. Substrate not modified; telemetry read-only (§7). Incident classes: **L0** launch failure (pre-build; re-launch affected runs only, failed attempt logged — P1 determination precedent, permanently recorded); **E1** integrity/state-hash mismatch → suspend; **E2** replay-equivalence failure → quarantine + one labeled re-run + persistent = stop; **E3** guard/LifecycleError → suspend; **E4** unexpected zeroing/clipping → preserve, report; **E5** drive ≥ D_act with silent readout → suspend, adjudicate; **inventory rule** all 8 runs complete with telemetry before analysis, missing = re-launch missing only with full disclosure, no completed measurement ever redone; **deviation rule** any deviation = incident, suspend, adjudicate, no silent corrections, no post-hoc reclassification. No FANC qualification attempt is made or implied.
+Graph (pristine hash verified per run, plus pre/post-snapshot state-hash guards), K = 2.8853900817779268, learning rule, V_CLIP, guard, ARC parameters, stimulus regime, seed plan — unchanged. Run-007: no execution, hash check only, restricted I2 activation ACTIVE and unchanged. Substrate not modified; telemetry read-only (§7). Incident classes: **L0** launch failure (pre-build; re-launch affected runs only, failed attempt logged — P1 determination precedent, permanently recorded); **E1** integrity/state-hash mismatch → suspend; **E2** replay-equivalence failure → quarantine + one labeled re-run + persistent = stop; **E3** guard/LifecycleError → suspend; **E4** unexpected zeroing/clipping → preserve, report; **E5** drive ≥ D_act with silent readout → suspend, adjudicate; **E6** structurally-unreachable decision-table cell observed (internal inconsistency) → suspend, adjudicate; **inventory rule** all 8 runs complete with telemetry before analysis, missing = re-launch missing only with full disclosure, no completed measurement ever redone; **deviation rule** any deviation = incident, suspend, adjudicate, no silent corrections, no post-hoc reclassification. No FANC qualification attempt is made or implied.

@@ -4,8 +4,9 @@
  "package": "ICARUS-ARC P3 rate-telemetry preregistration",
  "precedent": "P1 execution-integrity determination preserved permanently",
  "protocol_doc": "docs/ICARUS_ARC_P3_RATE_TELEMETRY_PREREG.md",
- "protocol_sha256": "4184e41398a39f6d0d9f0ea5b1a1ff12291b2d7674b8b8296b2e9ce17fabd802",
+ "protocol_sha256": "decea6d453b62caf17bcaf32fe775ff1c9be2a134b8f3db2600844d1559fb996",
  "revision_2": "reviewer requirements 1-8 resolved (historical/replay layering, per-seed H2 criteria, frozen D_act derivation, delta-r bands, quarantine rules, non-interference argument, stage definitions, layered evidence interpretation)",
+ "revision_3": "axis decoupling: H2 recruitment (j* only) / total delivery (all J) / H1 (delivery vs D_act) as independent axes; joint decision table + reachability; E6 class",
  "status": "PREPARATION ONLY - NOT EXECUTED",
- "supersedes": "512f30efecff722112439269b29fdbb28e92bcb9810a3dd129f27c4ebcb44d41"
+ "supersedes": "4184e41398a39f6d0d9f0ea5b1a1ff12291b2d7674b8b8296b2e9ce17fabd802"
 }

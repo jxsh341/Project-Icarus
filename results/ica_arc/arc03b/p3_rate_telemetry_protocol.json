@@ -1,5 +1,26 @@
 {
+ "E6_internal_inconsistency": "structurally-unreachable decision-table cell observed -> suspend, adjudicate",
  "activation_requirement": "readout drive-to-activation relation computed from FROZEN engine code constants (pure computation, no run); recorded in run manifest BEFORE any telemetry observation examined",
+ "axis1_h2_recruitment": {
+  "definition": "j* = 648518346496387157 firing status at P2 ONLY - no other intermediate contributes to this classification",
+  "h2_confirmed": "ALL 4 calibration runs j* SILENT (worst-case rule)",
+  "h2_mixed": "otherwise - heterogeneity itself a finding; per-seed reported in full, never pooled, no H2 adjudication claimed",
+  "h2_refuted": "ALL 4 calibration runs j* FIRED (worst-case rule)",
+  "per_seed": "j* FIRED (r_post(j*)>0) or SILENT (r_post(j*)=0)"
+ },
+ "axis2_total_delivery": {
+  "definition": "D_R = sum(w_jR(j)*r_post(j)) over ALL firing j in J (all three intermediates), independent of j*'s status",
+  "delivery_mixed": "otherwise - reported per-seed, never pooled",
+  "delivery_positive": "D_R > 0 in ALL 4 calibration runs",
+  "delivery_zero": "D_R = 0 in ALL 4 calibration runs (no J intermediate fired in any)",
+  "per_seed": "D_R > 0 (positive) or D_R = 0 (zero)"
+ },
+ "axis3_h1_drive_vs_requirement": {
+  "E5_anomaly": "D_R >= D_act in any admissible calibration run while readout 0 Hz -> suspend, adjudicate, no interpretation",
+  "definition": "delivered drive vs frozen activation requirement - assessed on Axis 2 ALONE, independent of H2 recruitment",
+  "h1_indeterminate": "DELIVERY-ZERO or DELIVERY-MIXED (insufficient admissible delivered-drive observations)",
+  "h1_supported": "DELIVERY-POSITIVE and D_R < D_act in ALL 4 calibration runs (readout 0 Hz comparator-guaranteed by replay equivalence)"
+ },
  "could_establish": [
   "whether j* and every watched intermediate fired during V3-failing conditions",
   "quantified D_R vs frozen activation requirement",
@@ -17,7 +38,7 @@
  ],
  "design": "smallest sufficient measurement: passive-telemetry replay of frozen ARC-03B Stage F, readout 648518346459825924 configuration ONLY, 8 runs, frozen Random(20261218) seeds and split assignment; identical build/regime/trials/probes; only addition = read-only per-neuron rates at 5 probe stages",
  "evidence_interpretation": {
-  "can_establish": "firing behavior under REPRODUCED ARC-03B conditions; D_R vs frozen activation requirement; H1-vs-H2 separation under S3/S4 rules; H3 evidence under S5 bands",
+  "can_establish": "firing behavior under REPRODUCED ARC-03B conditions; H2 recruitment classification (j* alone, Axis 1); total delivered-drive classification vs frozen activation requirement (Axes 2-3); H3 evidence (S5) - three axes reported INDEPENDENTLY: j*-silent-but-delivery-positive = H2 CONFIRMED with possibly H1 SUPPORTED, never blended",
   "cannot_establish": "retroactive historical firing EXCEPT as conditional inference-to-history (S0) requiring replay equivalence independently sufficient; why neurons fired as they did; readout expression, memory, retrieval, adaptation, cognition; proven L4 cause; FANC qualification (ARC-03B terminal, immutable)",
   "p1_discipline_preserved": "observed learning-rule engagement distinct from the four-seed calibration determination (unverified replay-equivalence assumption, permanently recorded); P3 replay equivalence is TESTED per run - that difference is part of the record"
  },
@@ -60,16 +81,6 @@
   "mechanism": "presynaptic spike of j injects g_R += w_jR(j) * w_syn, delayed 1.8ms; g decays tau_syn; u driven via exact coupled linear solution",
   "run007_sanity": "w=96.0 route: D>Lambda => r(12364)>53 Hz, consistent with observed 79-83 Hz MN9_L expression"
  },
- "h2_decision_criteria": {
-  "experimental_unit": "seed",
-  "h2_confirmed": "ALL 4 calibration runs j* SILENT AND D_R=0 via j* in all 4",
-  "h2_mixed": "everything else (3+1, 2+2): heterogeneity is itself a finding; per-seed reported in full, never pooled; no H1-vs-H2 adjudication claimed",
-  "h2_refuted": "ALL 4 calibration runs H2-REFUTED-class AND D_R>0 in all 4 (drive delivered, readout 0 Hz)",
-  "per_seed": "H2-REFUTED-class (j* FIRED at P2) vs H2-CONFIRMED-class (j* SILENT at P2), drive state recorded (D_R>0 vs =0)",
-  "precedent": "worst-case four-seed aggregation per P1 adjudication",
-  "rejected_rule": "informal 'fired anywhere in 8 runs' - explicitly rejected (fragmentation, concealment, split conflation)",
-  "validation_role": "independent replication; CANNOT upgrade or downgrade the calibration determination; disagreement disclosed; splits never pooled"
- },
  "h3_discrimination": {
   "engagement_basis": "REPLAYED-acquisition engagement (ARC-03B seeds); P1 records = different seed space, contextual only, never pooled",
   "intermediate": "otherwise; reported as such, never silently merged",
@@ -92,6 +103,51 @@
   "deviations": "any deviation = incident, suspend, adjudication required; no silent corrections",
   "inventory": "all 8 runs complete before analysis; missing = relaunch missing only with disclosure; no completed measurement redone"
  },
+ "joint_decision_table": [
+  {
+   "delivery": "POSITIVE",
+   "h1": "D_R < D_act all 4 -> SUPPORTED; >= any -> E5",
+   "h2": "REFUTED (4/4 FIRED)",
+   "reachability": "only reachable REFUTED cell (j* fired => D_R >= w_jR(j*)*r > 0)",
+   "reading": "j* fired; failure = delivered drive below activation requirement (weight deficit)"
+  },
+  {
+   "delivery": "ZERO or MIXED",
+   "h1": "-",
+   "h2": "REFUTED",
+   "reachability": "STRUCTURALLY UNREACHABLE",
+   "reading": "internal inconsistency -> E6 incident, suspend, adjudicate"
+  },
+  {
+   "delivery": "ZERO",
+   "h1": "INDETERMINATE (no delivered drive to compare)",
+   "h2": "CONFIRMED (4/4 SILENT)",
+   "reachability": "reachable",
+   "reading": "classic overlap bottleneck: no J intermediate fired anywhere"
+  },
+  {
+   "delivery": "POSITIVE",
+   "h1": "D_R < D_act all 4 -> SUPPORTED; >= any -> E5",
+   "h2": "CONFIRMED (4/4 SILENT)",
+   "reachability": "reachable",
+   "reading": "H2 confirmed AND positive-but-insufficient delivery - dual bottleneck (overlap + drive deficit); NOT mixed H2 evidence"
+  },
+  {
+   "delivery": "MIXED",
+   "h1": "INDETERMINATE (per-seed D_R reported)",
+   "h2": "CONFIRMED (4/4 SILENT)",
+   "reachability": "reachable",
+   "reading": "overlap confirmed; delivery heterogeneous"
+  },
+  {
+   "delivery": "any",
+   "h1": "classified independently: SUPPORTED iff POSITIVE all 4 AND D_R < D_act all 4; INDETERMINATE otherwise",
+   "h2": "MIXED",
+   "reachability": "reachable",
+   "reading": "recruitment unresolved (per-seed reported); delivery/H1 still informative"
+  }
+ ],
+ "logical_validity_demonstration": "only coupling between axes is one-directional and structural: j* in J and w_jR(j*)=10.57>0 => j* FIRED => D_R>0 in that run; hence (REFUTED,ZERO) and (REFUTED,MIXED) are arithmetically unreachable - if observed they falsify the measurement pipeline (E6 incident) rather than classify; every other cell reachable with determinate reading; a j*-silent-but-weaker-intermediates-fire result = H2 CONFIRMED with DELIVERY-POSITIVE (H1 possibly SUPPORTED) - never mixed H2 evidence; no threshold adjustable by any outcome",
  "non_endpoint_records": "per-neuron rates at W and R stages: context only, NO decision rule",
  "non_interference": {
   "data_source": "per-neuron rates exclusively from the Observation object step() already returns; nothing written to engine state, matrix, RNG, or scheduler",
@@ -122,6 +178,7 @@
  },
  "research_question": "was the strongest downstream intermediate j*=648518346496387157 (w_jR=10.57) firing during the ARC-03B V3-failing probes; separate H1 (drive weight deficit) from H2 (firing-subset overlap) with H3 evidence",
  "revision_2": "2026-12-12: historical-vs-replay distinction (S0); per-seed+across-seed H2 criteria with worst-case 4-seed rule (S3); fully specified drive-to-activation derivation with frozen LIF constants, analytic bounds, D_act scan procedure and H1 decision rule + E5 anomaly class (S4); frozen delta-r bands negligible<1.0Hz substantial>=5.0Hz vs RETRIEVAL_HZ=41.5 scale with worst-case H3 rule (S5); exact replay comparators + quarantine + labeled-rerun rules (S6); implementation-level non-interference argument with state-hash guards (S7); R/W as frozen stages, non-endpoint records (S8); layered evidence interpretation with conditional inference-to-history (S9)",
+ "revision_3": "2026-12-12: H2 recruitment DECOUPLED from total delivered drive - three independent axes (1: H2 recruitment = j* firing only; 2: total downstream delivery D_R over ALL firing J intermediates; 3: H1 = delivered drive vs frozen D_act, assessed on axis 2 alone); joint decision table with reachability analysis; E6 internal-inconsistency incident class for structurally unreachable cells; H1 assessable under H2 CONFIRMED (j* silent + weaker intermediates positive-but-insufficient = H2 CONFIRMED AND H1 SUPPORTED, never 'mixed H2')",
  "secondary_endpoints": [
   "r_pre/r_post for all j in W (P1/P2 stages only)",
   "D_R = sum(w_jR(j)*r_post(j)) over firing j in J, per run (weight-units x Hz)",
@@ -136,7 +193,8 @@
   "W wrong-cue GUSP0 probe",
   "R determinism repeat"
  ],
- "status": "REVISED PREREGISTRATION (reviewer requirements 1-8) - FROZEN - NOT EXECUTED (PREPARATION ONLY)",
+ "status": "REVISED PREREGISTRATION r3 (axis decoupling per reviewer) - FROZEN - NOT EXECUTED (PREPARATION ONLY)",
+ "validation_role": "independent replication of ALL axes; cannot upgrade or downgrade any calibration classification; per-seed results reported, disagreements disclosed; splits never pooled",
  "watched_set": {
   "J_source": "results/ica_arc/arc03/p2_pathway_budget/pathway_budgets.json",
   "W": "all 203 one-hop targets + both readouts + J={648518346496387157:10.57, 648518346491789423:2.0, 648518346494558834:2.0}"
