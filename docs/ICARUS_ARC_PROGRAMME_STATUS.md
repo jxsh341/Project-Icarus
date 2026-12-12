@@ -29,6 +29,10 @@
 | Boundary generalization (cues) | 72 runs, zero incidents. **Boundary is CUE-DEPENDENT:** GNG491 a\* = 0.4, GNG380 a\* > 0.6, GNG557 qualified (6–8 Hz baseline, no functional boundary). Weight-level residuals cue-uniform (0.580/0.336/0.195) | `d59fea4` |
 | Alternative readout validation | 48 runs, zero incidents. **MN9_R (16949) REJECTED at V3:** 0 Hz in every probe despite 2-hop structural paths; V6-amended disjoint calibration/validation split honoured; MN9_L remains sole validated readout | `3afa4d4`, `af561be` |
 | Substrate-generalization readiness | **run-006 REJECTED as second substrate:** same male-cns:v0.9 specimen, 58.6 % node overlap measured; S1–S5 acceptance gates preregistered; no independent substrate exists locally | `2baf9f1` |
+| ARC-02: independent substrate acquisition | **FANC v1816 acquired + CONDITIONALLY ADMITTED at infrastructure level:** provenance-based independence, measured 0/21,976 id overlap, structural audit executed; same-specimen candidates rejected | `777db60` |
+| ARC-03: adapter + structural qualification | **PASS:** additive `fly/fanc.py`, ≥1-synapse graph 1,721,933 edges 100 % mapped (connectivity denominator reconciled), K frozen 2.8853900817779268 | `777e732`, `cb59a91` |
+| ARC-03 functional | **TERMINATED — INCIDENT:** stability guard 4/4 calibration acquisitions; V2 bistable baseline (0–152 Hz without acquisition); both readouts rejected; execution stopped per stop conditions | `f9024c8` |
+| ARC-03B: stimulus-regime qualification | **Terminal:** grid-selected regime (100 Hz × 20) operationally resolved O1 + O2 (baseline silent, guard silent, all 16 runs) but **V3 FAIL — transmission without measurable readout expression** (1-hop spiking = transmission only; learning NOT demonstrated in FANC); V6 non-calibratable; both readouts rejected; functional-qualification gap documented | `d8733cd`, `e9a19cc` |
 
 ## Evidence position by dimension
 
@@ -39,7 +43,7 @@
 | Deprotected erasure | Retrieval abolished across all tested nonzero amounts |
 | Cue generalization | Demonstrated with qualifications (GNG557 separately qualified) |
 | Readout generalization | **Not established** (MN9_R rejected; no second candidate) |
-| Substrate generalization | **Not tested** (no independent substrate; S1–S5 gates defined) |
+| Substrate generalization | **Not tested** — FANC structurally qualified, functionally qualification-terminated (transmission without expression; learning not demonstrated); see ARC-02/03/03B ledger rows and `ICARUS_ARC_CROSS_SUBSTRATE_ASSESSMENT.md` |
 | General cognitive capability | Not demonstrated |
 
 ## Operational status
