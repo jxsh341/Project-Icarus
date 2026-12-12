@@ -1,4 +1,17 @@
 {
+ "activation_requirement_record": {
+  "E5_rule": "would_activate(composition) while actual readout silent in an admissible calibration run",
+  "binding_evaluation": "composition mean-conductance g_bar_R = sum_j w_jR(j)*w_syn*r_j*tau_s vs g_bar_act (dense-superposition criterion); would-activate iff g_bar_R >= g_bar_act; single-kick mode impossible on measured routes (max w_jR = 10.57 << 162)",
+  "d_act_dense_min_wr": 3200,
+  "g_bar_act_mV": 4.4,
+  "lambda_act_weight_hz": 3200.0,
+  "note": "scalar D_R vs lambda_act reported descriptively alongside; composition-exact g_bar comparison governs (handles multi-j superposition the scalar cannot)",
+  "recorded_at_git_head": "5f3c44287b4c65a4449ca9e6daf0e7774c79eaf6",
+  "recorded_before_telemetry": true,
+  "run007_sanity": "w=96 route requires r >= 3200/96 = 33.3 Hz for activation - consistent with observed 79-83 Hz MN9_L expression via w=96.0 edge",
+  "scan_artifact": "results/ica_arc/arc03/p3_engagement/activation_requirement_scan.json",
+  "single_kick_empirical_w_threshold": "between 128 (never activates r<200) and 162 (activates r>=10) - consistent with analytic 162"
+ },
  "execution_requires": "separate authorization naming this digest",
  "frozen_at": "2026-12-12",
  "package": "ICARUS-ARC P3 rate-telemetry preregistration",
