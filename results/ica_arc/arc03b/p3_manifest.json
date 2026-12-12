@@ -1,0 +1,9 @@
+{
+ "execution_requires": "separate authorization naming this digest",
+ "frozen_at": "2026-12-12",
+ "package": "ICARUS-ARC P3 rate-telemetry preregistration",
+ "precedent": "P1 execution-integrity determination preserved permanently",
+ "protocol_doc": "docs/ICARUS_ARC_P3_RATE_TELEMETRY_PREREG.md",
+ "protocol_sha256": "512f30efecff722112439269b29fdbb28e92bcb9810a3dd129f27c4ebcb44d41",
+ "status": "PREPARATION ONLY - NOT EXECUTED"
+}

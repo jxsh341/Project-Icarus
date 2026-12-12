@@ -1,0 +1,78 @@
+{
+ "activation_requirement": "readout drive-to-activation relation computed from FROZEN engine code constants (pure computation, no run); recorded in run manifest BEFORE any telemetry observation examined",
+ "could_establish": [
+  "whether j* and every watched intermediate fired during V3-failing conditions",
+  "quantified D_R vs frozen activation requirement",
+  "H1 vs H2 separation for measured routes",
+  "H3 evidence",
+  "replayed-acquisition engagement under ARC-03B seeds"
+ ],
+ "could_not_establish": [
+  "why any neuron did/did not fire",
+  "readout expression or activation-semantics claims",
+  "memory/retrieval/adaptation/cognition",
+  "proven L4 cause (hypothesis support only)",
+  "generalization beyond measured routes and frozen regime",
+  "any FANC qualification (ARC-03B terminal, immutable)"
+ ],
+ "design": "smallest sufficient measurement: passive-telemetry replay of frozen ARC-03B Stage F, readout 648518346459825924 configuration ONLY, 8 runs, frozen Random(20261218) seeds and split assignment; identical build/regime/trials/probes; only addition = read-only per-neuron rates at 5 probe stages",
+ "execution_authorized": false,
+ "frozen_invariants": {
+  "K": 2.8853900817779268,
+  "graph": "pristine hash verified per run",
+  "learning_rule": "engine defaults + V_CLIP + guard unchanged",
+  "regime": {
+   "rate": 100,
+   "size": 20
+  },
+  "run007": "no run-007 execution; hash check only; restricted I2 ACTIVE unchanged",
+  "seeds": "Random(20261218) frozen plan, 4+4 disjoint",
+  "telemetry": "read-only, no state mutation"
+ },
+ "incident_classes": {
+  "E1_integrity": "hash mismatch -> suspend everything",
+  "E2_replay_equivalence": "comparator mismatch -> quarantine, one re-run, persistent = stop",
+  "E3_guard": "LifecycleError -> suspend",
+  "E4_zeroing_clipping": "unexpected -> preserve, report",
+  "L0_launch_failure": "process dies before build completes (empty log, no JSON): infrastructure incident, NOT experimental; re-launch affected runs only, identical frozen inputs, failed attempt logged (pre-defined per P1 integrity determination precedent)",
+  "deviations": "any deviation = incident, suspend, adjudication required; no silent corrections",
+  "inventory": "all 8 runs complete before analysis; missing = relaunch missing only with disclosure; no completed measurement redone"
+ },
+ "package": "ICARUS-ARC P3 per-neuron-rate telemetry on FANC (H2 resolution)",
+ "primary_endpoint": "r_post(j*) across all 8 replayed runs (8 observations)",
+ "record_association": "per (split,run,seed) join to frozen ARC-03B Stage F JSON, P2 route table (w_ij pre/post, w_jR), P1 records (engagement context only, different seed space 20261219, NEVER pooled)",
+ "replay_equivalence": {
+  "comparators_per_run": [
+   "spontaneous_hz",
+   "pre_acq_readout_hz",
+   "post_acq_readout_hz",
+   "wrong_cue_hz",
+   "repeat_hz",
+   "post_acq_ref_firing count",
+   "ref_set_size=203",
+   "guard silent",
+   "determinism exact"
+  ],
+  "preserved_discipline": "distinction between observed learning-rule engagement and the four-seed calibration determination (which depended on unverified replay equivalence) is preserved permanently per adjudication",
+  "rule": "ANY mismatch -> run telemetry QUARANTINED (never associated with frozen records); one re-run permitted; persistent mismatch = incident, stop and adjudicate. Every replay has per-run frozen comparators - the replay-equivalence assumption is TESTED, not assumed (closes the gap the P1 calibration determination relied on)"
+ },
+ "research_question": "was the strongest downstream intermediate j*=648518346496387157 (w_jR=10.57) firing during the ARC-03B V3-failing probes; separate H1 (drive weight deficit) from H2 (firing-subset overlap) with H3 evidence",
+ "secondary_endpoints": [
+  "r_post/r_pre for all j in W",
+  "delivered drive D_R = sum(w_jR(j) * r_post(j)) over firing j in J, per readout per run",
+  "delta_r for engaged intermediates (H3)",
+  "replayed-acquisition engagement per eligible edge (free byproduct, ARC-03B seeds)"
+ ],
+ "stages_recorded": [
+  "S spontaneous",
+  "P1 pre-acq cue probe (per-neuron rates over W)",
+  "P2 post-acq cue probe (H2-critical)",
+  "W wrong-cue GUSP0 probe",
+  "R determinism repeat"
+ ],
+ "status": "FROZEN PREREGISTRATION - NOT EXECUTED (PREPARATION ONLY)",
+ "watched_set": {
+  "J_source": "results/ica_arc/arc03/p2_pathway_budget/pathway_budgets.json",
+  "W": "all 203 one-hop targets + both readouts + J={648518346496387157:10.57, 648518346491789423:2.0, 648518346494558834:2.0}"
+ }
+}
