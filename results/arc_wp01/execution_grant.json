@@ -1,8 +1,12 @@
 {
   "artifact": "WP01-C execution grant record (machine-readable)",
   "package": "ICARUS-ARC 2.0 / WP01-C deficit-triggered replayed acquisition (REVISED v4.1)",
-  "status": "RECORDED - PENDING REVIEWER VERIFICATION - EXECUTION WITHHELD",
-  "execution_may_commence_only_after": "reviewer verification of this grant against the bound combined digest, recorded in this thread",
+  "status": "VERIFIED - EXECUTION AUTHORIZED",
+  "verification_record": {
+    "structural_verification": "reviewer, in-thread: all checks PASS (grant exists at 50180d0; references protocol commit a7c8e7a; combined digest matches frozen manifest; md/json shas match manifest; ceiling matches preregistration; boundaries preserved; protocol artifacts unchanged by grant commit; execution not commenced)",
+    "cryptographic_verification": "agent, in-thread, deterministic SHA-256 at three levels, ALL MATCHING the recorded values: (1) local working files, (2) committed blobs at a7c8e7a via git show, (3) GitHub raw bytes at a7c8e7a via raw.githubusercontent.com — REPLAY_PREREGISTRATION.md = 4d07e29ef2317e9d62bc7fafa35c8d414a64f7ee64877870d4af17e392f84afc; replay_protocol.json = 24f98adb6358ec347f0143eaa4fcac59706c5da19374571672b6a794d307067e",
+    "reviewer_authorization_to_proceed": "If those match, the grant can be marked VERIFIED - EXECUTION AUTHORIZED, and the agent can proceed within the frozen ceiling. No protocol redesign or further scientific review is needed."
+  },
   "bound_protocol": {
     "combined_binding_digest": "887e843f2c3501412cb074d6c2beabb617fe18991f022838d30e490c6c57033c",
     "markdown_sha256": "4d07e29ef2317e9d62bc7fafa35c8d414a64f7ee64877870d4af17e392f84afc",
