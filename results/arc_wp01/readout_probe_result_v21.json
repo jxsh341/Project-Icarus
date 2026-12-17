@@ -1,0 +1,20 @@
+{
+ "lambda": 0.1,
+ "test_pearson_r": 0.9859335807055893,
+ "SSE": 16.1547,
+ "SST": 17.2,
+ "R2_from_SSE_SST": 0.0608,
+ "residual_variance_hz2": 1.0424,
+ "SSE_minus_n_times_var_note": "SSE includes the squared mean residual; var(resid, ddof=1) alone excludes it \u2014 both reported",
+ "signed_mean_bias_hz": 1.5482,
+ "MSE_hz2": 3.2309,
+ "MAE_hz": 1.5482,
+ "reading": "r = 0.986 (rank/structure correspondence); R2 from SSE/SST = 0.0608 (absolute-prediction quality, dominated by the signed offset 1.55 Hz against a 4.3 Hz2 test variance). Both are honest summaries of different things; neither is omitted.",
+ "descriptive_bootstrap_pearson_r_ci95": [
+  0.961,
+  1.0
+ ],
+ "bootstrap_interpretation": "DESCRIPTIVE ONLY: resampling the same 5 test observations quantifies uncertainty conditional on them; it creates no independent test seeds and does NOT establish generalisation. Defensible conclusion: strong preliminary correlation in a five-trial held-out sample; generalisation remains unestablished.",
+ "curve_narrative_v2": "broad increasing trend in median r across population sizes (5-neuron: 0.714, 10-neuron: 0.691, 25-neuron: 0.773, 50-neuron: 0.804, 100-neuron: 0.866, 200-neuron: 0.96, 408-neuron: 0.979), non-strictly-monotonic in point estimates (5->10 dip) with CI-overlapping middle range; the 408-neuron end (0.979 [0.977, 0.983]) and the 200-neuron end (0.960 [0.953, 0.973]) are the stable anchors",
+ "matched_random25_verdict": "no observed advantage for top-25 univariate selection in this comparison (top-25 r = 0.469 vs matched random-25 median 0.774, IQR [0.408, 0.915]); this is an observed non-advantage, not a proof of statistical equivalence"
+}

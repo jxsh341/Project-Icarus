@@ -1,7 +1,20 @@
 {
+ "binding_rule": "BOTH representations hashed and bound; the JSON is the controlling representation; if the two disagree the protocol is INVALID and must be re-frozen - no execution under either representation",
+ "causal_comparison_boundary": "P4 = historical baseline, descriptive comparison only",
+ "combined_binding_digest": "bc70bace0af66714b1355eb39b01655e152015b30e494bc27dc864b9de756af3",
+ "corrections_applied": [
+  "C1 scheduler: single frozen algorithm (largest deficit; round-robin only for ties; deficit+decision logged before each episode); design clarified: A1 loaded not replayed",
+  "C2 trace provenance: A2 trace inputs bound NOW (cue 14094, rates 200/200, 20 trials, seeds 0-19, 1000ms; source hashes); rep seed lists generated and frozen (Random(20261222))",
+  "C3 replay equivalence: pre-replay checkpoint = R1CK state at pristine hash; expected transition = A2's recorded 37-edge footprint identity; read-only check; consolidation-vs-failure distinguished by edge-identity hash",
+  "C4 dual binding: md_sha + json_sha + combined digest; disagreement = invalid, re-freeze required",
+  "C5 episode budget: <= 8 episodes/rep (A2 only), 8 reps, max 64 episodes = 1280 trials + <= 128 probes + 8 erasure stages"
+ ],
  "frozen": "2026-12-17",
- "package": "ARC-WP01-C replay preregistration",
+ "json_sha256": "6616ccd047686b04a8d511ca1b3e125cbea6db32e2b8d26524ebfd2e613923ff",
+ "markdown_sha256": "89f511e25c74d3958f26a2eb5d40d0cd5ef74becdd33a28146ba83eca6601b67",
+ "package": "ARC-WP01-C replay preregistration v2",
  "protocol_doc": "docs/arc_wp01/REPLAY_PREREGISTRATION.md",
  "protocol_sha256": "eb0b4db0fd2cc3e8cbbf9507827a2b7439f26bfa4494b53ac190fe83a9919cd4",
- "status": "FROZEN - NOT EXECUTED; execution requires separate authorization naming this digest"
+ "status": "FROZEN v2 - NOT EXECUTED; execution requires separate authorization naming the combined binding digest",
+ "supersedes": "eb0b4db0fd2cc3e8cbbf9507827a2b7439f26bfa4494b53ac190fe83a9919cd4 (v1, returned for narrow correction)"
 }

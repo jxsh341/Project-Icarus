@@ -1,44 +1,111 @@
 {
- "associations": {
-  "A1": "GNG521 (25-edge footprint, sha-pinned Phase6/P4)",
-  "A2": "GNG491 (37-edge footprint, sha d27905a1..., phase7b/P1)"
+ "a1_identity_frozen": {
+  "association": "GNG521",
+  "checkpoint": "results/phase2/taskB_r1/ckpt_l1_gng521_feed_0",
+  "episodes": "NONE (loaded, not replayed)",
+  "footprint": "25 edges, sha-pinned in Phase 6/P4 records"
+ },
+ "a2_trace_frozen": {
+  "association": "GNG491",
+  "cue_body_ids": [
+   14094
+  ],
+  "drive": "sugar",
+  "duration_ms_per_trial": 1000.0,
+  "original_outcome": "acquired; cue_alone_t20 [72,77] Hz; footprint 37 edges sha d27905a1... (pinned in results/phase7b/P1_VERDICT.json)",
+  "per_trial_seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19
+  ],
+  "r_cue_hz": 200.0,
+  "r_drive_hz": 200.0,
+  "source_evidence": {
+   "harness": "scripts/phase7b_harness.py @ 0b912b6",
+   "verdict": "results/phase7b/P1_VERDICT.json @ 0b912b6"
+  },
+  "trials_per_episode": 20
  },
  "axes": {
-  "A_acquisition": "per-association worst-case 4-seed: A1 >=3/4 AND A2 >=3/4 independently; reported separately, never pooled",
-  "B_erasure_after_replay": "rank-targeted decay tau=1 on A1 only: floors f_floor>=0.973, A1 cue-alone zero/innate-floor, A2 edges bit-unchanged (weight-hash), oracle FR unchanged; FAILURE = terminal NEGATIVE scientific result, not an incident",
-  "C_bit_identity": "non-active association footprint edges bit-identical between episodes; drift = E4 incident"
+  "A_acquisition": "A2 acquired (>=41.5 Hz) in >=3/4 calibration reps; A1 response reported descriptively (loaded, not acquired); never pooled",
+  "B_erasure_after_replay_BINDING": "rank-targeted decay tau=1 (L6b params) on A1's sha-pinned 25-edge footprint: f_floor >= 0.973, A1 cue-alone at innate/zeroed criterion, A2's 37 edges bit-unchanged (weight-hash), guard silent; FAILURE = terminal scientific NEGATIVE result (preserved), not an incident",
+  "C_bit_identity": "A1 footprint edges hash-identical between every episode; drift = E4 suspend"
  },
- "conditions": {
-  "baseline": "P4 frozen verdict (combined 8-trial, 1-2/4) - historical comparator, NOT re-run",
-  "treatment": "interleaved episodes; R3 deficit-triggered scheduling (larger deficit gets next episode); R1 registry gate (registered associations only; failed-outcome episodes never replayed as successful); <=8 episodes/association; 4 calibration + 4 validation reps; fresh seeds Random(20261222) disjoint recorded at execution"
- },
+ "causal_comparison_boundary": "P4's 1-2/4 is a HISTORICAL BASELINE, not a concurrently executed control; this study establishes whether the replay approach meets its own criteria; any superiority claim over P4's approach is DESCRIPTIVE, not causal - stated in every report",
  "could_establish": [
-  "interleaved replay achieves >=3/4 per association",
-  "erasure certification survives replay-consolidated weights",
-  "non-active memories bit-intact under replay scheduling"
+  "replay of a stored successful trace acquires A2 >=3/4 in A1's presence",
+  "certified erasure survives replay-consolidated weights",
+  "A1 bit-intact under replay scheduling"
  ],
  "could_not_establish": [
+  "causal superiority over P4 (descriptive only)",
   "anything about FANC (closed)",
-  "readout-panel claims",
-  "consolidation without re-presentation (B1, design-stage)",
+  "B1 claims (design-stage)",
   "production activation",
   "run-007 changes"
  ],
+ "design_clarification": "A1 is LOADED from results/phase2/taskB_r1/ckpt_l1_gng521_feed_0 (as P4 did) - NO acquisition episodes for A1; only A2's stored trace is replayed; scheduler therefore reduces to repeat-episode-until-bar-or-budget for the single acquiring association (general largest-deficit rule documented)",
+ "episode_budget_frozen": {
+  "episodes_per_association_per_rep": "A2: 8, A1: 0",
+  "episodes_per_rep_max": 8,
+  "max_episodes_total": 64,
+  "max_trials_total": 1280,
+  "plus_probes": "<= 128 probe steps + 8 erasure stages (<= 25 cycles each)",
+  "reps": 8
+ },
  "execution_authorized": false,
  "frozen_invariants": "engine eta=1e-4 V_CLIP w_max=766, guard 150k, erase machinery, readout MN9_L only, run-007 hash 384406e9 untouched, restricted I2 ACTIVE unchanged",
  "incident_classes": {
-  "E1": "substrate/footprint/hash mismatch -> suspend",
+  "E1": "integrity/hash mismatch -> suspend",
   "E3": "guard/LifecycleError -> suspend",
   "E4": "bit-identity drift -> suspend",
-  "E5_style": "replay-consolidated weights not floored by standard erasure = Axis-B NEGATIVE outcome (terminal, preserved), not an incident",
-  "E7": "replay-equivalence failure (first episode per association must reproduce recorded trace: footprint hash + readout band) -> quarantine + one labeled re-episode; persistent -> suspend/adjudicate",
-  "L0": "pre-build launch failure; re-run missing runs only, identical frozen inputs, failed attempt logged; incomplete attempt != completed measurement",
+  "E7": "replay-equivalence failure -> quarantine + one labeled re-episode; persistent -> suspend/adjudicate",
+  "L0": "pre-build launch failure; re-launch missing runs only, identical frozen inputs, failed attempt logged; incomplete attempt != completed measurement",
   "deviations": "any deviation = incident, suspend, adjudicate; no silent corrections",
-  "inventory": "complete inventory before analysis; missing = re-execute missing only with disclosure; never redone completed measurements"
+  "inventory": "complete inventory before analysis; missing = re-execute missing only with disclosure; no completed measurement ever redone"
  },
- "package": "ICARUS-ARC 2.0 / WP01-C interleaved deficit-triggered replay",
- "replay_definition": "offline re-execution of stored acquisition traces {association_id, cue_members, rate, duration_ms, per-trial seeds}; engine/rule/guard/erase machinery unchanged",
- "research_question": "does interleaved deficit-triggered registry-gated replay of stored acquisition traces achieve multi-memory acquisition >=3/4 per association while preserving certified erasure, where P4 combined acquisition achieved 1-2/4",
- "status": "FROZEN PREREGISTRATION - NOT EXECUTED (PROTOCOL DEVELOPMENT ONLY)",
- "stopping_and_analysis": "calibration determines verdict; validation replicates (cannot upgrade/downgrade); splits never pooled; stop on E1/E3/E4, persistent E7, or budget completion; MIXED stays MIXED (non-aggregating); report every rep, actual schedules, floors, oracle FRs, bit-identity hashes"
+ "package": "ICARUS-ARC 2.0 / WP01-C interleaved deficit-triggered replay (REVISED v2)",
+ "rep_seeds_frozen": {
+  "calibration": [
+   5508092,
+   5503108,
+   5501491,
+   5508478
+  ],
+  "validation": [
+   5503522,
+   5507822,
+   5508938,
+   5502491
+  ]
+ },
+ "replay_equivalence_gate": {
+  "check_is_read_only": "footprint hash + probes: Observation-only rates, state-hash guards before/after, no RNG consumption - the check does NOT change state",
+  "comparator": "(a) modified-edge-set hash == recorded footprint hash (EXACT); (b) post-episode cue-alone response >= 41.5 Hz (acquisition); response VALUE reported descriptively (A1 presence may legitimately shift it; the 72-77 Hz original was pristine-substrate)",
+  "distinction": "legitimate consolidation = expected footprint match; replay-equivalence failure = unexpected edge set - they cannot be confused because the comparator is the recorded edge identity",
+  "expected_transition": "Hebbian updates (eta=1e-4, V_CLIP) ONLY within A2's cue->1-hop eligible set; post-episode modified-edge set relative to R1CK must equal A2's recorded 37-edge footprint identity (sha256 of sorted edge list = d27905a1...)",
+  "on_failure": "quarantine episode set + ONE re-episode under a new label (failed attempt permanently logged); persistent -> E7 suspend + adjudicate",
+  "pre_replay_checkpoint": "study substrate loaded from R1CK, verified at run-007 pristine hash 384406e9 + R1CK state identity, before episode 1 of EVERY repetition"
+ },
+ "research_question": "does replaying A2's (GNG491) stored acquisition trace acquire A2 reliably (>=3/4) in A1's (GNG521, loaded from frozen R1CK) presence while preserving certified erasure of A1, where P4's combined 8-trial acquisition succeeded in only 1-2/4",
+ "scheduler_frozen": "before each episode: deficit = max(0, 41.5 - latest cue-alone response); selection = association with the LARGEST current deficit; round-robin ONLY breaks ties; deficit and selection decision LOGGED before every episode; no alternation constraint",
+ "status": "FROZEN PREREGISTRATION v2 - NOT EXECUTED (PROTOCOL DEVELOPMENT ONLY)",
+ "stopping_and_analysis": "calibration determines verdict; validation replicates (cannot upgrade/downgrade); MIXED stays MIXED (non-aggregating); stop on E1/E3/E4, persistent E7, budget exhaustion, or completion; report every rep's schedule as executed (deficits + selections logged), all responses, floors, bit-identity hashes"
 }
