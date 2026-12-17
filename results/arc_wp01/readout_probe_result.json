@@ -1,0 +1,127 @@
+{
+ "task": "predict MN9_L (10331) per-trial rate from NON-readout population (408 neurons)",
+ "data": {
+  "source": "benchmarks_v2\\sugar_recruitment\\trials.jsonl",
+  "sha256": "bc048d1a6c3e823ea2afe7115eb21c4404abedf084d47fdfac51432be8ad0196",
+  "manifest_sha256": "4cd65e510dcde1ac9c15df72330ef7925b199f28613f1238e2d604e33219ff09",
+  "trials": 30,
+  "neurons": 480,
+  "train_seeds": "1000-1024 (25 trials)",
+  "test_seeds": "1025-1029 (5 trials, disjoint)",
+  "record_type": "frozen pre-learning baseline benchmarks (FLY-BASE-001-era)"
+ },
+ "mn9l_train_range_hz": [
+  80.0,
+  85.0
+ ],
+ "mn9l_test_range_hz": [
+  79.0,
+  84.0
+ ],
+ "ridge_lambda": 0.1,
+ "test_r2": 0.06077283338434125,
+ "test_pearson_r": 0.9859335807055893,
+ "test_mae_hz": 1.5482327434891432,
+ "shuffled_control_r2_mean": -0.35609311559295853,
+ "shuffled_control_r2_p95": 0.10075239756971478,
+ "shuffled_control_pearson_r_median": 0.1385659568992885,
+ "shuffled_control_pearson_r_p95": 0.9213864674667599,
+ "test_r_beats_shuffled_95pct": true,
+ "metric_note": "Pearson r is the primary metric (target range 79-85 Hz makes R2 noise-dominated on 5 test trials); R2 reported for completeness",
+ "population_size_curve_r": {
+  "5": {
+   "pearson_r_median": 0.407,
+   "iqr": [
+    -0.257,
+    0.874
+   ]
+  },
+  "10": {
+   "pearson_r_median": 0.796,
+   "iqr": [
+    0.459,
+    0.892
+   ]
+  },
+  "25": {
+   "pearson_r_median": 0.79,
+   "iqr": [
+    0.223,
+    0.872
+   ]
+  },
+  "50": {
+   "pearson_r_median": 0.84,
+   "iqr": [
+    0.654,
+    0.906
+   ]
+  },
+  "100": {
+   "pearson_r_median": 0.906,
+   "iqr": [
+    0.834,
+    0.941
+   ]
+  },
+  "200": {
+   "pearson_r_median": 0.944,
+   "iqr": [
+    0.908,
+    0.975
+   ]
+  },
+  "408": {
+   "pearson_r_median": 0.986,
+   "iqr": [
+    0.974,
+    0.988
+   ]
+  }
+ },
+ "top10_neurons_by_train_corr": [
+  {
+   "body_id": "10643",
+   "r": 0.588
+  },
+  {
+   "body_id": "12955",
+   "r": 0.571
+  },
+  {
+   "body_id": "16222",
+   "r": -0.571
+  },
+  {
+   "body_id": "11935",
+   "r": 0.526
+  },
+  {
+   "body_id": "556023",
+   "r": 0.48
+  },
+  {
+   "body_id": "11450",
+   "r": 0.476
+  },
+  {
+   "body_id": "10032",
+   "r": 0.469
+  },
+  {
+   "body_id": "800174",
+   "r": -0.464
+  },
+  {
+   "body_id": "57803",
+   "r": 0.462
+  },
+  {
+   "body_id": "11386",
+   "r": 0.462
+  }
+ ],
+ "n_neurons_train_r_gt_0.5": 4,
+ "n_neurons_train_r_gt_0.3": 80,
+ "top25_by_train_corr_test_r": 0.4689735939578393
+}
