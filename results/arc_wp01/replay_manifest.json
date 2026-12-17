@@ -1,21 +1,23 @@
 {
  "binding_rule": "the combined binding digest is the SOLE current protocol identity; BOTH representations hashed and bound; the JSON is the controlling representation; if the two disagree the protocol is INVALID and must be re-frozen - no execution under either representation",
- "combined_binding_digest": "c36e5cad87989e94b360c99bdc61e6b15b57dc39874574917454221bf3fa2661",
- "corrections_applied": [
-  "C1: A2 trace provenance corrected - actual phase7b seeds (t=1..20, train_base 2401583 -> 2401584..2401603; v2's 0-19 was wrong); rep-seed usage bound exactly (probe-seed base only; training trials use trace's own seeds); sugar drive bound by 17 bodyIds + source sha 1131c0a5...",
-  "C2: replay equivalence bound to the R1CK-relative P4b B-added evidence (37 edges, d27905a1..., overlap_a_b=0, reps r0/r1/r3); R1CK checkpoint identity explicitly bound (directory digest f93cfd24...)",
-  "C3: complete workload ceiling - 1280 trials + 128 episode probes + 192 erasure probes (P4b pattern: 24/stage x 8) = 320 probes + 8 analytic erasure stages",
-  "C4: legacy v1 protocol_sha256 field REMOVED from manifest; combined binding digest is the sole current identity; rep-seed storage location documented (protocol JSON 'rep_seeds_frozen')"
+ "clarification_applied": [
+  "item 1 determinism: established from recorded evidence (V5 identical-seed probes bit-identical; 12/12 retention weight-hash checks; P3 fast==full bit-identity); no new execution",
+  "item 3 selected: repeated instantiation - independent per-rep training seeds (REP_SEED + 10000*e + t), episodes sequential cumulative, P1 trace = schedule provenance only (not executed)",
+  "trajectory-equivalence gate redesigned: structural comparator (eligible-set confinement + A1-overlap = 0 + bar); exact-hash comparator withdrawn to descriptive reporting vs the P4b family",
+  "Axis A endpoint qualified: independent-replication acquisition rate, descriptively comparable to P4; erasure/bit-identity axes now stronger tests",
+  "everything else preserved: R1CK digest, sugar binding, v3 rep seeds, probe formulas, workload ceiling (1280 + 320 + 8), incident classes, causal boundary"
  ],
+ "combined_binding_digest": "b5935b028dd88c0a523e677bbd6ce47bd8b01b8f38715957ccc3bd734e54fe59",
  "frozen": "2026-12-17",
- "json_sha256": "85b7c460aa2533866d0de9bf43854f8bcf72edcf762b5c08b1f02ca5eaa74e6b",
- "markdown_sha256": "5d9d24697333c810403b23a3751010b4193429b6d2081aff8ac9bd029d72e269",
- "package": "ARC-WP01-C replay preregistration v3",
+ "json_sha256": "fec420291f3a4c7869f89c6e393e227927131eb6d4a9235fc1e7c93a8cae79ed",
+ "markdown_sha256": "cf3331ebba3b93399f2621c71ac3930e66c7ac4fad9a57e175a5c8f423ced657",
+ "package": "ARC-WP01-C replay preregistration v4",
  "protocol_doc": "docs/arc_wp01/REPLAY_PREREGISTRATION.md",
- "rep_seeds_location": "results/arc_wp01/replay_protocol.json key 'rep_seeds_frozen' (NOT in this manifest)",
- "status": "FROZEN v3 - NOT EXECUTED; execution requires separate authorization naming the combined binding digest",
+ "rep_seeds_location": "results/arc_wp01/replay_protocol.json key 'rep_seeds_frozen' (v3 values unchanged)",
+ "status": "FROZEN v4 - NOT EXECUTED; execution requires separate authorization naming the combined binding digest",
  "supersedes": [
-  "eb0b4db0fd2cc3e8cbbf9507827a2b7439f26bfa4494b53ac190fe83a9919cd4 (v1, returned for narrow correction)",
-  "bc70bace0af66714b1355eb39b01655e152015b30e494bc27dc864b9de756af3 (v2, returned for 4 final corrections; v2 legacy protocol_sha256 field REMOVED from this manifest - v1/v2 digests recorded here as superseded history only)"
+  "eb0b4db0fd2cc3e8cbbf9507827a2b7439f26bfa4494b53ac190fe83a9919cd4 (v1)",
+  "bc70bace0af66714b1355eb39b01655e152015b30e494bc27dc864b9de756af3 (v2)",
+  "c36e5cad87989e94b360c99bdc61e6b15b57dc39874574917454221bf3fa2661 (v3; superseded by the determinism/repeated-instantiation clarification - v3's identical-seed reps would have been reproducibility checks, not replication)"
  ]
 }
