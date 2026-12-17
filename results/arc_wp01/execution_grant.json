@@ -1,0 +1,53 @@
+{
+  "artifact": "WP01-C execution grant record (machine-readable)",
+  "package": "ICARUS-ARC 2.0 / WP01-C deficit-triggered replayed acquisition (REVISED v4.1)",
+  "status": "RECORDED - PENDING REVIEWER VERIFICATION - EXECUTION WITHHELD",
+  "execution_may_commence_only_after": "reviewer verification of this grant against the bound combined digest, recorded in this thread",
+  "bound_protocol": {
+    "combined_binding_digest": "887e843f2c3501412cb074d6c2beabb617fe18991f022838d30e490c6c57033c",
+    "markdown_sha256": "4d07e29ef2317e9d62bc7fafa35c8d414a64f7ee64877870d4af17e392f84afc",
+    "json_sha256": "24f98adb6358ec347f0143eaa4fcac59706c5da19374571672b6a794d307067e",
+    "protocol_commit": "a7c8e7a68d87d58df7ef64f13eb54fe309bf6fba",
+    "repository": "jxsh341/Project-Icarus",
+    "branch": "arc-wp01-readout-consolidation",
+    "protocol_doc": "docs/arc_wp01/REPLAY_PREREGISTRATION.md",
+    "protocol_json": "results/arc_wp01/replay_protocol.json",
+    "protocol_manifest": "results/arc_wp01/replay_manifest.json"
+  },
+  "source_decision_verbatim": {
+    "decision": "Decision: APPROVED for execution of the frozen WP01-C v4.1 workload, bound exclusively to: 887e843f2c3501412cb074d6c2beabb617fe18991f022838d30e490c6c57033c",
+    "scope_as_stated": [
+      "8 episodes x 8 repetitions = 64 episodes / 1,280 acquisition trials",
+      "320 probe steps",
+      "8 analytic erasure stages"
+    ],
+    "boundaries_as_stated": [
+      "no run-007 or restricted-I2 changes",
+      "no FANC work",
+      "no production activation",
+      "no work beyond the frozen protocol"
+    ],
+    "reviewer_caveat_verbatim": "Important distinction: your authorization decision is clear, but I have not created or committed a machine-readable execution grant. The workload must remain unexecuted until the formal authority workflow records and verifies a grant bound to that exact digest. I won't represent the grant as issued when it hasn't been."
+  },
+  "authorized_scope_frozen": {
+    "episodes_max": 64,
+    "acquisition_trials_max": 1280,
+    "probe_steps_max": 320,
+    "erasure_stages_max": 8,
+    "erasure_decay": "analytic, sim-independent (rank-targeted, tau=1, 25 cycles/stage) - consumes no trials",
+    "nothing_beyond_executable": true
+  },
+  "binding_boundaries": [
+    "execution confined to the frozen v4.1 protocol (combined digest above); any deviation = incident, suspend, adjudicate",
+    "run-007 pristine hash 384406e9 untouched; restricted I2 activation ACTIVE and unchanged",
+    "no FANC work (programme closed)",
+    "no production activation",
+    "no workload beyond the frozen ceiling (64 episodes / 1,280 trials / 320 probes / 8 erasure stages)",
+    "incident rules L0/E1/E3/E4/E7 and the inventory-completion clause as preregistered",
+    "erasure-axis failure = terminal scientific NEGATIVE result, preserved, not an incident",
+    "causal-comparison boundary: P4 = historical baseline; superiority claims descriptive only"
+  ],
+  "agent_representation": "This record was created by the agent to record the reviewer's approval decision verbatim and bind it to the protocol digest. The grant is NOT verified and execution has NOT commenced; the agent will not represent execution as authorized until the reviewer verifies this grant in-thread.",
+  "created": "2026-12-17",
+  "grant_sha256_note": "this file's own sha256 is workflow metadata, not a protocol identity; the protocol identity remains the combined binding digest above"
+}
