@@ -1,6 +1,6 @@
 # ICARUS-ARC 2.0 / WP01-C — Deficit-Triggered Replayed Acquisition Preregistration (REVISED v4 — FROZEN — NOT EXECUTED, PROTOCOL DEVELOPMENT ONLY)
 
-**Research question (amended per the final design clarification):** does **repeated instantiation of A2's (GNG491) acquisition protocol** — same frozen stimulus schedule, fresh stochastic realisations — acquire A2 reliably (≥ 3/4) in A1's (GNG521, loaded from frozen R1CK) presence, **while preserving certified erasure** of A1, where Phase 7 P4's combined 8-trial acquisition succeeded in only 1–2/4?
+**Research question (amended per the final design clarification):** does **repeated instantiation of A2's (GNG491) acquisition protocol** — same frozen stimulus schedule, a fresh stochastic realisation per repetition — acquire A2 reliably (**≥ 3/4 of independent repetitions** reaching ≥ 41.5 Hz within the episode budget) in A1's (GNG521, loaded from frozen R1CK) presence, **while preserving certified erasure** of A1, where Phase 7 P4's combined 8-trial acquisition succeeded in only 1–2/4?
 
 **Design clarification (binding):** the eight repetitions are **repeated instantiations of the acquisition protocol, NOT literal replay of the identical stochastic trace**. With a deterministic engine, identical start + identical training seeds would make every rep the same trajectory; this protocol therefore freezes an **independent training-seed sequence per repetition** (§2b). The stored P1 trace supplies the frozen stimulus schedule and the acquisition-provenance anchors — it is not re-executed seed-for-seed.
 
@@ -32,11 +32,11 @@ For repetition k with seed REP_SEED_k, episode e ∈ 1…8, trial t ∈ 1…20:
 **training seed = REP_SEED_k + 10,000·e + t** (max offset 80,020 < the 200,000 rep spacing — collision-free with the probe formulas below).
 
 - The eight REP_SEED values are the **v3-frozen values, unchanged**: calibration [7071562, 8849758, 5795656, 5381767], validation [7288192, 7696537, 6611624, 8545242] (`Random(20261222)`, range 5–9 M, pairwise distance > 200,000; frozen in `results/arc_wp01/replay_protocol.json` key `rep_seeds_frozen`).
-- **Episodes are sequential cumulative attempts within a repetition:** episode e starts from the weight state left by episode e−1 (no rollback); each attempt draws fresh seeds, so attempts are independent instantiations of the same frozen protocol.
+- **Episodes are fresh-seed, sequential cumulative attempts within a repetition:** episode e starts from the weight state left by episode e−1 (no rollback) and draws fresh seeds — an attempt **on an evolving substrate**, not itself an independent instantiation. **The independent unit is the repetition:** each repetition begins independently from the frozen R1CK checkpoint and is one independent instantiation of the acquisition protocol.
 - **Probe seeds (unchanged):** episode probes `REP_SEED + 100·e + s` (aloneB × 2); erasure probes `REP_SEED + 100,000 + 100·c + 10·p + s` (c ∈ {5,15,25}, p ∈ 0…3, s ∈ {0,1}).
 - The P1 original seed sequence (2401584–2401603) is **not executed** in this study; it remains bound as schedule provenance (§2).
 
-**Scheduler (unchanged):** largest current deficit wins; round-robin only breaks ties; deficit + selection logged before every episode; reduces to *repeat the episode until the bar is met or the budget is exhausted* for the single acquiring association. With fresh per-episode seeds the deficit trigger now does real work: a shortfall triggers a genuinely new instantiation.
+**Scheduler (unchanged):** largest current deficit wins; round-robin only breaks ties; deficit + selection logged before every episode; reduces to *repeat the episode until the bar is met or the budget is exhausted* for the single acquiring association. With fresh per-episode seeds the deficit trigger now does real work: a shortfall triggers a fresh-seed cumulative attempt within the same repetition.
 
 ## 3. Trajectory-equivalence gate (redesigned for the fresh-seed regime)
 
@@ -53,7 +53,7 @@ The v3 exact-hash comparator (`== d27905a1…`) was valid only for literal repla
 
 ## 5. Endpoints (v4 qualification of Axis A)
 
-- **Axis A — acquisition (revised):** A2 acquired (≥ 41.5 Hz) in **≥ 3/4 calibration repetitions — an independent-replication acquisition rate across fresh instantiations**, explicitly comparable (descriptively) to P4's 1–2/4 across its 4 independent reps. Validation = 4 further independent fresh instantiations; replicates without upgrade/downgrade. Never pooled.
+- **Axis A — acquisition (revised; denominator explicit):** a **repetition is successful if A2 reaches ≥ 41.5 Hz within its permitted episode budget (≤ 8 episodes)**. The calibration acquisition rate = (number of successful independent repetitions) / 4; **≥ 3/4 is the calibration verdict criterion** — explicitly comparable (descriptively) to P4's 1–2/4 across its 4 independent reps. **Validation uses the same per-repetition success definition** over its own four independent repetitions and remains separate from calibration (replicates without upgrade/downgrade). Never pooled.
 - **Axis B — erasure-after-replay (binding, unchanged):** rank-targeted decay (τ = 1, L6b parameters) on A1's sha-pinned 25-edge footprint: f_floor ≥ 0.973, A1 cue-alone at its innate/zeroed criterion, **A2's modified edges bit-unchanged** (weight-hash), guard silent. **Erasure failure = terminal scientific NEGATIVE result (preserved), not an incident.** Under fresh-seed consolidation this now tests erasure against weights laid down by *different* stochastic realisations — a stronger test than literal replay would provide.
 - **Axis C — bit-identity (unchanged, stronger):** A1's footprint edges hash-identical between every episode, across genuinely different acquisition trajectories; drift = E4 suspend.
 

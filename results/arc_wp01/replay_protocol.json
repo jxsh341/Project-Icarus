@@ -98,13 +98,13 @@
   "trials_per_episode": 20
  },
  "axes": {
-  "A_acquisition_v4": "A2 acquired (>=41.5 Hz) in >=3/4 calibration repetitions = an independent-replication acquisition rate across fresh instantiations, descriptively comparable to P4's 1-2/4 across its 4 independent reps; validation = 4 further independent fresh instantiations, replicates without upgrade/downgrade; never pooled",
+  "A_acquisition_v4_DENOMINATOR_EXPLICIT": "a repetition is SUCCESSFUL if A2 reaches >=41.5 Hz within its permitted episode budget (<=8 episodes); the calibration acquisition rate = (number of successful independent repetitions) / 4; >=3/4 is the calibration verdict criterion - descriptively comparable to P4's 1-2/4 across its 4 independent reps; VALIDATION uses the same per-repetition success definition over its own four independent repetitions and remains separate from calibration (replicates without upgrade/downgrade); never pooled",
   "B_erasure_after_replay_BINDING": "rank-targeted decay tau=1 on A1's sha-pinned 25-edge footprint: f_floor >= 0.973, A1 cue-alone at innate/zeroed criterion, A2's modified edges bit-unchanged (weight-hash), guard silent; FAILURE = terminal scientific NEGATIVE result (preserved), not an incident; under fresh-seed consolidation this tests erasure against weights from DIFFERENT stochastic realisations - stronger than literal replay",
   "C_bit_identity": "A1 footprint edges hash-identical between every episode, across genuinely different acquisition trajectories; drift = E4 suspend"
  },
  "causal_comparison_boundary": "P4's 1-2/4 is a HISTORICAL BASELINE, not a concurrently executed control; any superiority claim is DESCRIPTIVE, not causal - stated in every report",
  "could_establish": [
-  "repeated instantiation acquires A2 >=3/4 in A1's presence",
+  "repeated instantiation (per repetition) acquires A2 in >=3/4 of independent repetitions (each reaching the bar within its episode budget)",
   "certified erasure survives weights consolidated across independent realisations",
   "A1 bit-intact under replayed-acquisition scheduling"
  ],
@@ -116,7 +116,7 @@
   "run-007 changes",
   "literal-replay reproducibility of the P1 trace (out of scope, possible future add-on)"
  ],
- "design_clarification_BINDING": "the eight repetitions are REPEATED INSTANTIATIONS of the acquisition protocol, NOT literal replay of the identical stochastic trace; independent training-seed sequence per repetition (determinism would otherwise make all reps identical trajectories); the stored P1 trace supplies the frozen stimulus schedule and provenance anchors only",
+ "design_clarification_BINDING": "the eight repetitions are REPEATED INSTANTIATIONS of the acquisition protocol, NOT literal replay of the identical stochastic trace; independent training-seed sequence per repetition (determinism would otherwise make all reps identical trajectories); THE INDEPENDENT UNIT IS THE REPETITION - each repetition begins independently from the frozen R1CK checkpoint and is one independent instantiation; episodes within a repetition are fresh-seed, sequential cumulative attempts on an evolving substrate, not themselves independent instantiations; the stored P1 trace supplies the frozen stimulus schedule and provenance anchors only",
  "determinism_basis_recorded": [
   "V5 determinism verified: identical-seed probes bit-identical (docs/ICARUS_ARC02_READOUT_QUALIFICATION.md)",
   "12/12 retention blocks bit-identical end-acq -> end-retention by weight-hash (results/phase2 Task B R1)",
@@ -136,7 +136,7 @@
  },
  "option_selected": "item 3 (repeated instantiation); item 2 (literal trace replay as reproducibility check) recorded as possible future descriptive add-on, out of scope",
  "package": "ICARUS-ARC 2.0 / WP01-C deficit-triggered replayed acquisition (REVISED v4)",
- "per_rep_training_seeds_BINDING": "training seed = REP_SEED + 10000*e + t (episode e in 1..8, trial t in 1..20; max offset 80,020 < 200,000 rep spacing - collision-free); episodes are SEQUENTIAL CUMULATIVE attempts within a rep (episode e starts from the state left by e-1, no rollback); each attempt draws fresh seeds = independent instantiation",
+ "per_rep_training_seeds_BINDING": "training seed = REP_SEED + 10000*e + t (episode e in 1..8, trial t in 1..20; max offset 80,020 < 200,000 rep spacing - collision-free); episodes are fresh-seed SEQUENTIAL CUMULATIVE attempts within a repetition (episode e starts from the state left by e-1, no rollback) - attempts run on an evolving substrate and are NOT themselves independent instantiations; the REPETITION is the independent instantiation",
  "r1ck_identity": {
   "digest_recipe": "sha256 over 'relative_path:file_sha256' for all 30 files sorted by relative path",
   "directory_digest": "f93cfd24d6254fa8b3e2d19ab8227321a3642f4d41e17c05b08199d6ffa042dd",
@@ -162,8 +162,8 @@
    8545242
   ]
  },
- "research_question": "does repeated instantiation of A2's (GNG491) acquisition protocol - same frozen stimulus schedule, fresh stochastic realisations - acquire A2 reliably (>=3/4) in A1's (GNG521, loaded from frozen R1CK) presence while preserving certified erasure of A1, where P4's combined 8-trial acquisition succeeded in only 1-2/4",
- "scheduler_frozen": "before each episode: deficit = max(0, 41.5 - latest aloneB response); selection = largest current deficit, round-robin only breaks ties, deficit + selection logged before every episode; reduces to repeat-until-bar-or-budget for the single acquiring association; fresh per-episode seeds make the deficit trigger a genuinely new instantiation",
+ "research_question": "does repeated instantiation of A2's (GNG491) acquisition protocol - same frozen stimulus schedule, a fresh stochastic realisation per repetition - acquire A2 reliably (>=3/4 of independent repetitions reaching >=41.5 Hz within the episode budget) in A1's (GNG521, loaded from frozen R1CK) presence while preserving certified erasure of A1, where P4's combined 8-trial acquisition succeeded in only 1-2/4",
+ "scheduler_frozen": "before each episode: deficit = max(0, 41.5 - latest aloneB response); selection = largest current deficit, round-robin only breaks ties, deficit + selection logged before every episode; reduces to repeat-until-bar-or-budget for the single acquiring association; fresh per-episode seeds make the deficit trigger a fresh-seed cumulative attempt within the same repetition",
  "status": "FROZEN PREREGISTRATION v4 - NOT EXECUTED (PROTOCOL DEVELOPMENT ONLY)",
  "stopping_and_analysis": "calibration determines verdict; validation replicates (cannot upgrade/downgrade); MIXED stays MIXED (non-aggregating); stop on E1/E3/E4, persistent E7, budget exhaustion, or completion; report every rep's schedule as executed (deficits + selections logged), all responses, observed edge-identity hashes vs the P4b family, floors, bit-identity hashes",
  "trajectory_equivalence_gate": {
