@@ -1,56 +1,90 @@
 {
- "a1_identity_frozen": {
+ "a1_identity": {
   "association": "GNG521",
-  "checkpoint": "results/phase2/taskB_r1/ckpt_l1_gng521_feed_0",
   "episodes": "NONE (loaded, not replayed)",
-  "footprint": "25 edges, sha-pinned in Phase 6/P4 records"
+  "footprint_25_edges_sha256": "43313db60de5c3faad5ed932a5c0fe31649a21628fbfbf7444a230acdf9f2589"
  },
  "a2_trace_frozen": {
   "association": "GNG491",
+  "canonical_trace": "phase7b GNG491 rep-r0 acquisition episode (launcher_manifest.json; footprint sha == rep-r1's, rep-invariant identity)",
   "cue_body_ids": [
    14094
   ],
-  "drive": "sugar",
   "duration_ms_per_trial": 1000.0,
-  "original_outcome": "acquired; cue_alone_t20 [72,77] Hz; footprint 37 edges sha d27905a1... (pinned in results/phase7b/P1_VERDICT.json)",
-  "per_trial_seeds": [
-   0,
-   1,
-   2,
-   3,
-   4,
-   5,
-   6,
-   7,
-   8,
-   9,
-   10,
-   11,
-   12,
-   13,
-   14,
-   15,
-   16,
-   17,
-   18,
-   19
-  ],
+  "original_outcome": "acquired; cue_alone_t20 [72,77] Hz; footprint 37 edges sha d27905a168750fc47ce37b78f184e633fa2c655e3bcfa0d94b8a296e32515878",
+  "original_probe_bases": {
+   "r0": 2413298,
+   "r1": 2409127
+  },
+  "r1_seeds_note": "2402895-2402914 (corroborating; not replayed)",
   "r_cue_hz": 200.0,
   "r_drive_hz": 200.0,
   "source_evidence": {
-   "harness": "scripts/phase7b_harness.py @ 0b912b6",
-   "verdict": "results/phase7b/P1_VERDICT.json @ 0b912b6"
+   "harness": "scripts/phase7b_harness.py @ 0b912b6 (t=1..20, seed=TRAIN_SEED_BASE+t)",
+   "launcher": "scripts/phase7b_launcher.py @ 0b912b6",
+   "records": [
+    "results/phase7b/launcher_manifest.json",
+    "results/phase7b/P1_VERDICT.json"
+   ]
   },
+  "sugar_drive_body_ids": [
+   163597,
+   183084,
+   187492,
+   209155,
+   557646,
+   213650853,
+   72059,
+   92440,
+   101087,
+   120303,
+   140015,
+   142827,
+   202888,
+   215556,
+   516217,
+   942168,
+   957530
+  ],
+  "sugar_source": {
+   "file": "data/processed/neuprint_snapshots/wp6c_grn_seeds.json",
+   "key": "sugar_R",
+   "sha256": "1131c0a5813c4da1b9f3a4db1f19ec7bdc267a7aaa4275bed527adeaaac79620"
+  },
+  "train_base_r0": 2401583,
+  "train_base_r1": 2402894,
+  "training_seeds_t1_t20": [
+   2401584,
+   2401585,
+   2401586,
+   2401587,
+   2401588,
+   2401589,
+   2401590,
+   2401591,
+   2401592,
+   2401593,
+   2401594,
+   2401595,
+   2401596,
+   2401597,
+   2401598,
+   2401599,
+   2401600,
+   2401601,
+   2401602,
+   2401603
+  ],
   "trials_per_episode": 20
  },
  "axes": {
   "A_acquisition": "A2 acquired (>=41.5 Hz) in >=3/4 calibration reps; A1 response reported descriptively (loaded, not acquired); never pooled",
-  "B_erasure_after_replay_BINDING": "rank-targeted decay tau=1 (L6b params) on A1's sha-pinned 25-edge footprint: f_floor >= 0.973, A1 cue-alone at innate/zeroed criterion, A2's 37 edges bit-unchanged (weight-hash), guard silent; FAILURE = terminal scientific NEGATIVE result (preserved), not an incident",
+  "B_erasure_after_replay_BINDING": "rank-targeted decay tau=1 on A1's sha-pinned 25-edge footprint: f_floor >= 0.973, A1 cue-alone at innate/zeroed criterion, A2's 37 edges bit-unchanged (weight-hash), guard silent; FAILURE = terminal scientific NEGATIVE result (preserved), not an incident",
   "C_bit_identity": "A1 footprint edges hash-identical between every episode; drift = E4 suspend"
  },
- "causal_comparison_boundary": "P4's 1-2/4 is a HISTORICAL BASELINE, not a concurrently executed control; this study establishes whether the replay approach meets its own criteria; any superiority claim over P4's approach is DESCRIPTIVE, not causal - stated in every report",
+ "causal_comparison_boundary": "P4's 1-2/4 is a HISTORICAL BASELINE, not a concurrently executed control; any superiority claim is DESCRIPTIVE, not causal - stated in every report",
  "could_establish": [
-  "replay of a stored successful trace acquires A2 >=3/4 in A1's presence",
+  "replay of the stored successful trace acquires A2 >=3/4 in A1's presence",
   "certified erasure survives replay-consolidated weights",
   "A1 bit-intact under replay scheduling"
  ],
@@ -61,15 +95,7 @@
   "production activation",
   "run-007 changes"
  ],
- "design_clarification": "A1 is LOADED from results/phase2/taskB_r1/ckpt_l1_gng521_feed_0 (as P4 did) - NO acquisition episodes for A1; only A2's stored trace is replayed; scheduler therefore reduces to repeat-episode-until-bar-or-budget for the single acquiring association (general largest-deficit rule documented)",
- "episode_budget_frozen": {
-  "episodes_per_association_per_rep": "A2: 8, A1: 0",
-  "episodes_per_rep_max": 8,
-  "max_episodes_total": 64,
-  "max_trials_total": 1280,
-  "plus_probes": "<= 128 probe steps + 8 erasure stages (<= 25 cycles each)",
-  "reps": 8
- },
+ "design": "A1 LOADED from frozen R1CK (no acquisition episodes for A1); only A2's stored trace is replayed; scheduler = largest current deficit wins, round-robin only breaks ties, deficit+selection logged before every episode (reduces to repeat-until-bar-or-budget for the single acquiring association)",
  "execution_authorized": false,
  "frozen_invariants": "engine eta=1e-4 V_CLIP w_max=766, guard 150k, erase machinery, readout MN9_L only, run-007 hash 384406e9 untouched, restricted I2 ACTIVE unchanged",
  "incident_classes": {
@@ -81,31 +107,49 @@
   "deviations": "any deviation = incident, suspend, adjudicate; no silent corrections",
   "inventory": "complete inventory before analysis; missing = re-execute missing only with disclosure; no completed measurement ever redone"
  },
- "package": "ICARUS-ARC 2.0 / WP01-C interleaved deficit-triggered replay (REVISED v2)",
+ "package": "ICARUS-ARC 2.0 / WP01-C interleaved deficit-triggered replay (REVISED v3)",
+ "r1ck_identity": {
+  "digest_recipe": "sha256 over 'relative_path:file_sha256' for all 30 files sorted by relative path (history.jsonl, run_state.json, weights_trial_0001-0030.npz)",
+  "directory_digest": "f93cfd24d6254fa8b3e2d19ab8227321a3642f4d41e17c05b08199d6ffa042dd",
+  "path": "results/phase2/taskB_r1/ckpt_l1_gng521_feed_0",
+  "verified_before": "episode 1 of EVERY repetition"
+ },
+ "rep_seed_usage": {
+  "episode_probes": "seeds REP_SEED + 100*e + s, e=1..8, s in {0,1}, ptype aloneB",
+  "erasure_probes": "seeds REP_SEED + 100000 + 100c + 10p + s, c in {5,15,25}, p in 0..3, s in {0,1}",
+  "generation": "random.Random(20261222), range 5,000,000-9,000,000, pairwise distance > 200,000 (v2 list superseded)",
+  "role": "rep seed = probe-seed base ONLY; episode training trials use the trace's own frozen seeds 2401584-2401603 (never the rep seed)"
+ },
  "rep_seeds_frozen": {
   "calibration": [
-   5508092,
-   5503108,
-   5501491,
-   5508478
+   7071562,
+   8849758,
+   5795656,
+   5381767
   ],
   "validation": [
-   5503522,
-   5507822,
-   5508938,
-   5502491
+   7288192,
+   7696537,
+   6611624,
+   8545242
   ]
  },
  "replay_equivalence_gate": {
-  "check_is_read_only": "footprint hash + probes: Observation-only rates, state-hash guards before/after, no RNG consumption - the check does NOT change state",
-  "comparator": "(a) modified-edge-set hash == recorded footprint hash (EXACT); (b) post-episode cue-alone response >= 41.5 Hz (acquisition); response VALUE reported descriptively (A1 presence may legitimately shift it; the 72-77 Hz original was pristine-substrate)",
-  "distinction": "legitimate consolidation = expected footprint match; replay-equivalence failure = unexpected edge set - they cannot be confused because the comparator is the recorded edge identity",
-  "expected_transition": "Hebbian updates (eta=1e-4, V_CLIP) ONLY within A2's cue->1-hop eligible set; post-episode modified-edge set relative to R1CK must equal A2's recorded 37-edge footprint identity (sha256 of sorted edge list = d27905a1...)",
+  "check_is_read_only": "edge-set hash + probes: Observation-only rates, state-hash guards, no RNG consumption",
+  "comparator": "(a) modified-edge-set hash == d27905a1...5878 (exact); (b) post-episode aloneB response >= 41.5 Hz; response VALUE reported descriptively",
+  "expected_transition": "Hebbian updates (eta=1e-4, V_CLIP) only within A2's cue->1-hop eligible set; post-episode modified-edge set relative to R1CK must equal d27905a1...5878 (37 edges, exact hash)",
   "on_failure": "quarantine episode set + ONE re-episode under a new label (failed attempt permanently logged); persistent -> E7 suspend + adjudicate",
-  "pre_replay_checkpoint": "study substrate loaded from R1CK, verified at run-007 pristine hash 384406e9 + R1CK state identity, before episode 1 of EVERY repetition"
+  "pre_replay_checkpoint": "R1CK loaded and verified by directory digest f93cfd24...042dd before episode 1 of every repetition; starting matrix = checkpoint final weights",
+  "r1ck_relative_comparator_bound": "P4b B-added footprint evidence (results/phase7p4b/rep_r{0,1,3}/footprints.json): A2 acquired on the R1CK-loaded substrate added 37 edges relative to R1CK with sha256 d27905a1...5878 - IDENTICAL to the P1 pristine-relative identity, overlap_a_b = 0; P4b rep-r2 (38 edges, f86003df...) is the documented outlier and NOT the comparator"
  },
  "research_question": "does replaying A2's (GNG491) stored acquisition trace acquire A2 reliably (>=3/4) in A1's (GNG521, loaded from frozen R1CK) presence while preserving certified erasure of A1, where P4's combined 8-trial acquisition succeeded in only 1-2/4",
- "scheduler_frozen": "before each episode: deficit = max(0, 41.5 - latest cue-alone response); selection = association with the LARGEST current deficit; round-robin ONLY breaks ties; deficit and selection decision LOGGED before every episode; no alternation constraint",
- "status": "FROZEN PREREGISTRATION v2 - NOT EXECUTED (PROTOCOL DEVELOPMENT ONLY)",
- "stopping_and_analysis": "calibration determines verdict; validation replicates (cannot upgrade/downgrade); MIXED stays MIXED (non-aggregating); stop on E1/E3/E4, persistent E7, budget exhaustion, or completion; report every rep's schedule as executed (deficits + selections logged), all responses, floors, bit-identity hashes"
+ "status": "FROZEN PREREGISTRATION v3 - NOT EXECUTED (PROTOCOL DEVELOPMENT ONLY)",
+ "stopping_and_analysis": "calibration determines verdict; validation replicates (cannot upgrade/downgrade); MIXED stays MIXED (non-aggregating); stop on E1/E3/E4, persistent E7, budget exhaustion, or completion; report every rep's schedule as executed (deficits + selections logged), all responses, floors, bit-identity hashes",
+ "workload_ceiling_frozen": {
+  "TOTAL": "1280 trials + 320 probe steps + 8 analytic erasure stages - nothing beyond is executable",
+  "episode_probes": "aloneB x 2 seeds per episode = 128 probe steps (deficit + acquisition + equivalence comparator (b); no extra probes)",
+  "episodes": "<= 8 per rep x 8 reps = 64 episodes = 1280 acquisition trials (20 trials each)",
+  "erasure_decay": "rank-targeted multiplicative decay tau=1, 25 cycles/stage, analytic sim-independent (P3/P4b-validated); no trials consumed",
+  "erasure_probes": "P4b pattern bound exactly: cycles {5,15,25} x ptypes {aloneA,aloneB,cosA,cosB} x 2 seeds = 24/stage = 192 across 8 stages"
+ }
 }

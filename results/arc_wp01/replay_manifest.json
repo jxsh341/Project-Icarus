@@ -1,20 +1,21 @@
 {
- "binding_rule": "BOTH representations hashed and bound; the JSON is the controlling representation; if the two disagree the protocol is INVALID and must be re-frozen - no execution under either representation",
- "causal_comparison_boundary": "P4 = historical baseline, descriptive comparison only",
- "combined_binding_digest": "bc70bace0af66714b1355eb39b01655e152015b30e494bc27dc864b9de756af3",
+ "binding_rule": "the combined binding digest is the SOLE current protocol identity; BOTH representations hashed and bound; the JSON is the controlling representation; if the two disagree the protocol is INVALID and must be re-frozen - no execution under either representation",
+ "combined_binding_digest": "c36e5cad87989e94b360c99bdc61e6b15b57dc39874574917454221bf3fa2661",
  "corrections_applied": [
-  "C1 scheduler: single frozen algorithm (largest deficit; round-robin only for ties; deficit+decision logged before each episode); design clarified: A1 loaded not replayed",
-  "C2 trace provenance: A2 trace inputs bound NOW (cue 14094, rates 200/200, 20 trials, seeds 0-19, 1000ms; source hashes); rep seed lists generated and frozen (Random(20261222))",
-  "C3 replay equivalence: pre-replay checkpoint = R1CK state at pristine hash; expected transition = A2's recorded 37-edge footprint identity; read-only check; consolidation-vs-failure distinguished by edge-identity hash",
-  "C4 dual binding: md_sha + json_sha + combined digest; disagreement = invalid, re-freeze required",
-  "C5 episode budget: <= 8 episodes/rep (A2 only), 8 reps, max 64 episodes = 1280 trials + <= 128 probes + 8 erasure stages"
+  "C1: A2 trace provenance corrected - actual phase7b seeds (t=1..20, train_base 2401583 -> 2401584..2401603; v2's 0-19 was wrong); rep-seed usage bound exactly (probe-seed base only; training trials use trace's own seeds); sugar drive bound by 17 bodyIds + source sha 1131c0a5...",
+  "C2: replay equivalence bound to the R1CK-relative P4b B-added evidence (37 edges, d27905a1..., overlap_a_b=0, reps r0/r1/r3); R1CK checkpoint identity explicitly bound (directory digest f93cfd24...)",
+  "C3: complete workload ceiling - 1280 trials + 128 episode probes + 192 erasure probes (P4b pattern: 24/stage x 8) = 320 probes + 8 analytic erasure stages",
+  "C4: legacy v1 protocol_sha256 field REMOVED from manifest; combined binding digest is the sole current identity; rep-seed storage location documented (protocol JSON 'rep_seeds_frozen')"
  ],
  "frozen": "2026-12-17",
- "json_sha256": "6616ccd047686b04a8d511ca1b3e125cbea6db32e2b8d26524ebfd2e613923ff",
- "markdown_sha256": "89f511e25c74d3958f26a2eb5d40d0cd5ef74becdd33a28146ba83eca6601b67",
- "package": "ARC-WP01-C replay preregistration v2",
+ "json_sha256": "85b7c460aa2533866d0de9bf43854f8bcf72edcf762b5c08b1f02ca5eaa74e6b",
+ "markdown_sha256": "5d9d24697333c810403b23a3751010b4193429b6d2081aff8ac9bd029d72e269",
+ "package": "ARC-WP01-C replay preregistration v3",
  "protocol_doc": "docs/arc_wp01/REPLAY_PREREGISTRATION.md",
- "protocol_sha256": "eb0b4db0fd2cc3e8cbbf9507827a2b7439f26bfa4494b53ac190fe83a9919cd4",
- "status": "FROZEN v2 - NOT EXECUTED; execution requires separate authorization naming the combined binding digest",
- "supersedes": "eb0b4db0fd2cc3e8cbbf9507827a2b7439f26bfa4494b53ac190fe83a9919cd4 (v1, returned for narrow correction)"
+ "rep_seeds_location": "results/arc_wp01/replay_protocol.json key 'rep_seeds_frozen' (NOT in this manifest)",
+ "status": "FROZEN v3 - NOT EXECUTED; execution requires separate authorization naming the combined binding digest",
+ "supersedes": [
+  "eb0b4db0fd2cc3e8cbbf9507827a2b7439f26bfa4494b53ac190fe83a9919cd4 (v1, returned for narrow correction)",
+  "bc70bace0af66714b1355eb39b01655e152015b30e494bc27dc864b9de756af3 (v2, returned for 4 final corrections; v2 legacy protocol_sha256 field REMOVED from this manifest - v1/v2 digests recorded here as superseded history only)"
+ ]
 }
