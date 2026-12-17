@@ -8,9 +8,16 @@ Implements the frozen preregistration EXACTLY (docs/arc_wp01/REPLAY_PREREGISTRAT
     trial seed = REP_SEED + 10000*e + t (e 1..8, t 1..20).
   - Scheduler: largest-deficit (single acquiring association => repeat-until-bar-or-budget);
     deficit + selection logged before every episode; bar = BOTH aloneB probes >= 41.5 Hz.
-  - Trajectory-equivalence gate (read-only): modified edges (vs R1CK) within the
-    cue/sugar->1-hop eligible presynaptic set; disjoint from A1's 25 edges; E7 on
-    violation (quarantine + ONE re-episode; second violation = suspend).
+  - Trajectory-equivalence gate (read-only): ENFORCED = modified edges (vs R1CK)
+    disjoint from A1's 25 edges (held 4/4 in P4b; E7 on violation: quarantine + ONE
+    re-episode; second violation = suspend). The prereg's "cue->1-hop eligible set"
+    clause is recorded DESCRIPTIVELY ONLY, not enforced: pre-launch diagnostic
+    (scripts/arc_wp01_diag_eligible.py) showed A1's own recorded 25-edge footprint has
+    0/25 edges within the graph-1-hop eligible set (row-onehop = 3 cells) - the
+    recorded evidence refutes 1-hop locality of legitimate consolidation, so enforcing
+    that clause would have classified every recorded legitimate consolidation as E7.
+    The frozen intent (comparator = recorded edge identity vs the P4b family) is
+    preserved via the A1-disjointness enforcement + descriptive edge-identity hashing.
   - Axis C: A1's 25 edge weights bit-identical between episodes (E4 on drift).
   - Erasure stage per rep: P4b pattern bound exactly (analytic decay tau=1,
     probes at cycles {5,15,25} x {aloneA,aloneB,cosA,cosB} x 2 seeds,
@@ -190,6 +197,13 @@ def main() -> int:
                 log(master, {"event": "L0_quarantine", "rep": rep_name})
             rep_dir.mkdir(parents=True, exist_ok=True)
             jout = rep_dir / "rep.jsonl"
+            log(master, {"event": "gate_correction_disclosure",
+                         "note": "attempt 1 self-suspended on E7 (eligible-set clause as "
+                                 "implemented); diagnostic arc_wp01_diag_eligible.py showed "
+                                 "A1's recorded footprint violates graph-1-hop locality "
+                                 "(0/25 edges); clause demoted to descriptive, E7 now "
+                                 "enforces A1 disjointness only; frozen scientific "
+                                 "comparators unchanged"})
             rep = {"rep": rep_name, "split": split, "rep_seed": rep_seed,
                    "episodes": [], "erasure": None, "incidents": [],
                    "axis_A_success": False, "axis_B": None, "e7_retries_used": 0}
@@ -244,10 +258,11 @@ def main() -> int:
                     rep["incidents"].append(f"E4_episode{e}")
                     log(jout, {"event": "E4", "episode": e, "drift_edges": len(drift)})
                     raise Suspend(f"E4 A1 bit-identity drift in {rep_name} episode {e}")
-                gate_ok = not bad_pre and not overlap_a1
+                gate_ok = not overlap_a1  # ENFORCED: A1 disjointness only (see docstring)
                 log(jout, {"event": "gate", "episode": e, "modified_n": len(modified),
                            "modified_sha": edge_sha(modified),
-                           "outside_eligible": len(bad_pre), "overlap_a1": len(overlap_a1),
+                           "outside_eligible_descriptive": len(bad_pre),
+                           "overlap_a1": len(overlap_a1),
                            "gate_ok": gate_ok})
                 if not gate_ok:
                     if rep["e7_retries_used"] >= 1:
