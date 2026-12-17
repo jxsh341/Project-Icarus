@@ -1,0 +1,7 @@
+{
+ "frozen": "2026-12-17",
+ "package": "ARC-WP01-C replay preregistration",
+ "protocol_doc": "docs/arc_wp01/REPLAY_PREREGISTRATION.md",
+ "protocol_sha256": "eb0b4db0fd2cc3e8cbbf9507827a2b7439f26bfa4494b53ac190fe83a9919cd4",
+ "status": "FROZEN - NOT EXECUTED; execution requires separate authorization naming this digest"
+}

@@ -41,6 +41,24 @@
 
 From the probe's correlation structure (train r > 0.3, n = 80): candidates to screen first include 10643, 12955, 11935, 556023, 11450, 10032, 57803, 11386 (positive) and 16222, 800174 (negative correlates — sign matters for any output pathway). All are within the GRN-seeded depth-2 closure. **Screening them against the V1–V6 gates requires new preregistered acquired-state recordings** — proposed, not run.
 
+## 4b. Correction pass (2026-12-17, reviewer items 1–4; v1 numbers preserved above, not overwritten)
+
+Full corrected output: `results/arc_wp01/readout_probe_result_v2.json` (script `scripts/arc_wp01_readout_probe_v2.py`).
+
+1. **r vs R² resolved (not contradictory):** test target variance is only 4.3 Hz²; residual variance 1.04 Hz². High r (0.986) with low R² (0.061) means correct ordering with a ~1.55 Hz scale/offset mismatch against a ~3.5–4.3 Hz spread. Test bootstrap: **r CI95 [0.961, 1.0] is robust; R² CI95 [−9.1, 0.53] is not estimable at n = 5.** R² is therefore reported as unstable at this sample size, r as the primary metric — with the rank-correspondence/absolute-prediction distinction stated explicitly.
+2. **Feature-selection comparison corrected:** v1 compared top-25 (r = 0.469) against random-**200** (0.944) — different subset sizes. Matched **random-25** (30 draws): median r = **0.774**, IQR [0.408, 0.915]. **Top-25 univariate selection shows no advantage over matched random selection** (0.469 is inside the random IQR). The v1 "≪" claim is withdrawn; the substantive conclusion survives in corrected form — univariate selection adds nothing over random subsets of the same size, and both are dominated by larger populations.
+3. **Population-size curve corrected:** v1's "monotone" description is withdrawn. Corrected medians (v2 draw stream, bootstrap CI95): 5: 0.714 [0.66, 0.80] · 10: 0.691 [0.50, 0.81] · 25: 0.773 [0.58, 0.84] · 50: 0.804 [0.74, 0.85] · 100: 0.866 [0.84, 0.91] · 200: 0.960 [0.95, 0.97] · 408: 0.979 [0.98, 0.98]. Point estimates are **non-strictly-monotonic** (5→10 dip) with CI-overlapping middle range; the robust statement is a broad increasing trend toward the full population. (v1/v2 medians differ slightly — same estimator, different random draw streams; both within each other's CIs.)
+4. **Uncertainty estimates added:** bootstrap-over-test-trials CIs for r and R² (above) plus bootstrap CIs per curve point. The 5-trial test set remains the binding limitation: **the result is preliminary until more test seeds exist.**
+5. **Contemporaneous-decoding boundary:** unchanged and reaffirmed — same-trial population activity predicting the same-trial readout output establishes information availability only (the reviewer's three-level distinction is recorded in `WP01_REVIEW_RECORD.md`).
+
+## 4c. Manifest identity reconciliation (reviewer item 4 — diagnosis only, frozen manifest NOT modified)
+
+**Anomaly (verified):** `benchmarks_v2/sugar_recruitment/manifest.json` records `"benchmark": "stimulus_response"` with 17 stimulated neurons — inconsistent with the dataset it describes.
+
+**Diagnosis (source-level):** generator label bug in `scripts/wp8_benchmarks_v2.py` **line 141** — the sugar_recruitment block passes the benchmark name string `"benchmark_stimulus_response"` (copy-pasted from the stimulus_response block directly above it) into `run_benchmark_checkpointed`; `save_benchmark` then writes `result.benchmark` into the manifest. Everything else in that block is correct and distinct: the **sugar closure** (`matrix7`/`nodes7`, not the stimulus_response subgraph), **17 sugar-GRN stimuli** (`sugar_ids`, not the 2-neuron SEED_IDS), and behavior in the documented 79–85 Hz MN9_L band.
+
+**Verdict:** the **trials data is confirmed genuine sugar-recruitment**; the manifest's benchmark label is invalid (cosmetic, generator-side). **The frozen manifest is deliberately left unmodified** (provenance preservation); the generator line is flagged for correction in any future benchmark regeneration. The four manifest files are distinct by hash — only the label field is wrong.
+
 ## 5. Proposed full readout-panel protocol (outline; requires separate preregistration + authorization)
 
 1. **Recordings:** acquire-state population snapshots (all neurons' per-trial rates) during/after standard GNG521 acquisition on ≥ 8 frozen seeds — same harness as Phase 5/7, with per-neuron telemetry added passively (P3's non-interference recipe: Observation-only rates, state-hash guards, no RNG consumption).

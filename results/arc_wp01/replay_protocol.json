@@ -1,0 +1,44 @@
+{
+ "associations": {
+  "A1": "GNG521 (25-edge footprint, sha-pinned Phase6/P4)",
+  "A2": "GNG491 (37-edge footprint, sha d27905a1..., phase7b/P1)"
+ },
+ "axes": {
+  "A_acquisition": "per-association worst-case 4-seed: A1 >=3/4 AND A2 >=3/4 independently; reported separately, never pooled",
+  "B_erasure_after_replay": "rank-targeted decay tau=1 on A1 only: floors f_floor>=0.973, A1 cue-alone zero/innate-floor, A2 edges bit-unchanged (weight-hash), oracle FR unchanged; FAILURE = terminal NEGATIVE scientific result, not an incident",
+  "C_bit_identity": "non-active association footprint edges bit-identical between episodes; drift = E4 incident"
+ },
+ "conditions": {
+  "baseline": "P4 frozen verdict (combined 8-trial, 1-2/4) - historical comparator, NOT re-run",
+  "treatment": "interleaved episodes; R3 deficit-triggered scheduling (larger deficit gets next episode); R1 registry gate (registered associations only; failed-outcome episodes never replayed as successful); <=8 episodes/association; 4 calibration + 4 validation reps; fresh seeds Random(20261222) disjoint recorded at execution"
+ },
+ "could_establish": [
+  "interleaved replay achieves >=3/4 per association",
+  "erasure certification survives replay-consolidated weights",
+  "non-active memories bit-intact under replay scheduling"
+ ],
+ "could_not_establish": [
+  "anything about FANC (closed)",
+  "readout-panel claims",
+  "consolidation without re-presentation (B1, design-stage)",
+  "production activation",
+  "run-007 changes"
+ ],
+ "execution_authorized": false,
+ "frozen_invariants": "engine eta=1e-4 V_CLIP w_max=766, guard 150k, erase machinery, readout MN9_L only, run-007 hash 384406e9 untouched, restricted I2 ACTIVE unchanged",
+ "incident_classes": {
+  "E1": "substrate/footprint/hash mismatch -> suspend",
+  "E3": "guard/LifecycleError -> suspend",
+  "E4": "bit-identity drift -> suspend",
+  "E5_style": "replay-consolidated weights not floored by standard erasure = Axis-B NEGATIVE outcome (terminal, preserved), not an incident",
+  "E7": "replay-equivalence failure (first episode per association must reproduce recorded trace: footprint hash + readout band) -> quarantine + one labeled re-episode; persistent -> suspend/adjudicate",
+  "L0": "pre-build launch failure; re-run missing runs only, identical frozen inputs, failed attempt logged; incomplete attempt != completed measurement",
+  "deviations": "any deviation = incident, suspend, adjudicate; no silent corrections",
+  "inventory": "complete inventory before analysis; missing = re-execute missing only with disclosure; never redone completed measurements"
+ },
+ "package": "ICARUS-ARC 2.0 / WP01-C interleaved deficit-triggered replay",
+ "replay_definition": "offline re-execution of stored acquisition traces {association_id, cue_members, rate, duration_ms, per-trial seeds}; engine/rule/guard/erase machinery unchanged",
+ "research_question": "does interleaved deficit-triggered registry-gated replay of stored acquisition traces achieve multi-memory acquisition >=3/4 per association while preserving certified erasure, where P4 combined acquisition achieved 1-2/4",
+ "status": "FROZEN PREREGISTRATION - NOT EXECUTED (PROTOCOL DEVELOPMENT ONLY)",
+ "stopping_and_analysis": "calibration determines verdict; validation replicates (cannot upgrade/downgrade); splits never pooled; stop on E1/E3/E4, persistent E7, or budget completion; MIXED stays MIXED (non-aggregating); report every rep, actual schedules, floors, oracle FRs, bit-identity hashes"
+}
