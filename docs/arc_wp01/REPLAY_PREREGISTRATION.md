@@ -1,4 +1,4 @@
-# ICARUS-ARC 2.0 / WP01-C — Deficit-Triggered Replayed Acquisition Preregistration (REVISED v4 — FROZEN — NOT EXECUTED, PROTOCOL DEVELOPMENT ONLY)
+# ICARUS-ARC 2.0 / WP01-C — Deficit-Triggered Replayed Acquisition Preregistration (REVISED v4.1 — FROZEN — NOT EXECUTED, PROTOCOL DEVELOPMENT ONLY)
 
 **Research question (amended per the final design clarification):** does **repeated instantiation of A2's (GNG491) acquisition protocol** — same frozen stimulus schedule, a fresh stochastic realisation per repetition — acquire A2 reliably (**≥ 3/4 of independent repetitions** reaching ≥ 41.5 Hz within the episode budget) in A1's (GNG521, loaded from frozen R1CK) presence, **while preserving certified erasure** of A1, where Phase 7 P4's combined 8-trial acquisition succeeded in only 1–2/4?
 
@@ -51,7 +51,7 @@ The v3 exact-hash comparator (`== d27905a1…`) was valid only for literal repla
 
 ≤ 8 episodes/rep × 8 reps = **64 episodes = 1,280 trials** (20 each) + **128 episode probes** (aloneB × 2 per episode — also the acquisition and equivalence measurements; no extra probes) + **192 erasure probes** (P4b pattern bound exactly: cycles {5,15,25} × ptypes {aloneA, aloneB, cosA, cosB} × 2 seeds = 24/stage) + **8 analytic erasure stages** (τ = 1, 25 cycles, sim-independent — no trials consumed). **Total: 1,280 trials + 320 probe steps + 8 erasure stages.** Nothing beyond is executable.
 
-## 5. Endpoints (v4 qualification of Axis A)
+## 5. Endpoints (v4.1 qualification of Axis A)
 
 - **Axis A — acquisition (revised; denominator explicit):** a **repetition is successful if A2 reaches ≥ 41.5 Hz within its permitted episode budget (≤ 8 episodes)**. The calibration acquisition rate = (number of successful independent repetitions) / 4; **≥ 3/4 is the calibration verdict criterion** — explicitly comparable (descriptively) to P4's 1–2/4 across its 4 independent reps. **Validation uses the same per-repetition success definition** over its own four independent repetitions and remains separate from calibration (replicates without upgrade/downgrade). Never pooled.
 - **Axis B — erasure-after-replay (binding, unchanged):** rank-targeted decay (τ = 1, L6b parameters) on A1's sha-pinned 25-edge footprint: f_floor ≥ 0.973, A1 cue-alone at its innate/zeroed criterion, **A2's modified edges bit-unchanged** (weight-hash), guard silent. **Erasure failure = terminal scientific NEGATIVE result (preserved), not an incident.** Under fresh-seed consolidation this now tests erasure against weights laid down by *different* stochastic realisations — a stronger test than literal replay would provide.

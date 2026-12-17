@@ -10,8 +10,8 @@ md_path = root / "docs/arc_wp01/REPLAY_PREREGISTRATION.md"
 md_sha = hashlib.sha256(md_path.read_bytes()).hexdigest()
 
 protocol = {
-  "package": "ICARUS-ARC 2.0 / WP01-C deficit-triggered replayed acquisition (REVISED v4)",
-  "status": "FROZEN PREREGISTRATION v4 - NOT EXECUTED (PROTOCOL DEVELOPMENT ONLY)",
+  "package": "ICARUS-ARC 2.0 / WP01-C deficit-triggered replayed acquisition (REVISED v4.1)",
+  "status": "FROZEN PREREGISTRATION v4.1 - NOT EXECUTED (PROTOCOL DEVELOPMENT ONLY)",
   "execution_authorized": False,
   "research_question": "does repeated instantiation of A2's (GNG491) acquisition protocol - same frozen stimulus schedule, a fresh stochastic realisation per repetition - acquire A2 reliably (>=3/4 of independent repetitions reaching >=41.5 Hz within the episode budget) in A1's (GNG521, loaded from frozen R1CK) presence while preserving certified erasure of A1, where P4's combined 8-trial acquisition succeeded in only 1-2/4",
   "design_clarification_BINDING": "the eight repetitions are REPEATED INSTANTIATIONS of the acquisition protocol, NOT literal replay of the identical stochastic trace; independent training-seed sequence per repetition (determinism would otherwise make all reps identical trajectories); THE INDEPENDENT UNIT IS THE REPETITION - each repetition begins independently from the frozen R1CK checkpoint and is one independent instantiation; episodes within a repetition are fresh-seed, sequential cumulative attempts on an evolving substrate, not themselves independent instantiations; the stored P1 trace supplies the frozen stimulus schedule and provenance anchors only",
@@ -77,12 +77,12 @@ json_sha = hashlib.sha256(pbytes).hexdigest()
 
 combined = hashlib.sha256((md_sha + json_sha).encode()).hexdigest()
 man = {
-  "package": "ARC-WP01-C replay preregistration v4",
+  "package": "ARC-WP01-C replay preregistration v4.1",
   "combined_binding_digest": combined,
   "markdown_sha256": md_sha,
   "json_sha256": json_sha,
   "binding_rule": "the combined binding digest is the SOLE current protocol identity; BOTH representations hashed and bound; the JSON is the controlling representation; if the two disagree the protocol is INVALID and must be re-frozen - no execution under either representation",
-  "status": "FROZEN v4 - NOT EXECUTED; execution requires separate authorization naming the combined binding digest",
+  "status": "FROZEN v4.1 - NOT EXECUTED; execution requires separate authorization naming the combined binding digest",
   "supersedes": ["eb0b4db0fd2cc3e8cbbf9507827a2b7439f26bfa4494b53ac190fe83a9919cd4 (v1)",
                   "bc70bace0af66714b1355eb39b01655e152015b30e494bc27dc864b9de756af3 (v2)",
                   "c36e5cad87989e94b360c99bdc61e6b15b57dc39874574917454221bf3fa2661 (v3; superseded by the determinism/repeated-instantiation clarification - v3's identical-seed reps would have been reproducibility checks, not replication)"],
@@ -90,6 +90,7 @@ man = {
   "rep_seeds_location": "results/arc_wp01/replay_protocol.json key 'rep_seeds_frozen' (v3 values unchanged)",
   "frozen": "2026-12-17",
   "clarification_applied": [
+    "release-identity alignment (v4.1 across Markdown, JSON and manifest; NO scientific content changes - labels only)",
     "final wording correction (v4.1): the independent unit is the REPETITION, not the episode - episodes are fresh-seed sequential cumulative attempts on an evolving substrate; per-repetition success defined explicitly (A2 >=41.5 Hz within the episode budget; rate = successful repetitions / 4; validation same definition, separate); seeds, workload, criteria otherwise unchanged",
     "item 1 determinism: established from recorded evidence (V5 identical-seed probes bit-identical; 12/12 retention weight-hash checks; P3 fast==full bit-identity); no new execution",
     "item 3 selected: repeated instantiation - independent per-rep training seeds (REP_SEED + 10000*e + t), episodes sequential cumulative, P1 trace = schedule provenance only (not executed)",

@@ -135,7 +135,7 @@
   "inventory": "complete inventory before analysis; missing = re-execute missing only with disclosure; no completed measurement ever redone"
  },
  "option_selected": "item 3 (repeated instantiation); item 2 (literal trace replay as reproducibility check) recorded as possible future descriptive add-on, out of scope",
- "package": "ICARUS-ARC 2.0 / WP01-C deficit-triggered replayed acquisition (REVISED v4)",
+ "package": "ICARUS-ARC 2.0 / WP01-C deficit-triggered replayed acquisition (REVISED v4.1)",
  "per_rep_training_seeds_BINDING": "training seed = REP_SEED + 10000*e + t (episode e in 1..8, trial t in 1..20; max offset 80,020 < 200,000 rep spacing - collision-free); episodes are fresh-seed SEQUENTIAL CUMULATIVE attempts within a repetition (episode e starts from the state left by e-1, no rollback) - attempts run on an evolving substrate and are NOT themselves independent instantiations; the REPETITION is the independent instantiation",
  "r1ck_identity": {
   "digest_recipe": "sha256 over 'relative_path:file_sha256' for all 30 files sorted by relative path",
@@ -164,7 +164,7 @@
  },
  "research_question": "does repeated instantiation of A2's (GNG491) acquisition protocol - same frozen stimulus schedule, a fresh stochastic realisation per repetition - acquire A2 reliably (>=3/4 of independent repetitions reaching >=41.5 Hz within the episode budget) in A1's (GNG521, loaded from frozen R1CK) presence while preserving certified erasure of A1, where P4's combined 8-trial acquisition succeeded in only 1-2/4",
  "scheduler_frozen": "before each episode: deficit = max(0, 41.5 - latest aloneB response); selection = largest current deficit, round-robin only breaks ties, deficit + selection logged before every episode; reduces to repeat-until-bar-or-budget for the single acquiring association; fresh per-episode seeds make the deficit trigger a fresh-seed cumulative attempt within the same repetition",
- "status": "FROZEN PREREGISTRATION v4 - NOT EXECUTED (PROTOCOL DEVELOPMENT ONLY)",
+ "status": "FROZEN PREREGISTRATION v4.1 - NOT EXECUTED (PROTOCOL DEVELOPMENT ONLY)",
  "stopping_and_analysis": "calibration determines verdict; validation replicates (cannot upgrade/downgrade); MIXED stays MIXED (non-aggregating); stop on E1/E3/E4, persistent E7, budget exhaustion, or completion; report every rep's schedule as executed (deficits + selections logged), all responses, observed edge-identity hashes vs the P4b family, floors, bit-identity hashes",
  "trajectory_equivalence_gate": {
   "E7_redefined": "structural violation (updates outside eligible set OR any overlap with A1's footprint) = trajectory-equivalence failure: quarantine episode set + ONE re-episode under a new label (failed attempt permanently logged); persistent -> suspend + adjudicate",

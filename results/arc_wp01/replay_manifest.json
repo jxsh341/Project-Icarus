@@ -1,6 +1,7 @@
 {
  "binding_rule": "the combined binding digest is the SOLE current protocol identity; BOTH representations hashed and bound; the JSON is the controlling representation; if the two disagree the protocol is INVALID and must be re-frozen - no execution under either representation",
  "clarification_applied": [
+  "release-identity alignment (v4.1 across Markdown, JSON and manifest; NO scientific content changes - labels only)",
   "final wording correction (v4.1): the independent unit is the REPETITION, not the episode - episodes are fresh-seed sequential cumulative attempts on an evolving substrate; per-repetition success defined explicitly (A2 >=41.5 Hz within the episode budget; rate = successful repetitions / 4; validation same definition, separate); seeds, workload, criteria otherwise unchanged",
   "item 1 determinism: established from recorded evidence (V5 identical-seed probes bit-identical; 12/12 retention weight-hash checks; P3 fast==full bit-identity); no new execution",
   "item 3 selected: repeated instantiation - independent per-rep training seeds (REP_SEED + 10000*e + t), episodes sequential cumulative, P1 trace = schedule provenance only (not executed)",
@@ -8,14 +9,14 @@
   "Axis A endpoint qualified: independent-replication acquisition rate, descriptively comparable to P4; erasure/bit-identity axes now stronger tests",
   "everything else preserved: R1CK digest, sugar binding, v3 rep seeds, probe formulas, workload ceiling (1280 + 320 + 8), incident classes, causal boundary"
  ],
- "combined_binding_digest": "4e7963bff4c0446fc0e207462a32a11f323adf60a2942ea6ec5017c366606b45",
+ "combined_binding_digest": "887e843f2c3501412cb074d6c2beabb617fe18991f022838d30e490c6c57033c",
  "frozen": "2026-12-17",
- "json_sha256": "333befa625e24ede4b447c0bd1706c1b79f5e08be0d2c536434f4256dba58d2e",
- "markdown_sha256": "49164c73109292ecad19244f4fa5aed794d88543aab0ae9ec9210899428ed27e",
- "package": "ARC-WP01-C replay preregistration v4",
+ "json_sha256": "24f98adb6358ec347f0143eaa4fcac59706c5da19374571672b6a794d307067e",
+ "markdown_sha256": "4d07e29ef2317e9d62bc7fafa35c8d414a64f7ee64877870d4af17e392f84afc",
+ "package": "ARC-WP01-C replay preregistration v4.1",
  "protocol_doc": "docs/arc_wp01/REPLAY_PREREGISTRATION.md",
  "rep_seeds_location": "results/arc_wp01/replay_protocol.json key 'rep_seeds_frozen' (v3 values unchanged)",
- "status": "FROZEN v4 - NOT EXECUTED; execution requires separate authorization naming the combined binding digest",
+ "status": "FROZEN v4.1 - NOT EXECUTED; execution requires separate authorization naming the combined binding digest",
  "supersedes": [
   "eb0b4db0fd2cc3e8cbbf9507827a2b7439f26bfa4494b53ac190fe83a9919cd4 (v1)",
   "bc70bace0af66714b1355eb39b01655e152015b30e494bc27dc864b9de756af3 (v2)",
