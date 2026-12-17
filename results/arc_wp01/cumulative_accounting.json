@@ -1,0 +1,32 @@
+{
+ "artifact": "WP01-C cumulative workload accounting (corrected per adjudication)",
+ "attempt_1": {
+  "status": "SUSPENDED (E7 persistent, harness gate defect) - quarantined, preserved",
+  "episodes": 2,
+  "acquisition_trials": 40,
+  "probe_steps": 0,
+  "erasure_stages": 0,
+  "evidence": "quarantine/quarantine_attempt1_calibration_r0/rep.jsonl"
+ },
+ "attempt_2": {
+  "status": "COMPLETED (exit 0)",
+  "episodes": 8,
+  "acquisition_trials": 160,
+  "probe_steps": 208,
+  "erasure_stages": 8
+ },
+ "cumulative": {
+  "episodes": 10,
+  "acquisition_trials": 200,
+  "probe_steps": 208,
+  "analytic_erasure_stages": 8
+ },
+ "authorized_ceiling": {
+  "episodes": 64,
+  "acquisition_trials": 1280,
+  "probe_steps": 320,
+  "analytic_erasure_stages": 8
+ },
+ "ceiling_exceeded": false,
+ "correction": "VERDICT.json counters (8/160/208/8) count the completed attempt only; cumulative totals include the quarantined attempt-1 episodes/trials as adjudication requires"
+}

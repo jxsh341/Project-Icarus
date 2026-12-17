@@ -1,0 +1,143 @@
+{
+ "orientation": "pre=row (lif.py kick delivery; training.py leg-1)",
+ "unit_error_found": "earlier diagnostic compared bodyId-space eligible sets against index-space edge endpoints; also used A1's cue and A1's edge set instead of A2's",
+ "reps": {
+  "calibration_r0": {
+   "n_modified": 37,
+   "distinct_pre_cells": [
+    2759
+   ],
+   "cue_incident": 37,
+   "a1_overlap": 0,
+   "sha": "d27905a168750fc4",
+   "sample_posts_bodyIds": [
+    10313,
+    10385,
+    10557,
+    11231
+   ],
+   "cue_to_1hop_confined": 37,
+   "eligible_set_size": 47
+  },
+  "calibration_r1": {
+   "n_modified": 37,
+   "distinct_pre_cells": [
+    2759
+   ],
+   "cue_incident": 37,
+   "a1_overlap": 0,
+   "sha": "d27905a168750fc4",
+   "sample_posts_bodyIds": [
+    10313,
+    10385,
+    10557,
+    11231
+   ],
+   "cue_to_1hop_confined": 37,
+   "eligible_set_size": 47
+  },
+  "calibration_r2": {
+   "n_modified": 37,
+   "distinct_pre_cells": [
+    2759
+   ],
+   "cue_incident": 37,
+   "a1_overlap": 0,
+   "sha": "d27905a168750fc4",
+   "sample_posts_bodyIds": [
+    10313,
+    10385,
+    10557,
+    11231
+   ],
+   "cue_to_1hop_confined": 37,
+   "eligible_set_size": 47
+  },
+  "calibration_r3": {
+   "n_modified": 37,
+   "distinct_pre_cells": [
+    2759
+   ],
+   "cue_incident": 37,
+   "a1_overlap": 0,
+   "sha": "d27905a168750fc4",
+   "sample_posts_bodyIds": [
+    10313,
+    10385,
+    10557,
+    11231
+   ],
+   "cue_to_1hop_confined": 37,
+   "eligible_set_size": 47
+  },
+  "validation_r0": {
+   "n_modified": 38,
+   "distinct_pre_cells": [
+    2759
+   ],
+   "cue_incident": 38,
+   "a1_overlap": 0,
+   "sha": "f86003df0350f8bb",
+   "sample_posts_bodyIds": [
+    10313,
+    10385,
+    10557,
+    11231
+   ],
+   "cue_to_1hop_confined": 38,
+   "eligible_set_size": 47
+  },
+  "validation_r1": {
+   "n_modified": 37,
+   "distinct_pre_cells": [
+    2759
+   ],
+   "cue_incident": 37,
+   "a1_overlap": 0,
+   "sha": "d27905a168750fc4",
+   "sample_posts_bodyIds": [
+    10313,
+    10385,
+    10557,
+    11231
+   ],
+   "cue_to_1hop_confined": 37,
+   "eligible_set_size": 47
+  },
+  "validation_r2": {
+   "n_modified": 38,
+   "distinct_pre_cells": [
+    2759
+   ],
+   "cue_incident": 38,
+   "a1_overlap": 0,
+   "sha": "f86003df0350f8bb",
+   "sample_posts_bodyIds": [
+    10313,
+    10385,
+    10557,
+    11231
+   ],
+   "cue_to_1hop_confined": 38,
+   "eligible_set_size": 47
+  },
+  "validation_r3": {
+   "n_modified": 37,
+   "distinct_pre_cells": [
+    2759
+   ],
+   "cue_incident": 37,
+   "a1_overlap": 0,
+   "sha": "d27905a168750fc4",
+   "sample_posts_bodyIds": [
+    10313,
+    10385,
+    10557,
+    11231
+   ],
+   "cue_to_1hop_confined": 37,
+   "eligible_set_size": 47
+  }
+ },
+ "all_reps_pass": true
+}
