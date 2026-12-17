@@ -1,0 +1,111 @@
+{
+ "package": "ICARUS-ARC 2.0 / WP01-C v4.1",
+ "combined_digest": "887e843f2c3501412cb074d6c2beabb617fe18991f022838d30e490c6c57033c",
+ "ceiling_used": {
+  "episodes": 8,
+  "trials": 160,
+  "probes": 208
+ },
+ "per_rep": {
+  "calibration": [
+   {
+    "rep": "calibration_r0",
+    "axis_A_success": true,
+    "axis_B_pass": true,
+    "episodes_used": 1,
+    "f_meas25": 1.0,
+    "b_unchanged": true,
+    "incidents": []
+   },
+   {
+    "rep": "calibration_r1",
+    "axis_A_success": true,
+    "axis_B_pass": true,
+    "episodes_used": 1,
+    "f_meas25": 1.0,
+    "b_unchanged": true,
+    "incidents": []
+   },
+   {
+    "rep": "calibration_r2",
+    "axis_A_success": true,
+    "axis_B_pass": true,
+    "episodes_used": 1,
+    "f_meas25": 1.0,
+    "b_unchanged": true,
+    "incidents": []
+   },
+   {
+    "rep": "calibration_r3",
+    "axis_A_success": true,
+    "axis_B_pass": true,
+    "episodes_used": 1,
+    "f_meas25": 1.0,
+    "b_unchanged": true,
+    "incidents": []
+   }
+  ],
+  "validation": [
+   {
+    "rep": "validation_r0",
+    "axis_A_success": true,
+    "axis_B_pass": true,
+    "episodes_used": 1,
+    "f_meas25": 1.0,
+    "b_unchanged": true,
+    "incidents": []
+   },
+   {
+    "rep": "validation_r1",
+    "axis_A_success": true,
+    "axis_B_pass": true,
+    "episodes_used": 1,
+    "f_meas25": 1.0,
+    "b_unchanged": true,
+    "incidents": []
+   },
+   {
+    "rep": "validation_r2",
+    "axis_A_success": true,
+    "axis_B_pass": true,
+    "episodes_used": 1,
+    "f_meas25": 1.0,
+    "b_unchanged": true,
+    "incidents": []
+   },
+   {
+    "rep": "validation_r3",
+    "axis_A_success": true,
+    "axis_B_pass": true,
+    "episodes_used": 1,
+    "f_meas25": 1.0,
+    "b_unchanged": true,
+    "incidents": []
+   }
+  ]
+ },
+ "axis_A": {
+  "calibration": {
+   "successful_reps": 4,
+   "rate": 1.0,
+   "criterion": ">= 3/4; validation replicates without upgrade/downgrade"
+  },
+  "validation": {
+   "successful_reps": 4,
+   "rate": 1.0,
+   "criterion": ">= 3/4; validation replicates without upgrade/downgrade"
+  }
+ },
+ "axis_B": {
+  "calibration": {
+   "pass_reps": 4,
+   "note": "f_meas25 >= 0.973 AND aloneA25 == 0 AND b_unchanged AND guard silent; failure = terminal NEGATIVE"
+  },
+  "validation": {
+   "pass_reps": 4,
+   "note": "f_meas25 >= 0.973 AND aloneA25 == 0 AND b_unchanged AND guard silent; failure = terminal NEGATIVE"
+  }
+ },
+ "causal_boundary": "P4 1-2/4 = historical baseline; comparisons descriptive only",
+ "completed": "2026-12-17T22:29:04.367577+00:00"
+}

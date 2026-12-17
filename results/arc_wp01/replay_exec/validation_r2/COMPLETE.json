@@ -1,0 +1,11 @@
+{
+ "rep": "validation_r2",
+ "complete": true,
+ "axis_A_success": true,
+ "axis_B_pass": true,
+ "counters": {
+  "episodes": 7,
+  "trials": 140,
+  "probes": 182
+ }
+}

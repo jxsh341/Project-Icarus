@@ -1,0 +1,11 @@
+{
+ "rep": "calibration_r1",
+ "complete": true,
+ "axis_A_success": true,
+ "axis_B_pass": true,
+ "counters": {
+  "episodes": 2,
+  "trials": 40,
+  "probes": 52
+ }
+}
