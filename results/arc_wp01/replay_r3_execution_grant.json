@@ -42,7 +42,12 @@
   "prelaunch_validation_record": {
     "script": "scripts/arc_wp01_r3_prelaunch_validation.py",
     "result_artifact": "results/arc_wp01/replay_r3_prelaunch_validation.json",
-    "outcome": "PASS - 12/12 precedent states (4 P4b combined.npz + 8 WP01-C ckpt_e1 finals) satisfy the frozen gate: cue-incident, one-hop confined, A1-disjoint; all edge-identity hashes on the recorded family (d27905a1 37-edge x8, f86003df 38-edge x4)"
+    "outcome": "PASS - 12/12 precedent states (4 P4b combined.npz + 8 WP01-C ckpt_e1 finals) satisfy the frozen gate: cue-incident, one-hop confined, A1-disjoint; all edge-identity hashes on the recorded family (d27905a1 37-edge x8, f86003df 38-edge x4)",
+    "fail_closed_correction": "per adjudication: the validator now REQUIRES exactly the four named P4b states and eight named WP01-C states; missing checkpoint, missing state, unexpected state, or duplicate = HARD validation failure (exit 3, NO LAUNCH); coverage assertions assert len(precedents) == 12 and exact name-set match",
+    "fail_closed_negative_controls": [
+      "control A (11 expected states): module-level 12-state assertion trips before any check - hard failure, no PASS possible",
+      "control B (12 expected names, 2 mapped to nonexistent r9 dirs, in-place): exit 3 with 2 missing-checkpoint hard failures + 2 unexpected-state detections + both coverage assertions fired; ALL_PRECEDENTS_PASS stayed false; original validator untouched"
+    ]
   },
   "binding_boundaries": [
     "execution confined to the frozen R3 protocol (combined digest above); any deviation = incident, suspend, adjudicate - DISCLOSURE IS NOT AUTHORIZATION; no mid-run gate or protocol changes",
