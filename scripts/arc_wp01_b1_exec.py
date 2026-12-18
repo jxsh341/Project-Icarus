@@ -29,12 +29,15 @@ here and in the dry-run evidence rather than improvised mid-run.
 """
 from __future__ import annotations
 
+import base64
 import dataclasses
 import hashlib
 import json
 import math
+import os
 import subprocess
 import sys
+import tempfile
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -52,10 +55,11 @@ from fly.tag_capture import (CaptureMode, EligibilityTags, TagConfig,  # noqa: E
 from fly.training import TrainingRun, weight_matrix_hash  # noqa: E402
 
 # ---- frozen identities (from results/arc_wp01/tag_capture_b1_manifest.json) ----
-# SUCCESSOR-2 (F1/F2 amendments) - computed by the freeze script, read from its output:
-COMBINED = "44fe5e91773493d4ebe1d649efed6c31778f83d56976f344e31479226912a0de"
+# SUCCESSOR-3 (F1/F2 amendments + seed-usage consistency correction) -
+# computed by the freeze script, read from its output:
+COMBINED = "295360f481acb2af7c77cf6ee7ca4cc07b0b7a9ca83afcc9201e9aa5c4d81197"
 MD_SHA = "709554b4647d6036b11986cdcba31add6604731c5d0514b20e459cebb06696af"
-JSON_SHA = "bedb554577cf386920ac815f4a1c2e0637b4214061d26bb7fd39d28af1f98980"
+JSON_SHA = "82f6f4596519ad145748498790692a5a2c09702b8bb7f0ea47ba329eb229d9a3"
 MODULE_SHA = "d37029e2db7a00062b7fa64b0e19f0bc773c419941d9a8da17a83bad854ae69c"
 RUN007_PRISTINE_FULL = "384406e9278ae0c06a6dbb26e5aef9b8dc2bf1b008f436d521a5c002cdde0b9e"
 RUN007_FILE_SHA = "48d01c780b07d3dd8d5bc6e8d86cc8bd224d82e74cd026ec42e286aef639dfc1"
@@ -89,6 +93,151 @@ MAIN = Path("C:/Users/user/fly-cognition")
 
 class Suspend(Exception):
     pass
+
+
+# ---------------------------------------------------------------------------
+# Execution-authorization gate (harness correction 1): CRYPTOGRAPHIC grant
+# verification. A status string is NEVER accepted as proof of authorization.
+#
+# Grant procedure (applied at authorization time):
+#   1. the canonical grant body is built from the grant JSON minus the two
+#      signature fields, via json.dumps(sort_keys=True, indent=1) -
+#      byte-deterministic;
+#   2. the canonical body FILE is written in BINARY MODE (write_bytes with
+#      exactly canonical.encode("utf-8")) - TEXT-mode writes translate
+#      newlines on Windows and invalidate the signature - and the approver
+#      signs it: ssh-keygen -Y sign -n icarus-b1-execution -f <key> <body>;
+#   3. the grant stores grant_body_sha256 (sha256 of the canonical body) and
+#      grant_signature (base64 of the raw .sig bytes);
+#   4. the harness pins the approver's SSH PUBLIC key + identity; the agent
+#      cannot forge a signature without the private key.
+# Verification (below): canonical-body hash match -> identity match -> this-
+# protocol binding -> frozen-scope match -> status check (necessary, NOT
+# sufficient) -> ssh-keygen -Y verify against the pinned key.
+# ---------------------------------------------------------------------------
+PINNED_SIGNER = {
+    "identity": None,    # pinned at authorization time (approver's SSH identity)
+    "public_key": None,  # e.g. "ssh-ed25519 AAAA... comment"
+    "namespace": "icarus-b1-execution",
+}
+GRANT_SCOPE_FROZEN = {"trials": 160, "probes": 464, "erasure_stages": 16}
+
+
+def canonical_grant_body(grant: dict) -> str:
+    body = {k: v for k, v in grant.items()
+            if k not in ("grant_signature", "grant_body_sha256")}
+    return json.dumps(body, sort_keys=True, indent=1)
+
+
+def verify_execution_grant(grant_path: Path):
+    """Returns (True, grant_dict) or (False, refusal_reason)."""
+    if not grant_path.exists():
+        return False, "no execution grant exists"
+    if PINNED_SIGNER["identity"] is None or PINNED_SIGNER["public_key"] is None:
+        return False, ("no approver key pinned - grant signature cannot be "
+                       "verified; a status string is not authorization")
+    grant = json.loads(grant_path.read_text())
+    if grant.get("approver") != PINNED_SIGNER["identity"]:
+        return False, "grant approver identity does not match the pinned signer"
+    body = canonical_grant_body(grant)
+    if grant.get("grant_body_sha256") != hashlib.sha256(body.encode()).hexdigest():
+        return False, "grant body hash mismatch (grant modified after signing)"
+    bp = grant.get("bound_protocol", {})
+    if (bp.get("combined_binding_digest") != COMBINED
+            or bp.get("markdown_sha256") != MD_SHA
+            or bp.get("json_sha256") != JSON_SHA):
+        return False, "grant does not bind THIS protocol identity"
+    if grant.get("authorized_scope") != GRANT_SCOPE_FROZEN:
+        return False, "grant scope does not match the frozen ceiling"
+    if grant.get("status") != "VERIFIED - EXECUTION AUTHORIZED":
+        return False, "grant status is not VERIFIED - EXECUTION AUTHORIZED " \
+                      "(necessary, but never sufficient)"
+    with tempfile.TemporaryDirectory() as td:
+        tdp = Path(td)
+        sig_f = tdp / "grant_body.txt.sig"
+        sig_f.write_bytes(base64.b64decode(grant["grant_signature"]))
+        signers_f = tdp / "allowed_signers"
+        signers_f.write_text(f'{PINNED_SIGNER["identity"]} '
+                             f'{PINNED_SIGNER["public_key"]}\n', encoding="utf-8")
+        r = subprocess.run(
+            ["ssh-keygen", "-Y", "verify", "-f", str(signers_f),
+             "-n", PINNED_SIGNER["namespace"], "-s", str(sig_f),
+             "-I", PINNED_SIGNER["identity"]],
+            input=body.encode("utf-8"), capture_output=True)
+    if r.returncode != 0:
+        return False, ("grant signature verification FAILED "
+                       f"({r.stderr.decode(errors='replace').strip()[:200]})")
+    return True, grant
+
+
+# ---------------------------------------------------------------------------
+# Concurrency-safe accounting (harness correction 2): a single active
+# execution process holds an exclusive lock; a second invocation REFUSES
+# rather than sharing or overwriting the ledger; ledger writes are atomic
+# (temp file + os.replace).
+# ---------------------------------------------------------------------------
+def _pid_alive(pid: int) -> bool:
+    if pid == os.getpid():
+        return True
+    if os.name == "nt":
+        import ctypes
+        k = ctypes.windll.kernel32.OpenProcess(0x1000, False, int(pid))
+        if not k:
+            return False
+        ctypes.windll.kernel32.CloseHandle(k)
+        return True
+    try:
+        os.kill(int(pid), 0)
+        return True
+    except OSError:
+        return False
+
+
+class ExecutionLock:
+    """Exclusive execution lock (O_CREAT|O_EXCL) held for the process
+    lifetime; records the holder PID; a stale lock from a DEAD process is
+    stolen and the steal is logged; a lock held by a LIVE process refuses
+    the second invocation."""
+
+    def __init__(self, path: Path):
+        self.path = Path(path)
+        self.acquired = False
+
+    def acquire(self) -> None:
+        if self.path.exists():
+            pid = None
+            try:
+                pid = json.loads(self.path.read_text()).get("pid")
+            except Exception:
+                pid = None
+            if pid is not None and _pid_alive(int(pid)):
+                raise Suspend(
+                    f"REFUSED: another execution process is active (pid {pid} "
+                    f"holds {self.path.name}); concurrent executions must not "
+                    f"share or overwrite the cumulative ledger")
+            steal_log = self.path.parent / "b1_lock_steal_log.jsonl"
+            with steal_log.open("a", encoding="utf-8") as fh:
+                fh.write(json.dumps({
+                    "event": "stale_lock_stolen", "stolen_pid": pid,
+                    "by_pid": os.getpid(),
+                    "at": datetime.now(timezone.utc).isoformat()}) + "\n")
+            self.path.unlink()  # remove the stale lock before re-acquiring
+        fd = os.open(self.path, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+        os.write(fd, json.dumps({"pid": os.getpid(),
+                                 "started": datetime.now(timezone.utc).isoformat()}).encode())
+        os.close(fd)
+        self.acquired = True
+
+    def release(self) -> None:
+        if self.acquired and self.path.exists():
+            self.path.unlink()
+        self.acquired = False
+
+
+def atomic_write_json(path: Path, obj) -> None:
+    tmp = Path(str(path) + ".tmp")
+    tmp.write_text(json.dumps(obj, indent=1), encoding="utf-8")
+    os.replace(tmp, path)  # atomic same-volume replacement (crash-safe)
 
 
 def sha256_file(p: Path) -> str:
@@ -481,17 +630,16 @@ def main() -> int:
     (L0 quarantine of incomplete reps, per-rep COMPLETE markers) ->
     non-aggregating VERDICT.json -> final ledger commit."""
     grant_path = ROOT / "results/arc_wp01/tag_capture_b1_execution_grant.json"
-    if not grant_path.exists():
-        print("REFUSED: no B1 execution grant exists. Harness construction and "
-              "dry-run validation are authorized; experimental repetitions are "
-              "NOT. See scripts/arc_wp01_b1_dryrun.py for the authorized "
-              "dry-run validation.", flush=True)
+    grant_ok, reason = verify_execution_grant(grant_path)
+    if not grant_ok:
+        print(f"REFUSED: {reason}. Harness construction and dry-run validation "
+              f"are authorized; experimental repetitions are NOT. A status "
+              f"string is never accepted as proof of authorization.",
+              flush=True)
         return 4
-    grant = json.loads(grant_path.read_text())
-    if grant.get("status") != "VERIFIED - EXECUTION AUTHORIZED" or \
-            grant.get("bound_protocol", {}).get("combined_binding_digest") != COMBINED:
-        print("REFUSED: B1 execution grant not VERIFIED for this digest.", flush=True)
-        return 4
+    grant = reason
+    print(f"grant VERIFIED cryptographically (approver {grant['approver']}, "
+          f"digest {COMBINED[:16]}...)", flush=True)
     t0 = time.time()
     print(f"B1 execution start {datetime.now(timezone.utc).isoformat()}", flush=True)
     pf = preflight(strict=True)
@@ -521,12 +669,26 @@ def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     master = OUT / "exec_log.jsonl"
     acc_path = OUT / "b1_accounting.json"
+    # CONCURRENCY SAFETY (harness correction 2): a single active execution
+    # process holds the exclusive lock; a second invocation REFUSES rather
+    # than sharing or overwriting the cumulative ledger.
+    lock = ExecutionLock(OUT / "b1_execution.lock")
+    lock.acquire()
+    try:
+        return _execute(grant, pristine, node_ids, base_m, rank_a, cue_idx,
+                        cue_targets, lif_params, acc_path, master, lock, t0)
+    finally:
+        lock.release()
+
+
+def _execute(grant, pristine, node_ids, base_m, rank_a, cue_idx, cue_targets,
+             lif_params, acc_path, master, lock, t0):
     ledger = {"trials": 0, "probes": 0, "erasure_stages": 0, "attempts": 0}
     if acc_path.exists():
         ledger.update(json.loads(acc_path.read_text()))
 
     def commit_ledger():
-        acc_path.write_text(json.dumps(ledger, indent=1), encoding="utf-8")
+        atomic_write_json(acc_path, ledger)
 
     def logm(rec):
         with master.open("a", encoding="utf-8") as fh:
@@ -535,7 +697,8 @@ def main() -> int:
     ledger["attempts"] += 1
     commit_ledger()
     logm({"event": "integrity_ok", "combined_digest": COMBINED,
-          "grant_status": grant["status"], "ledger_at_start": dict(ledger),
+          "grant_approver": grant["approver"], "ledger_at_start": dict(ledger),
+          "lock_holder_pid": os.getpid(),
           "started": datetime.now(timezone.utc).isoformat()})
     if any(ledger[k] > CEILING[k] for k in CEILING):
         raise Suspend(f"E1: cumulative ledger already at/over ceiling: {ledger}")

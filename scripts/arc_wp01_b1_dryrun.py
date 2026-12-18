@@ -29,9 +29,12 @@ Dry-run results are recorded to results/arc_wp01/tag_capture_b1_dryrun.json
 """
 from __future__ import annotations
 
+import base64
+import hashlib
 import json
 import math
 import sys
+import time
 from pathlib import Path
 
 import numpy as np
@@ -232,6 +235,118 @@ def main() -> int:
           not results["real_ledger_isolation"]["real_exec_root_created_by_dryrun"],
           flush=True)
 
+    # ---- negative control (e): FORGED grant refused (status-only forgery) ----
+    # exactly the attack the adjudication described: a JSON with the right
+    # status string and digest must NOT satisfy the gate
+    forged = {"status": "VERIFIED - EXECUTION AUTHORIZED",
+              "approver": "reviewer",
+              "bound_protocol": {"combined_binding_digest": H.COMBINED,
+                                  "markdown_sha256": H.MD_SHA,
+                                  "json_sha256": H.JSON_SHA},
+              "authorized_scope": dict(H.GRANT_SCOPE_FROZEN)}
+    forged_path = DRY / "forged_grant.json"
+    forged_path.write_text(json.dumps(forged, indent=1), encoding="utf-8")
+    ok_forged, why_forged = H.verify_execution_grant(forged_path)
+    forged_refused = (ok_forged is False) and ("signature" in why_forged or "pinned" in why_forged)
+    results["negative_control_forged_grant"] = {
+        "refused": forged_refused, "reason": why_forged}
+    print("forged grant refused:", forged_refused, "-", why_forged, flush=True)
+
+    # ---- negative control (f) + mechanics: SSH signature verification ----
+    # (f1) end-to-end mechanics with a LOCALLY generated keypair: build the
+    # canonical grant, sign it with ssh-keygen -Y, pin the local PUBLIC key,
+    # verify -> PASS; tamper the body -> FAIL. The agent CANNOT forge a
+    # signature without the private key - only this test keypair is local.
+    import subprocess
+    import tempfile
+    grant_body = dict(forged)
+    grant_body["approver"] = "dryrun-demo"  # the local demo signer identity
+    grant_body["decision_verbatim"] = "dry-run mechanics demonstration"
+    grant_body["created"] = "2026-12-18"
+    canonical = H.canonical_grant_body(grant_body)
+    sig_ok = tamper_ok = None
+    with tempfile.TemporaryDirectory() as td:
+        tdp = Path(td)
+        kf = tdp / "demo_key"
+        subprocess.run(["ssh-keygen", "-t", "ed25519", "-N", "", "-q",
+                        "-f", str(kf), "-C", "dryrun-demo"], check=True,
+                       capture_output=True)
+        pub = (tdp / "demo_key.pub").read_text().strip()
+        body_f = tdp / "grant_body.txt"
+        body_f.write_bytes(canonical.encode("utf-8"))  # BINARY: exact bytes
+        subprocess.run(["ssh-keygen", "-Y", "sign", "-n",
+                        H.PINNED_SIGNER["namespace"], "-f", str(kf),
+                        str(body_f)], check=True, capture_output=True)
+        sig_b64 = base64.b64encode((tdp / "grant_body.txt.sig").read_bytes()).decode()
+        signed = dict(grant_body)
+        signed["grant_body_sha256"] = hashlib.sha256(canonical.encode()).hexdigest()
+        signed["grant_signature"] = sig_b64
+        signed_path = tdp / "signed_grant.json"
+        signed_path.write_text(json.dumps(signed, indent=1), encoding="utf-8")
+        H.PINNED_SIGNER["identity"] = "dryrun-demo"
+        H.PINNED_SIGNER["public_key"] = pub
+        try:
+            ok_signed, res_signed = H.verify_execution_grant(signed_path)
+            sig_ok = bool(ok_signed) and res_signed.get("approver") == "dryrun-demo"
+            if not ok_signed:
+                results["grant_signature_mechanics_debug"] = {"reason": str(res_signed)[:300]}
+            # tamper: modify the body after signing -> body-hash mismatch
+            signed["authorized_scope"]["probes"] = 999999
+            tampered_path = tdp / "tampered_grant.json"
+            tampered_path.write_text(json.dumps(signed, indent=1), encoding="utf-8")
+            ok_tampered, why_tampered = H.verify_execution_grant(tampered_path)
+            tamper_ok = (ok_tampered is False) and "mismatch" in why_tampered
+        finally:
+            H.PINNED_SIGNER["identity"] = None
+            H.PINNED_SIGNER["public_key"] = None
+    results["grant_signature_mechanics"] = {
+        "honest_signature_verifies": sig_ok,
+        "tampered_body_refused": tamper_ok,
+        "note": "mechanics demonstrated with a LOCALLY generated demo keypair; "
+                "the REAL gate uses the approver's key pinned at authorization "
+                "time - PINNED_SIGNER is None until then, and the gate REFUSES "
+                "without a pinned key (control e)"}
+    print("signature mechanics: honest verifies =", sig_ok,
+          "| tampered refused =", tamper_ok, flush=True)
+
+    # ---- negative control (g): concurrency - lock refuses a second holder ----
+    lock_path = DRY / "dryrun_execution.lock"
+    lock1 = H.ExecutionLock(lock_path)
+    lock1.acquire()
+    second_refused = False
+    try:
+        lock2 = H.ExecutionLock(lock_path)
+        lock2.acquire()
+    except H.Suspend as s:
+        second_refused = "another execution process is active" in str(s)
+    results["negative_control_concurrent_lock"] = {"second_holder_refused": second_refused}
+    print("second lock holder refused:", second_refused, flush=True)
+
+    # ---- negative control (h): stale lock from a DEAD process is stolen ----
+    import gc
+    import subprocess as sp
+    dead = sp.Popen([sys.executable, "-c", "import time; time.sleep(60)"])
+    dead_pid = dead.pid
+    time.sleep(0.5)
+    dead.kill()
+    dead.wait()
+    del dead  # drop the process handle so OpenProcess sees the PID as dead
+    gc.collect()
+    (DRY / "stale_execution.lock").write_text(
+        json.dumps({"pid": dead_pid, "started": "dead"}), encoding="utf-8")
+    stale_stolen = False
+    try:
+        lock3 = H.ExecutionLock(DRY / "stale_execution.lock")
+        lock3.acquire()
+        stale_stolen = lock3.acquired
+        lock3.release()
+    except H.Suspend:
+        stale_stolen = False
+    results["negative_control_stale_lock"] = {"stolen": stale_stolen,
+                                              "dead_pid_was": dead_pid}
+    print("stale lock stolen (dead pid):", stale_stolen, flush=True)
+    lock1.release()
+
     # ---- verdict: harness MECHANICS vs frozen-protocol FINDINGS ----
     sp = results["synthetic_pipeline"]
     mechanics_checks = {
@@ -248,7 +363,10 @@ def main() -> int:
                                                 and sp["stage_E2"]["aloneB28_E2"] == [0.0, 0.0]
                                                 and sp["stage_E2"]["f_meas28_E2"] >= 0.973),
         "decision_table_emitted": bool(sp["decision_table_row"]),
-        "negative_controls": e7_fired and e8_fired and e5_detected is True and refused,
+        "negative_controls": (e7_fired and e8_fired and e5_detected is True
+                              and refused and forged_refused and second_refused
+                              and stale_stolen),
+        "grant_signature_mechanics": sig_ok is True and tamper_ok is True,
         "ledger_isolation_and_ceiling": (
             not results["real_ledger_isolation"]["real_exec_root_created_by_dryrun"]
             and results["real_ledger_isolation"]["ceiling_respected"]),

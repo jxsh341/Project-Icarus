@@ -1,10 +1,10 @@
 {
  "authorization": "harness construction + dry-run validation ONLY; no experimental repetitions, no capture on run-007, no experimental erasure stages",
- "protocol_digest": "44fe5e91773493d4ebe1d649efed6c31778f83d56976f344e31479226912a0de",
+ "protocol_digest": "295360f481acb2af7c77cf6ee7ca4cc07b0b7a9ca83afcc9201e9aa5c4d81197",
  "preflight_real_readonly": {
   "protocol": "OK",
   "module_sha": "OK",
-  "test_suite": "15 passed in 0.29s",
+  "test_suite": "15 passed in 2.58s",
   "run007_both_hashes": "OK",
   "sugar": "OK",
   "r1ck": "OK"
@@ -113,6 +113,22 @@
   },
   "ceiling_respected": true
  },
+ "negative_control_forged_grant": {
+  "refused": true,
+  "reason": "no approver key pinned - grant signature cannot be verified; a status string is not authorization"
+ },
+ "grant_signature_mechanics": {
+  "honest_signature_verifies": true,
+  "tampered_body_refused": true,
+  "note": "mechanics demonstrated with a LOCALLY generated demo keypair; the REAL gate uses the approver's key pinned at authorization time - PINNED_SIGNER is None until then, and the gate REFUSES without a pinned key (control e)"
+ },
+ "negative_control_concurrent_lock": {
+  "second_holder_refused": true
+ },
+ "negative_control_stale_lock": {
+  "stolen": true,
+  "dead_pid_was": 27652
+ },
  "harness_mechanics": {
   "pipeline_completed_all_phases": true,
   "structural_gate_evaluated": true,
@@ -122,6 +138,7 @@
   "stage_E2_machinery_exact_F1_amended": true,
   "decision_table_emitted": true,
   "negative_controls": true,
+  "grant_signature_mechanics": true,
   "ledger_isolation_and_ceiling": true
  },
  "harness_mechanics_PASS": true,

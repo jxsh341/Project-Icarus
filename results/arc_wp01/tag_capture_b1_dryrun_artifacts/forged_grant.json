@@ -1,0 +1,14 @@
+{
+ "status": "VERIFIED - EXECUTION AUTHORIZED",
+ "approver": "reviewer",
+ "bound_protocol": {
+  "combined_binding_digest": "295360f481acb2af7c77cf6ee7ca4cc07b0b7a9ca83afcc9201e9aa5c4d81197",
+  "markdown_sha256": "709554b4647d6036b11986cdcba31add6604731c5d0514b20e459cebb06696af",
+  "json_sha256": "82f6f4596519ad145748498790692a5a2c09702b8bb7f0ea47ba329eb229d9a3"
+ },
+ "authorized_scope": {
+  "trials": 160,
+  "probes": 464,
+  "erasure_stages": 16
+ }
+}

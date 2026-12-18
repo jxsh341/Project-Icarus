@@ -127,7 +127,7 @@
     26128911
    ]
   },
-  "usage": "training seeds = REP_SEED + t (t=1..20); pre-capture probes REP_SEED + 1000 + s; branch probes REP_SEED + 2000 + 100*arm + s (arm 0..3); erasure probes REP_SEED + 100000 + 100c + 10p + s (c in {5,15,25}, p 0..3, s in {0,1}); max offset < 200,000"
+  "usage": "training seeds = REP_SEED + t (t=1..20); pre-capture probes REP_SEED + 1000 + s; branch probes REP_SEED + 2000 + 100*arm + s (arm 0..3); erasure probes REP_SEED + 100000 + 100c + 10p + s (p 0..3, s in {0,1}) with c DISTINCT PER STAGE: Stage E1 c in {5,15,25}; Stage E2 c in {5,15,28} (F1 amendment - final endpoint 28); max offset < 200,000 (E2 c=28 -> 102,831, collision-free)"
  },
  "sign_off_scope_binding": "the implementation sign-off covers the software implementation ONLY, not biological validity or efficacy; this experiment is the evidence that would address those; execution requires a FRESH authorization naming the combined binding digest",
  "status": "FROZEN PREREGISTRATION B1 - NOT EXECUTED (PROTOCOL DEVELOPMENT ONLY)",

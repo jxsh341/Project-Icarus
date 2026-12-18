@@ -5,24 +5,27 @@
   "C3: COMPLETE run-007 identity - full untruncated pristine sha256 (weight_matrix_hash recipe) + raw .npz file sha256, exact equality of BOTH at preflight; the truncated prefix 384406e9... demoted to legacy reference",
   "F1 (dry-run defect, amendment APPROVED): E2 measurement schedule {5,15,25} -> {5,15,28} - 766*exp(-28) ~ 4.7e-10 < 1e-9 makes the flooring endpoint reachable across the entire permitted weight range; criteria renamed f_meas28_E2/aloneB28/aloneA28; physical erasure requirement NOT weakened; probe COUNT unchanged",
   "F2 (dry-run defect, amendment APPROVED): D3 monotoneity restricted to arm-0 vs arm-10 (measurable decay while capture is possible); arm-40 below-bar retained as expiry criterion; arms 20/40 descriptive only (below-threshold baseline noise, not decay evidence)",
-  "Harness corrections (execution-readiness): execution path CONNECTED to main() (grant-gated, L0 quarantine, VERDICT.json); probe-level durable accounting (each probe counted and committed BEFORE launch)"
+  "F3 (successor-2 review): seed_space_frozen.usage corrected - E1 c in {5,15,25} distinguished from E2 c in {5,15,28} in the CONTROLLING JSON",
+  "Harness corrections (execution-readiness): execution path CONNECTED to main() (grant-gated, L0 quarantine, VERDICT.json); probe-level durable accounting (each probe counted and committed BEFORE launch)",
+  "Harness corrections (execution-readiness review): CRYPTOGRAPHIC grant verification (ssh-keygen -Y signature over the canonical grant body against the PINNED approver public key - a status string is never accepted as authorization); CONCURRENCY-SAFE accounting (exclusive ExecutionLock with PID liveness + stale-lock steal logging; second live invocation REFUSES; atomic ledger writes via temp+os.replace); seed-usage consistency (this correction F3)"
  ],
  "binding_rule": "the combined binding digest is the SOLE current B1 identity; BOTH representations hashed and bound; the JSON is the controlling representation; if the two disagree the protocol is INVALID and must be re-frozen - no execution under either representation",
- "combined_binding_digest": "44fe5e91773493d4ebe1d649efed6c31778f83d56976f344e31479226912a0de",
+ "combined_binding_digest": "295360f481acb2af7c77cf6ee7ca4cc07b0b7a9ca83afcc9201e9aa5c4d81197",
  "design_sources": [
   "docs/arc_wp01/TAG_AND_CAPTURE_DESIGN.md (formulation B1)",
   "signed-off implementation commit 32936053590341a41082104e8cb9abc4ef6bf9d7"
  ],
  "frozen": "2026-12-18",
  "implementation_binding_location": "results/arc_wp01/tag_capture_b1_protocol.json key 'implementation_binding'",
- "json_sha256": "bedb554577cf386920ac815f4a1c2e0637b4214061d26bb7fd39d28af1f98980",
+ "json_sha256": "82f6f4596519ad145748498790692a5a2c09702b8bb7f0ea47ba329eb229d9a3",
  "markdown_sha256": "709554b4647d6036b11986cdcba31add6604731c5d0514b20e459cebb06696af",
  "package": "ICARUS-ARC 2.0 / B1 tag-and-capture preregistration",
  "protocol_doc": "docs/arc_wp01/TAG_CAPTURE_B1_PREREG.md",
  "rep_seeds_location": "results/arc_wp01/tag_capture_b1_protocol.json key 'rep_seeds_frozen'",
- "status": "FROZEN B1 SUCCESSOR-2 - NOT EXECUTED; execution requires a FRESH authorization naming THIS combined binding digest (the implementation sign-off and harness-construction authorization authorize no experiment)",
+ "status": "FROZEN B1 SUCCESSOR-3 - NOT EXECUTED; execution requires a FRESH authorization naming THIS combined binding digest (the implementation sign-off and harness-construction authorization authorize no experiment)",
  "supersedes": [
   "2390430a79dc14a0149f897b3a2b4d1a2d06ce0ac09ce2b2a4dc917fa5caf1b2 (B1 prereg v1; CONDITIONALLY ACCEPTED - three adjudication corrections applied)",
-  "d0cdc456c0c3864eef2690310ad6a54459a735979b7afc7fd99c571f5875f0e9 (B1 prereg successor-1, ACCEPTED FINAL; superseded by the F1/F2 defect amendments in this successor-2)"
+  "d0cdc456c0c3864eef2690310ad6a54459a735979b7afc7fd99c571f5875f0e9 (B1 prereg successor-1, ACCEPTED FINAL; superseded by the F1/F2 defect amendments)",
+  "44fe5e91773493d4ebe1d649efed6c31778f83d56976f344e31479226912a0de (B1 prereg successor-2, CONDITIONALLY ACCEPTED; superseded by the seed-usage consistency correction + harness execution-readiness corrections)"
  ]
 }
