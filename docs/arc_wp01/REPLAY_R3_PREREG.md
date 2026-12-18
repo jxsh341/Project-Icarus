@@ -23,11 +23,12 @@ Machine-readable twin: `results/arc_wp01/replay_r3_protocol.json`. **Dual bindin
 
 **Frozen L1 semantics:** `window_hops = 1` (the frozen definition) means legitimate plastic updates are **cue-incident edges** — `(idx(cue), j)` where j is one of the cue's row targets that co-fired. The A2 cue's row in the pristine matrix has **47 one-hop postsynaptic targets**.
 
-**ENFORCED trajectory gate (all four, per episode, read-only):**
+**ENFORCED structural eligibility gate (conditions 1–3 only, per episode, read-only):**
 1. every modified edge (vs R1CK) is **A2-cue-incident**: `i == idx_of[14094]`;
 2. every modified edge's postsynaptic target `j` ∈ the A2 cue's one-hop postsynaptic target set (47 cells, index space);
-3. the modified-edge set is **disjoint from A1's 25-edge footprint** (overlap = 0);
-4. post-episode aloneB response ≥ 41.5 Hz (worst-case of the 2 probe seeds); the response *value* is reported descriptively.
+3. the modified-edge set is **disjoint from A1's 25-edge footprint** (overlap = 0).
+
+**Acquisition outcome — explicitly NOT a gate:** the post-episode aloneB response (worst-case of the 2 probe seeds) belongs **exclusively** to Axis A's per-repetition success definition. A response below 41.5 Hz with clean structure (conditions 1–3 all pass) is **not** a violation and triggers nothing: the deficit stays positive and the scheduler launches the next episode, subject to the eight-episode budget. **E7 is triggered by structural violations of conditions 1–3 only — never by an unsuccessful acquisition episode.**
 
 **E7 (unchanged):** violation of 1–3 → quarantine the episode set + ONE re-episode under a new label (failed attempt permanently logged); persistent → suspend + adjudicate. Legitimate consolidation and equivalence failure cannot be confused: the comparator is structural (cue-incident + confined + disjoint), and each episode's edge-identity hash is additionally **reported descriptively** against the recorded families (P4b: 37-edge `d27905a1…` 3/4, 38-edge `f86003df…` 1/4; WP01-C: same two identities in 8/8) — match or mismatch is reported, neither suspends.
 

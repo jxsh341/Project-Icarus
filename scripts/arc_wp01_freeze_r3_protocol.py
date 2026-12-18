@@ -54,10 +54,10 @@ protocol = {
                       "erasure_probes": "seeds REP_SEED + 100000 + 100c + 10p + s, c in {5,15,25}, p in 0..3, s in {0,1}"},
   "trajectory_gate_frozen_R3": {
     "orientation_verified": "(i,j) = presynaptic i -> postsynaptic j (fly/dynamics/lif.py kick delivery getrow(i); fly/training.py leg-1 observe_rate_pair(ci, tgt_idx)); ALL edge endpoints are INDICES into node_ids - bodyId sets mapped through idx_of before comparison",
-    "enforced_per_episode_readonly": ["(1) every modified edge (vs R1CK) A2-cue-incident: i == idx_of[14094]",
+    "structural_eligibility_gate_ENFORCED_per_episode_readonly": ["(1) every modified edge (vs R1CK) A2-cue-incident: i == idx_of[14094]",
                                        "(2) every modified edge's postsynaptic target j in the A2 cue's one-hop postsynaptic target set (47 cells, index space)",
-                                       "(3) modified-edge set disjoint from A1's 25-edge footprint (overlap = 0)",
-                                       "(4) post-episode aloneB >= 41.5 Hz (worst-case of 2 probe seeds); value reported descriptively"],
+                                       "(3) modified-edge set disjoint from A1's 25-edge footprint (overlap = 0)"],
+    "acquisition_outcome_NOT_A_GATE": "the post-episode aloneB response (worst-case of the 2 probe seeds) belongs EXCLUSIVELY to Axis A's per-repetition success definition; a response below 41.5 Hz with clean structure (conditions 1-3 all pass) is NOT a violation and triggers nothing - the deficit stays positive and the scheduler launches the next episode, subject to the eight-episode budget; E7 is triggered by structural violations of conditions 1-3 only, NEVER by an unsuccessful acquisition episode",
     "E7": "violation of (1)-(3) -> quarantine episode set + ONE re-episode under a new label (failed attempt permanently logged); persistent -> suspend + adjudicate",
     "descriptive_reporting": "per-episode edge-identity hash reported against recorded families (P4b 37-edge d27905a1... 3/4, 38-edge f86003df... 1/4; WP01-C same two identities 8/8) - match/mismatch reported, neither suspends",
     "PRE_LAUNCH_GATE_VALIDATION_BINDING": "before ANY launch the gate code must PASS on recorded precedent artifacts: (i) P4b recorded episode states (results/phase7p4b/rep_r{0..3}/combined.npz vs R1CK), (ii) WP01-C recorded episode states (results/arc_wp01/replay_exec/*/ckpt_e1 finals vs R1CK); validation failure = NO LAUNCH, defect goes to adjudication"},
@@ -106,6 +106,7 @@ man = {
   "frozen": "2026-12-17",
   "r3_corrections": [
     "C1: eligibility gate defined precisely (cue-incident, one-hop target confinement, index space, verified orientation) - the WP01-C defect fixed",
+    "C1b (adjudication correction): structural eligibility gate = conditions 1-3 ONLY (per-episode, enforced); the aloneB >= 41.5 acquisition criterion belongs EXCLUSIVELY to Axis A's per-repetition success definition - a below-bar episode with clean structure lets the scheduler continue within the 8-episode budget; E7 = structural violations of 1-3 only, never an unsuccessful acquisition episode",
     "C2: cumulative workload accounting across attempts (ceiling judged on the cumulative total)",
     "C3: PRE-LAUNCH GATE VALIDATION binding (gate must pass on recorded precedent artifacts before any launch)",
     "C4: fresh repetition-seed space (20261223, 20-24M) - independent replication, not a deterministic rerun",
