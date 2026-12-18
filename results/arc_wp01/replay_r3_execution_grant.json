@@ -68,7 +68,10 @@
   "causal-comparison boundary: P4's 1-2/4 AND the WP01-C observations are historical/prior; all superiority claims descriptive only",
   "the suspended WP01-C grant (results/arc_wp01/execution_grant.json) remains SUSPENDED and authorizes nothing; this grant is the only live authority path, and only after verification"
  ],
- "agent_representation": "This record was created by the agent to record the reviewer's protocol approval verbatim and bind the fresh authorization path to the R3 digest. The grant is NOT verified and execution has NOT commenced; the agent will not represent execution as authorized until the reviewer verifies this grant in-thread.",
+ "agent_representation_history": [
+   {"at": "1605068", "state": "This record was created by the agent to record the reviewer's protocol approval verbatim and bind the fresh authorization path to the R3 digest. The grant was NOT verified and execution had NOT commenced; the agent would not represent execution as authorized until the reviewer verified the grant in-thread."}
+ ],
+ "agent_representation": "This record initially described a pending state (not verified, not commenced). That state is historical: the reviewer verified the grant in-thread (FINAL REVIEWER DECISION: GRANTED), execution was authorized and COMPLETED under this grant (8 repetitions, both axes successful, 47.4 min), and the result was certified protocol-conformant (R3 CERTIFICATION GRANTED). This sentence supersedes the original pending representation as of the R3 closeout.",
  "created": "2026-12-17",
  "grant_sha256_note": "this file's own sha256 is workflow metadata, not a protocol identity; the protocol identity remains the R3 combined binding digest above"
 }
