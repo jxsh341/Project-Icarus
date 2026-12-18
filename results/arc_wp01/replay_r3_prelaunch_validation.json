@@ -1,0 +1,102 @@
+{
+ "orientation": "pre=row (verified); endpoints are node_ids INDICES",
+ "precedents": {
+  "p4b_rep_r0": {
+   "n": 37,
+   "cue_incident": true,
+   "one_hop_confined": true,
+   "a1_disjoint": true,
+   "pass": true,
+   "sha": "d27905a168750fc4"
+  },
+  "p4b_rep_r1": {
+   "n": 37,
+   "cue_incident": true,
+   "one_hop_confined": true,
+   "a1_disjoint": true,
+   "pass": true,
+   "sha": "d27905a168750fc4"
+  },
+  "p4b_rep_r2": {
+   "n": 38,
+   "cue_incident": true,
+   "one_hop_confined": true,
+   "a1_disjoint": true,
+   "pass": true,
+   "sha": "f86003df0350f8bb"
+  },
+  "p4b_rep_r3": {
+   "n": 37,
+   "cue_incident": true,
+   "one_hop_confined": true,
+   "a1_disjoint": true,
+   "pass": true,
+   "sha": "d27905a168750fc4"
+  },
+  "wp01c_calibration_r0": {
+   "n": 37,
+   "cue_incident": true,
+   "one_hop_confined": true,
+   "a1_disjoint": true,
+   "pass": true,
+   "sha": "d27905a168750fc4"
+  },
+  "wp01c_calibration_r1": {
+   "n": 37,
+   "cue_incident": true,
+   "one_hop_confined": true,
+   "a1_disjoint": true,
+   "pass": true,
+   "sha": "d27905a168750fc4"
+  },
+  "wp01c_calibration_r2": {
+   "n": 37,
+   "cue_incident": true,
+   "one_hop_confined": true,
+   "a1_disjoint": true,
+   "pass": true,
+   "sha": "d27905a168750fc4"
+  },
+  "wp01c_calibration_r3": {
+   "n": 37,
+   "cue_incident": true,
+   "one_hop_confined": true,
+   "a1_disjoint": true,
+   "pass": true,
+   "sha": "d27905a168750fc4"
+  },
+  "wp01c_validation_r0": {
+   "n": 38,
+   "cue_incident": true,
+   "one_hop_confined": true,
+   "a1_disjoint": true,
+   "pass": true,
+   "sha": "f86003df0350f8bb"
+  },
+  "wp01c_validation_r1": {
+   "n": 37,
+   "cue_incident": true,
+   "one_hop_confined": true,
+   "a1_disjoint": true,
+   "pass": true,
+   "sha": "d27905a168750fc4"
+  },
+  "wp01c_validation_r2": {
+   "n": 38,
+   "cue_incident": true,
+   "one_hop_confined": true,
+   "a1_disjoint": true,
+   "pass": true,
+   "sha": "f86003df0350f8bb"
+  },
+  "wp01c_validation_r3": {
+   "n": 37,
+   "cue_incident": true,
+   "one_hop_confined": true,
+   "a1_disjoint": true,
+   "pass": true,
+   "sha": "d27905a168750fc4"
+  }
+ },
+ "ALL_PRECEDENTS_PASS": true
+}
