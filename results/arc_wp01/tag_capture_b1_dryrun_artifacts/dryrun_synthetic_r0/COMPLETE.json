@@ -4,8 +4,8 @@
  "axes": {
   "D1": true,
   "D2": true,
-  "D3": false,
-  "D4": false
+  "D3": true,
+  "D4": true
  },
  "ledger": {
   "trials": 20,

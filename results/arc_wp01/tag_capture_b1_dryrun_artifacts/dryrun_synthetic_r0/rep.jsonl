@@ -75,13 +75,13 @@
 {"event": "probe", "probe": "E2_c15_cosA_1", "seed": 26581806, "mn9_hz": 0.0}
 {"event": "probe", "probe": "E2_c15_cosB_0", "seed": 26581815, "mn9_hz": 0.0}
 {"event": "probe", "probe": "E2_c15_cosB_1", "seed": 26581816, "mn9_hz": 0.0}
-{"event": "probe", "probe": "E2_c25_aloneA_0", "seed": 26582785, "mn9_hz": 0.0}
-{"event": "probe", "probe": "E2_c25_aloneA_1", "seed": 26582786, "mn9_hz": 0.0}
-{"event": "probe", "probe": "E2_c25_aloneB_0", "seed": 26582795, "mn9_hz": 0.0}
-{"event": "probe", "probe": "E2_c25_aloneB_1", "seed": 26582796, "mn9_hz": 0.0}
-{"event": "probe", "probe": "E2_c25_cosA_0", "seed": 26582805, "mn9_hz": 0.0}
-{"event": "probe", "probe": "E2_c25_cosA_1", "seed": 26582806, "mn9_hz": 0.0}
-{"event": "probe", "probe": "E2_c25_cosB_0", "seed": 26582815, "mn9_hz": 0.0}
-{"event": "probe", "probe": "E2_c25_cosB_1", "seed": 26582816, "mn9_hz": 0.0}
-{"event": "stage_E2", "f_meas25_E2": 0.0, "aloneB25_E2": [0.0, 0.0], "a1_preserved": true, "pass": false}
-{"event": "decision_table_row", "D1": true, "D2": true, "D3": false, "D4": false}
+{"event": "probe", "probe": "E2_c28_aloneA_0", "seed": 26583085, "mn9_hz": 0.0}
+{"event": "probe", "probe": "E2_c28_aloneA_1", "seed": 26583086, "mn9_hz": 0.0}
+{"event": "probe", "probe": "E2_c28_aloneB_0", "seed": 26583095, "mn9_hz": 0.0}
+{"event": "probe", "probe": "E2_c28_aloneB_1", "seed": 26583096, "mn9_hz": 0.0}
+{"event": "probe", "probe": "E2_c28_cosA_0", "seed": 26583105, "mn9_hz": 0.0}
+{"event": "probe", "probe": "E2_c28_cosA_1", "seed": 26583106, "mn9_hz": 0.0}
+{"event": "probe", "probe": "E2_c28_cosB_0", "seed": 26583115, "mn9_hz": 0.0}
+{"event": "probe", "probe": "E2_c28_cosB_1", "seed": 26583116, "mn9_hz": 0.0}
+{"event": "stage_E2", "f_meas28_E2": 1.0, "aloneB28_E2": [0.0, 0.0], "a1_preserved": true, "pass": true}
+{"event": "decision_table_row", "D1": true, "D2": true, "D3": true, "D4": true}

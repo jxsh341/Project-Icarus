@@ -1,11 +1,13 @@
 {
  "E2_acceptance_criteria_BINDING": {
-  "a1_preservation": "A1's 25 edges bit-identical to their post-E1 values AND aloneA25(E2) all exactly 0 Hz",
-  "aloneB25_E2": "all exactly 0 Hz (A2's cue-alone response zeroed)",
-  "f_meas25_E2": ">= 0.973 (fraction of A2's captured edges floored after the 25-cycle decay)",
+  "a1_preservation": "A1's 25 edges bit-identical to their post-E1 values AND aloneA28(E2) all exactly 0 Hz",
+  "aloneB28_E2": "all exactly 0 Hz (A2's cue-alone response zeroed)",
+  "f_meas28_E2": ">= 0.973 (fraction of A2's captured edges floored after the 28-cycle decay)",
   "failure_disposition": "E2 FAILURE = terminal scientific NEGATIVE result, SYMMETRIC with E1 (preserved, not an incident)",
   "guard": "silent",
-  "no_invention_rule": "the harness may not invent or adjust these criteria"
+  "measurement_schedule_F1_amendment": "cycles {5, 15, 28} - endpoint moved 25 -> 28 because 766*exp(-28) ~ 4.7e-10 < 1e-9 makes the physical flooring endpoint reachable across the ENTIRE permitted weight range (up to w_max=766); 25 cycles could not floor captured weights >= 80 (the full-strength capture scale: pristine + eta_c*c_max); probe COUNT unchanged (24/stage - the endpoint moved, no probe added)",
+  "no_invention_rule": "the harness may not invent or adjust these criteria",
+  "physical_requirement_not_weakened": "the 1e-9 magnitude floor and erasure semantics are UNCHANGED"
  },
  "a1_identity": {
   "association": "GNG521",
@@ -63,8 +65,8 @@
  "decision_axes_independent": {
   "D1_capture": "post-capture aloneB (delay arm 0, worst-case of 2 seeds) >= 41.5 Hz - consolidation without re-presentation",
   "D2_specificity_isolation": "ALL of: (i) A1's 25 edges bit-identical to R1CK after every branch; (ii) all non-tagged structural edges bit-identical after every branch; (iii) shuffled-C control branch bit-identical to the post-tag state",
-  "D3_temporal_validity": "BOTH of: (i) median post-capture aloneB non-increasing across arms {0,10,20,40}; (ii) arm 40 below 41.5 Hz (worst-case) - capture expired at 2*tau",
-  "D4_erasure_compatibility_BINDING": "ON THE DESIGNATED ARM-0 BRANCH. Stage E1: f_meas25 >= 0.973 AND aloneA25 all exactly 0 Hz AND A2's captured edges bit-unchanged through A1's decay AND guard silent; FAILURE = terminal scientific NEGATIVE result (preserved), not an incident. Stage E2 (same binding status, explicit criteria key E2_acceptance_criteria_BINDING): f_meas25_E2 >= 0.973, aloneB25(E2) = 0 Hz, A1 bit-identical to post-E1 and aloneA25(E2) = 0 Hz; E2 FAILURE = terminal scientific NEGATIVE result, symmetric with E1",
+  "D3_temporal_validity_F2_amendment": "BOTH of: (i) median aloneB at ARM 0 >= median at ARM 10 - measurable temporal decay while capture remains possible; (ii) arm 40 below 41.5 Hz (worst-case) - capture expired beyond the eligibility window (tags decay below theta_tag at d > tau*ln(2) ~ 13.86 steps); ARMS 20 AND 40 ARE DESCRIPTIVE ONLY and do NOT enter the monotonicity calculation - beyond the capture threshold they measure unconsolidated-baseline noise, not a decaying capture effect",
+  "D4_erasure_compatibility_BINDING": "ON THE DESIGNATED ARM-0 BRANCH. Stage E1: f_meas25 >= 0.973 AND aloneA25 all exactly 0 Hz AND A2's captured edges bit-unchanged through A1's decay AND guard silent; FAILURE = terminal scientific NEGATIVE result (preserved), not an incident. Stage E2 (same binding status, explicit criteria key E2_acceptance_criteria_BINDING, F1-amended schedule cycles {5,15,28}): f_meas28_E2 >= 0.973, aloneB28(E2) = 0 Hz, A1 bit-identical to post-E1 and aloneA28(E2) = 0 Hz; E2 FAILURE = terminal scientific NEGATIVE result, symmetric with E1",
   "per_axis_verdict": ">= 3/4 calibration repetitions pass; validation same definition, separate, replicates without upgrade/downgrade; never pooled; MIXED stays MIXED",
   "reachability_rule_BINDING": "harness emits the per-repetition D1xD2xD3xD4 joint table (16 cells) and runs a reachability pass; an arithmetically unreachable cell = broken pipeline = incident class E9, NOT a hypothesis outcome"
  },

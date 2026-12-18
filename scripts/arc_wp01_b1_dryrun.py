@@ -140,8 +140,8 @@ def main() -> int:
                      "aloneA25": rep["phases"]["stage_E1"]["aloneA25"],
                      "a2_captured_unchanged": rep["phases"]["stage_E1"]["a2_captured_unchanged"],
                      "pass": rep["phases"]["stage_E1"]["pass"]},
-        "stage_E2": {"f_meas25_E2": rep["phases"]["stage_E2"]["f_meas25_E2"],
-                     "aloneB25_E2": rep["phases"]["stage_E2"]["aloneB25_E2"],
+        "stage_E2": {"f_meas28_E2": rep["phases"]["stage_E2"]["f_meas28_E2"],
+                     "aloneB28_E2": rep["phases"]["stage_E2"]["aloneB28_E2"],
                      "a1_preserved": rep["phases"]["stage_E2"]["a1_preserved"],
                      "pass": rep["phases"]["stage_E2"]["pass"]},
         "decision_table_row": rep["decision_table_row"],
@@ -244,8 +244,9 @@ def main() -> int:
         "stage_E1_machinery_exact": (sp["stage_E1"]["f_meas25"] == 1.0
                                      and sp["stage_E1"]["aloneA25"] == [0.0, 0.0]
                                      and sp["stage_E1"]["a2_captured_unchanged"]),
-        "stage_E2_machinery_exact": sp["stage_E2"]["a1_preserved"]
-                                    and sp["stage_E2"]["aloneB25_E2"] == [0.0, 0.0],
+        "stage_E2_machinery_exact_F1_amended": (sp["stage_E2"]["a1_preserved"]
+                                                and sp["stage_E2"]["aloneB28_E2"] == [0.0, 0.0]
+                                                and sp["stage_E2"]["f_meas28_E2"] >= 0.973),
         "decision_table_emitted": bool(sp["decision_table_row"]),
         "negative_controls": e7_fired and e8_fired and e5_detected is True and refused,
         "ledger_isolation_and_ceiling": (
@@ -255,62 +256,46 @@ def main() -> int:
     results["harness_mechanics"] = mechanics_checks
     results["harness_mechanics_PASS"] = bool(all(mechanics_checks.values()))
 
-    # FINDINGS for adjudication - the dry run exposed concrete defects in the
-    # FROZEN PROTOCOL's endpoints (not the harness). Per the adjudication's
-    # own clause ("no further design-review loop is warranted unless the
-    # harness reveals a concrete defect"), these go back to the reviewer.
-    max_floorable = 1e-9 / math.exp(-25.0)  # max w that floors in 25 cycles
+    # AMENDMENTS DEMONSTRATED (F1/F2 approved): the dry run demonstrates the
+    # revised E2 endpoint and the revised D3 decision logic on the synthetic
+    # substrate, replacing the earlier findings (resolved by adjudication).
     synth_captured_w = 40.0 + H.TAG_CFG.eta_c * H.TAG_CFG.c_max
-    results["findings_for_adjudication"] = {
-        "F1_E2_endpoint_arithmetically_unreachable": {
-            "defect": "E2's f_meas25_E2 >= 0.973 criterion cannot be met by a "
-                      "full-strength captured representation under the frozen "
-                      "1e-9 magnitude floor and 25-cycle decay",
-            "arithmetic": f"max floorable weight in 25 cycles = 1e-9/exp(-25) = "
-                          f"{max_floorable:.2f}; captured edge weight = pristine + "
-                          f"eta_c*c_max = pristine + 80 >= 80 on the REAL substrate "
-                          f"-> w*exp(-25) >= 1.11e-9 > 1e-9 -> NEVER floored -> "
-                          f"E2 = guaranteed terminal NEGATIVE on every repetition",
-            "synthetic_evidence": f"captured w = {synth_captured_w} -> "
-                                  f"{synth_captured_w * math.exp(-25.0):.3e} > 1e-9; "
-                                  f"observed f_meas25_E2 = "
-                                  f"{sp['stage_E2']['f_meas25_E2']} with aloneB25_E2 "
-                                  f"= {sp['stage_E2']['aloneB25_E2']} (criterion ii "
-                                  f"passes; criterion i is unreachable)",
-            "status": "E2 as frozen would convert the binding erasure axis into a "
-                      "guaranteed negative - an endpoint defect, not a mechanism "
-                      "failure; requires adjudication (e.g. more cycles, a "
-                      "relative floor, or a criterion on the A2 RESPONSE) before "
-                      "any execution authorization",
+    results["amendments_demonstrated"] = {
+        "F1_E2_endpoint_at_28_cycles": {
+            "arithmetic": f"captured w = {synth_captured_w} -> "
+                          f"{synth_captured_w * math.exp(-28.0):.3e} < 1e-9 "
+                          f"(floored); full range check: 766*exp(-28) = "
+                          f"{766 * math.exp(-28.0):.3e} < 1e-9 - reachable "
+                          f"across the ENTIRE permitted weight range",
+            "observed": f"f_meas28_E2 = {sp['stage_E2']['f_meas28_E2']} "
+                        f"(>= 0.973 criterion), aloneB28_E2 = "
+                        f"{sp['stage_E2']['aloneB28_E2']}, a1_preserved = "
+                        f"{sp['stage_E2']['a1_preserved']}, "
+                        f"stage_E2 pass = {sp['stage_E2']['pass']}",
         },
-        "F2_D3_monotoneity_noise_fragile": {
-            "defect": "D3(i) strict non-increasing medians across ALL four arms "
-                      "is unmeetable when arms 20/40 capture NOTHING: with "
-                      "theta_tag=0.5, tags decay below theta at d > tau*ln(2) "
-                      "= 13.86 steps, so arms 20/40 measure the unconsolidated "
-                      "baseline (noise), not a decaying capture effect",
-            "synthetic_evidence": f"medians {sp['branches']['0']['probes']} / "
-                                  f"{sp['branches']['10']['probes']} / "
-                                  f"{sp['branches']['20']['probes']} / "
-                                  f"{sp['branches']['40']['probes']} - captured_n "
-                                  f"= 0 at arms 20/40; baseline-noise inversion "
-                                  f"(25.5 -> 28) breaks strict monotoneity",
-            "status": "D3(i) needs a scope decision from the reviewer (e.g. "
-                      "monotoneity required only across above-threshold arms "
-                      "0 vs 10, with arm-40 below-bar already covering expiry); "
-                      "requires adjudication before any execution authorization",
+        "F2_D3_revised_logic": {
+            "rule": "D3(i) = median(arm 0) >= median(arm 10); D3(ii) = arm-40 "
+                    "worst-case < 41.5; arms 20/40 descriptive only",
+            "observed": f"arm-0 probes {sp['branches']['0']['probes']} "
+                        f"(median {np.median(sp['branches']['0']['probes'])}) "
+                        f">= arm-10 probes {sp['branches']['10']['probes']} "
+                        f"(median {np.median(sp['branches']['10']['probes'])}); "
+                        f"arm-40 probes {sp['branches']['40']['probes']} "
+                        f"(max {max(sp['branches']['40']['probes'])} < 41.5); "
+                        f"arms 20/40 captured_n = 0 (below-threshold baseline, "
+                        f"excluded from monotonicity)",
         },
     }
     results["DRYRUN_VERDICT"] = (
-        "HARNESS MECHANICS VALIDATED; TWO CONCRETE FROZEN-PROTOCOL DEFECTS "
-        "EXPOSED (F1 E2 endpoint unreachable at full-strength capture; F2 D3 "
-        "monotoneity noise-fragile below the capture threshold) - returned "
-        "for adjudication; NO execution authorization requested until resolved")
+        "HARNESS MECHANICS VALIDATED ON THE AMENDED PROTOCOL (successor-2): "
+        "revised E2 endpoint (28 cycles) demonstrated reachable and passing; "
+        "revised D3 logic demonstrated; execution-gate refusal re-confirmed; "
+        "harness returned for the execution-authorization decision")
     OUT.write_text(json.dumps(results, indent=1), encoding="utf-8")
     print("HARNESS MECHANICS:", "PASS" if results["harness_mechanics_PASS"] else "FAIL",
           flush=True)
-    print("FINDINGS:", len(results["findings_for_adjudication"]),
-          "concrete frozen-protocol defects -> returned for adjudication", flush=True)
+    print("AMENDMENTS DEMONSTRATED:", len(results["amendments_demonstrated"]),
+          "(F1 E2@28 cycles, F2 revised D3)", flush=True)
     print("evidence:", OUT, flush=True)
     return 0 if results["harness_mechanics_PASS"] else 3
 

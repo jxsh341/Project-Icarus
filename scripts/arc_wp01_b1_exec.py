@@ -45,15 +45,17 @@ from scipy import sparse
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from fly.dynamics.lif import LIFParams, simulate_lif  # noqa: E402
-from fly.plasticity import PlasticityGuard, StabilityThresholds  # noqa: E402
+from fly.plasticity import (HebbianRule, PlasticityConfig, PlasticityGuard,  # noqa: E402
+                            Semantics, StabilityThresholds)
 from fly.tag_capture import (CaptureMode, EligibilityTags, TagConfig,  # noqa: E402
                              capture, erase_pathway)
 from fly.training import TrainingRun, weight_matrix_hash  # noqa: E402
 
 # ---- frozen identities (from results/arc_wp01/tag_capture_b1_manifest.json) ----
-COMBINED = "d0cdc456c0c3864eef2690310ad6a54459a735979b7afc7fd99c571f5875f0e9"
-MD_SHA = "5dd38f5d2e441544043c1b232914b189b8340b3c051c7b2c784a0533445be349"
-JSON_SHA = "14e98a65b9c29057de73ac18586ea20322bf5b7c24a751716db686aa61b3ed47"
+# SUCCESSOR-2 (F1/F2 amendments) - computed by the freeze script, read from its output:
+COMBINED = "44fe5e91773493d4ebe1d649efed6c31778f83d56976f344e31479226912a0de"
+MD_SHA = "709554b4647d6036b11986cdcba31add6604731c5d0514b20e459cebb06696af"
+JSON_SHA = "bedb554577cf386920ac815f4a1c2e0637b4214061d26bb7fd39d28af1f98980"
 MODULE_SHA = "d37029e2db7a00062b7fa64b0e19f0bc773c419941d9a8da17a83bad854ae69c"
 RUN007_PRISTINE_FULL = "384406e9278ae0c06a6dbb26e5aef9b8dc2bf1b008f436d521a5c002cdde0b9e"
 RUN007_FILE_SHA = "48d01c780b07d3dd8d5bc6e8d86cc8bd224d82e74cd026ec42e286aef639dfc1"
@@ -71,7 +73,11 @@ CUE_A = (15957, 16327)   # GNG521 (A1, loaded - never stimulated as cue)
 CUE_B = (14094,)         # GNG491 (A2, tag-established then capture-consolidated)
 BAR = 41.5
 N_TAG_TRIALS = 20
-ERASE_CYCLES = (5, 15, 25)
+ERASE_CYCLES = (5, 15, 25)   # Stage E1 (unchanged from the frozen prereg)
+E2_CYCLES = (5, 15, 28)      # Stage E2 (F1 amendment: endpoint 25 -> 28 cycles,
+                             # the minimum making the flooring endpoint reachable
+                             # across the ENTIRE permitted weight range:
+                             # 766*exp(-28) ~ 4.7e-10 < 1e-9; probe COUNT unchanged)
 PTYPES = ("aloneA", "aloneB", "cosA", "cosB")
 F_MIN = 0.973
 CEILING = {"trials": 160, "probes": 464, "erasure_stages": 16}
@@ -137,8 +143,17 @@ def v_clip_expected(w0: float, delta: float, w_max: float) -> float:
     return float(min(abs(new), w_max)) * (1.0 if w0 > 0 else -1.0)
 
 
-def probe(matrix, node_ids, lif_params, cue, sugar, seed, guard, log, event):
-    """One readout probe; E3 on guard; ledger counted by caller."""
+def probe(matrix, node_ids, lif_params, cue, sugar, seed, guard, log, event,
+          ledger, commit_ledger):
+    """One readout probe. PROBE-LEVEL DURABLE ACCOUNTING (harness correction):
+    the probe is counted in the persistent ledger and the ledger committed
+    BEFORE the probe launches, so a guard failure or interruption partway
+    through a batch cannot leave an already-launched probe absent from the
+    cumulative accounting. E3 on guard."""
+    if ledger["probes"] + 1 > CEILING["probes"]:
+        raise Suspend(f"cumulative probe ceiling exceeded: {ledger}")
+    ledger["probes"] += 1
+    commit_ledger()
     cue2 = list(sugar) if sugar else None
     res = simulate_lif(matrix, node_ids, lif_params, 1000.0,
                        stimulated=list(cue),
@@ -230,11 +245,9 @@ def run_repetition(pristine, node_ids, base_m, rank_a, cue_idx, cue_targets,
 
     # ---- phase 2: pre-capture probe (descriptive, NOT a gate) ----
     pre = [probe(base_m, node_ids, lif_params, CUE_B, None,
-                 rep_seed + 1000 + s, guard, logj, f"pre_{s}")
+                 rep_seed + 1000 + s, guard, logj, f"pre_{s}",
+                 ledger, commit_ledger)
            for s in (0, 1)]
-    for _ in pre:
-        ledger["probes"] += 1
-    commit_ledger()
     rep["phases"]["pre_capture"] = {"aloneB_hz": pre}
 
     # ---- phase 3: FOUR independent capture branches + shuffled-C control ----
@@ -265,9 +278,7 @@ def run_repetition(pristine, node_ids, base_m, rank_a, cue_idx, cue_targets,
             raise Suspend(f"E5 branch leakage in {rep_name} arm {d}")
         probes = [probe(captured_m, node_ids, lif_params, CUE_B, None,
                         rep_seed + 2000 + 100 * arm + s, guard, logj,
-                        f"arm{d}_{s}") for s in (0, 1)]
-        ledger["probes"] += 2
-        commit_ledger()
+                        f"arm{d}_{s}", ledger, commit_ledger) for s in (0, 1)]
         branches[d] = {"predicted_n": len(predicted),
                        "captured_n": cap_rep["captured_n"],
                        "probes": probes,
@@ -296,12 +307,20 @@ def run_repetition(pristine, node_ids, base_m, rank_a, cue_idx, cue_targets,
     nontag_ok = all(e in set(tagset) for e in diff_edges)
     d2_pass = bool(a1_intact and nontag_ok and ctrl_bitidentical)
 
-    # ---- decision axes D1, D3 (from branch probes) ----
+    # ---- decision axes D1, D3 (F2 amendment) ----
+    # D3(i): median arm-0 >= median arm-10 (measurable temporal decay while
+    # capture remains possible). Arms 20/40 capture nothing (tags below
+    # theta past d = tau*ln(2) ~ 13.86 steps) and measure unconsolidated-
+    # baseline noise - they are recorded and reported DESCRIPTIVELY and
+    # must NOT enter the monotonicity calculation.
+    # D3(ii): arm-40 below the bar (worst-case = max of the 2 seeds) -
+    # capture expired beyond the eligibility window.
     d1_pass = min(branches[0]["probes"]) >= BAR
-    medians = [float(np.median(branches[d]["probes"])) for d in DELAY_ARMS]
-    monotone = all(medians[i] >= medians[i + 1] for i in range(len(medians) - 1))
+    median_arm0 = float(np.median(branches[0]["probes"]))
+    median_arm10 = float(np.median(branches[10]["probes"]))
+    decay_signal = median_arm0 >= median_arm10
     expired = max(branches[40]["probes"]) < BAR
-    d3_pass = bool(monotone and expired)
+    d3_pass = bool(decay_signal and expired)
 
     # ---- phase 4: Stage E1 - erase A1 (binding) ON THE DESIGNATED ARM-0 STATE ----
     if ledger["erasure_stages"] + 1 > CEILING["erasure_stages"] or \
@@ -320,14 +339,13 @@ def run_repetition(pristine, node_ids, base_m, rank_a, cue_idx, cue_targets,
                 hz = probe(m_c, node_ids, lif_params, cue,
                            SUGAR_FROZEN if sugar else None,
                            rep_seed + 100_000 + 100 * c + 10 * p + s,
-                           guard, logj, f"E1_c{c}_{ptype}_{s}")
+                           guard, logj, f"E1_c{c}_{ptype}_{s}",
+                           ledger, commit_ledger)
                 e1["probes"].append({"cycle": c, "ptype": ptype, "seed":
                                      rep_seed + 100_000 + 100 * c + 10 * p + s,
                                      "mn9_hz": hz})
-                ledger["probes"] += 1
         if c == 25:
             m25_e1 = m_c
-    commit_ledger()
     f_meas25 = sum(1 for e in rank_a if float(m25_e1[e]) == 0.0) / len(rank_a)
     aloneA25 = sorted(x["mn9_hz"] for x in e1["probes"]
                       if x["ptype"] == "aloneA" and x["cycle"] == 25)
@@ -342,15 +360,18 @@ def run_repetition(pristine, node_ids, base_m, rank_a, cue_idx, cue_targets,
     logj({"event": "stage_E1", "f_meas25": e1["f_meas25"],
           "aloneA25": aloneA25, "a2_unchanged": a2_unchanged, "pass": e1_pass})
 
-    # ---- phase 5: Stage E2 - erase A2's captured footprint (BINDING) ----
-    if ledger["erasure_stages"] + 1 > CEILING["erasure_stages"] or \
-            ledger["probes"] + 24 > CEILING["probes"]:
+    # ---- phase 5: Stage E2 - erase A2's captured footprint (BINDING; F1 amendment) ----
+    # Endpoint moved 25 -> 28 cycles (the minimum making the flooring endpoint
+    # reachable across the ENTIRE permitted weight range: 766*exp(-28) ~ 4.7e-10
+    # < 1e-9); probe COUNT unchanged. Probe seeds: rep_seed + 100_000 + 100*c
+    # + 10*p + s with c = 28 -> max offset 102,831 < 200,000, collision-free.
+    if ledger["erasure_stages"] + 1 > CEILING["erasure_stages"]:
         raise Suspend(f"cumulative ceiling exceeded before E2: {ledger}")
     ledger["erasure_stages"] += 1
     commit_ledger()
     e2 = {"probes": [], "footprint": tagset, "footprint_sha": edge_sha(tagset)}
     m_e1_25 = m25_e1
-    for c in ERASE_CYCLES:
+    for c in E2_CYCLES:
         m_c, _ = erase_pathway(m_e1_25, arm0_tags, tagset, decay_fraction=float(c))
         for p, ptype in enumerate(PTYPES):
             cue = CUE_A if ptype.endswith("A") else CUE_B
@@ -359,28 +380,27 @@ def run_repetition(pristine, node_ids, base_m, rank_a, cue_idx, cue_targets,
                 hz = probe(m_c, node_ids, lif_params, cue,
                            SUGAR_FROZEN if sugar else None,
                            rep_seed + 100_000 + 100 * c + 10 * p + s,
-                           guard, logj, f"E2_c{c}_{ptype}_{s}")
+                           guard, logj, f"E2_c{c}_{ptype}_{s}",
+                           ledger, commit_ledger)
                 e2["probes"].append({"cycle": c, "ptype": ptype, "seed":
                                      rep_seed + 100_000 + 100 * c + 10 * p + s,
                                      "mn9_hz": hz})
-                ledger["probes"] += 1
-        if c == 25:
-            m25_e2 = m_c
-    commit_ledger()
-    f_meas25_E2 = sum(1 for e in tagset if float(m25_e2[e]) == 0.0) / len(tagset)
-    aloneB25_E2 = sorted(x["mn9_hz"] for x in e2["probes"]
-                         if x["ptype"] == "aloneB" and x["cycle"] == 25)
-    aloneA25_E2 = sorted(x["mn9_hz"] for x in e2["probes"]
-                         if x["ptype"] == "aloneA" and x["cycle"] == 25)
-    a1_preserved = all(float(m25_e2[e]) == float(m25_e1[e]) for e in rank_a)
-    e2_pass = bool(f_meas25_E2 >= F_MIN and all(v == 0.0 for v in aloneB25_E2)
-                   and a1_preserved and all(v == 0.0 for v in aloneA25_E2))
-    e2.update({"f_meas25_E2": round(f_meas25_E2, 4),
-               "aloneB25_E2": aloneB25_E2, "aloneA25_E2": aloneA25_E2,
+        if c == 28:
+            m28_e2 = m_c
+    f_meas28_E2 = sum(1 for e in tagset if float(m28_e2[e]) == 0.0) / len(tagset)
+    aloneB28_E2 = sorted(x["mn9_hz"] for x in e2["probes"]
+                         if x["ptype"] == "aloneB" and x["cycle"] == 28)
+    aloneA28_E2 = sorted(x["mn9_hz"] for x in e2["probes"]
+                         if x["ptype"] == "aloneA" and x["cycle"] == 28)
+    a1_preserved = all(float(m28_e2[e]) == float(m25_e1[e]) for e in rank_a)
+    e2_pass = bool(f_meas28_E2 >= F_MIN and all(v == 0.0 for v in aloneB28_E2)
+                   and a1_preserved and all(v == 0.0 for v in aloneA28_E2))
+    e2.update({"f_meas28_E2": round(f_meas28_E2, 4),
+               "aloneB28_E2": aloneB28_E2, "aloneA28_E2": aloneA28_E2,
                "a1_preserved": a1_preserved, "pass": e2_pass})
     rep["phases"]["stage_E2"] = e2
-    logj({"event": "stage_E2", "f_meas25_E2": e2["f_meas25_E2"],
-          "aloneB25_E2": aloneB25_E2, "a1_preserved": a1_preserved,
+    logj({"event": "stage_E2", "f_meas28_E2": e2["f_meas28_E2"],
+          "aloneB28_E2": aloneB28_E2, "a1_preserved": a1_preserved,
           "pass": e2_pass})
 
     # ---- decision axes D4 + table (E9 independence/reachability pass) ----
@@ -449,8 +469,17 @@ def preflight(strict: bool = True) -> dict:
     return out
 
 
+REP_SEEDS = {"calibration": [26480285, 27647018, 29591927, 29181241],
+             "validation": [28070742, 28524589, 27156365, 26128911]}  # frozen in the protocol JSON
+
+
 def main() -> int:
-    """REAL execution - gated: refuses to run without an execution grant."""
+    """REAL execution - gated: refuses to run without an execution grant.
+
+    Connected execution path (harness-completion correction): preflight ->
+    substrate load + identity verification -> the eight frozen repetitions
+    (L0 quarantine of incomplete reps, per-rep COMPLETE markers) ->
+    non-aggregating VERDICT.json -> final ledger commit."""
     grant_path = ROOT / "results/arc_wp01/tag_capture_b1_execution_grant.json"
     if not grant_path.exists():
         print("REFUSED: no B1 execution grant exists. Harness construction and "
@@ -463,10 +492,109 @@ def main() -> int:
             grant.get("bound_protocol", {}).get("combined_binding_digest") != COMBINED:
         print("REFUSED: B1 execution grant not VERIFIED for this digest.", flush=True)
         return 4
-    print("EXECUTION GATED - grant present and verified; running preflight", flush=True)
+    t0 = time.time()
+    print(f"B1 execution start {datetime.now(timezone.utc).isoformat()}", flush=True)
     pf = preflight(strict=True)
     print("preflight:", pf, flush=True)
-    raise SystemExit(0)  # execution path completed at authorization time
+
+    # substrate load + identity verification (read-only sources)
+    run007_dir = MAIN / "data/processed/neuprint_snapshots/run-007"
+    pristine = sparse.load_npz(run007_dir / "connectivity_matrix_signed.npz").tocsr()
+    node_ids = np.load(run007_dir / "connectivity_nodes.npy").tolist()
+    lif_params = dataclasses.replace(LIFParams(), r_poisson_Hz=200.0)
+    rule0 = HebbianRule(PlasticityConfig(eta=1e-4, semantics=Semantics.V_CLIP,
+                                         w_max=766.0))
+    r1ck = MAIN / "results/phase2/taskB_r1/ckpt_l1_gng521_feed_0"
+    base_m = TrainingRun.load(r1ck, pristine, node_ids, rule0,
+                              PlasticityGuard(StabilityThresholds(
+                                  max_spikes_per_trial=150_000,
+                                  spontaneous_rate_hz=5.0,
+                                  inh_weight_drift_frac=0.20)),
+                              MN9_L).matrix.copy()
+    rank_a = edges_of(base_m, pristine)
+    if edge_sha(rank_a) != RANK_A_SHA or len(rank_a) != 25:
+        raise Suspend("E1: A1 footprint identity mismatch after R1CK load")
+    idx_of = {n: i for i, n in enumerate(node_ids)}
+    cue_idx = idx_of[CUE_B[0]]
+    cue_targets = set(pristine.getrow(cue_idx).nonzero()[1].tolist())
+
+    OUT.mkdir(parents=True, exist_ok=True)
+    master = OUT / "exec_log.jsonl"
+    acc_path = OUT / "b1_accounting.json"
+    ledger = {"trials": 0, "probes": 0, "erasure_stages": 0, "attempts": 0}
+    if acc_path.exists():
+        ledger.update(json.loads(acc_path.read_text()))
+
+    def commit_ledger():
+        acc_path.write_text(json.dumps(ledger, indent=1), encoding="utf-8")
+
+    def logm(rec):
+        with master.open("a", encoding="utf-8") as fh:
+            fh.write(json.dumps(rec) + "\n")
+
+    ledger["attempts"] += 1
+    commit_ledger()
+    logm({"event": "integrity_ok", "combined_digest": COMBINED,
+          "grant_status": grant["status"], "ledger_at_start": dict(ledger),
+          "started": datetime.now(timezone.utc).isoformat()})
+    if any(ledger[k] > CEILING[k] for k in CEILING):
+        raise Suspend(f"E1: cumulative ledger already at/over ceiling: {ledger}")
+
+    for split in ("calibration", "validation"):
+        for rk, rep_seed in enumerate(REP_SEEDS[split]):
+            rep_name = f"{split}_r{rk}"
+            rep_dir = OUT / rep_name
+            if (rep_dir / "COMPLETE.json").exists():
+                print(f"{rep_name}: pre-existing COMPLETE - skip", flush=True)
+                continue
+            if rep_dir.exists():  # L0: quarantine incomplete, never delete
+                q = OUT / "quarantine" / f"{rep_name}_{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}"
+                q.mkdir(parents=True, exist_ok=True)
+                rep_dir.rename(q / rep_dir.name)
+                logm({"event": "L0_quarantine", "rep": rep_name})
+                commit_ledger()
+            rep = run_repetition(
+                pristine=pristine, node_ids=node_ids, base_m=base_m,
+                rank_a=rank_a, cue_idx=cue_idx, cue_targets=cue_targets,
+                rep_seed=rep_seed, rep_name=rep_name, out_dir=OUT,
+                ledger=ledger, commit_ledger=commit_ledger, log=logm,
+                lif_params=lif_params, strict_preflight=True)
+            logm({"event": "rep_complete", "rep": rep_name,
+                  "axes": rep["decision_table_row"], "ledger": dict(ledger)})
+            print(f"{rep_name} complete: axes={rep['decision_table_row']} "
+                  f"ledger={ledger}", flush=True)
+
+    results = {"calibration": [], "validation": []}
+    for split in ("calibration", "validation"):
+        for rk in range(4):
+            rj = json.loads((OUT / f"{split}_r{rk}" / "rep_result.json").read_text())
+            results[split].append({
+                "rep": rj["rep"], "axes": rj["decision_table_row"],
+                "tagset_n": rj["phases"]["tag"]["tagset_n"],
+                "tagset_sha": rj["phases"]["tag"]["tagset_sha"],
+                "stage_E1_pass": rj["phases"]["stage_E1"]["pass"],
+                "stage_E2_pass": rj["phases"]["stage_E2"]["pass"],
+                "incidents": rj["incidents"]})
+    per_axis = {}
+    for axis in ("D1", "D2", "D3", "D4"):
+        per_axis[axis] = {
+            s: {"pass_reps": sum(1 for r in results[s] if r["axes"][axis]),
+                "rate": sum(1 for r in results[s] if r["axes"][axis]) / 4,
+                "criterion": ">= 3/4; validation replicates without upgrade/downgrade"}
+            for s in ("calibration", "validation")}
+    verdict = {"package": "ICARUS-ARC 2.0 / B1 tag-and-capture",
+               "combined_digest": COMBINED,
+               "cumulative_ledger": dict(ledger), "ceiling": CEILING,
+               "per_rep": results, "per_axis": per_axis,
+               "causal_boundary": "R3 is prior evidence, not a concurrent control; "
+                                  "all comparisons descriptive only",
+               "completed": datetime.now(timezone.utc).isoformat()}
+    (OUT / "VERDICT.json").write_text(json.dumps(verdict, indent=1), encoding="utf-8")
+    commit_ledger()
+    logm({"event": "execution_complete", "ledger": dict(ledger)})
+    print(f"EXECUTION COMPLETE in {(time.time() - t0) / 60:.1f} min; "
+          f"VERDICT.json written; ledger={ledger}", flush=True)
+    return 0
 
 
 if __name__ == "__main__":

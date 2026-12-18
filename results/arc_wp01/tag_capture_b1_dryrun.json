@@ -1,6 +1,6 @@
 {
  "authorization": "harness construction + dry-run validation ONLY; no experimental repetitions, no capture on run-007, no experimental erasure stages",
- "protocol_digest": "d0cdc456c0c3864eef2690310ad6a54459a735979b7afc7fd99c571f5875f0e9",
+ "protocol_digest": "44fe5e91773493d4ebe1d649efed6c31778f83d56976f344e31479226912a0de",
  "preflight_real_readonly": {
   "protocol": "OK",
   "module_sha": "OK",
@@ -69,19 +69,19 @@
    "pass": true
   },
   "stage_E2": {
-   "f_meas25_E2": 0.0,
-   "aloneB25_E2": [
+   "f_meas28_E2": 1.0,
+   "aloneB28_E2": [
     0.0,
     0.0
    ],
    "a1_preserved": true,
-   "pass": false
+   "pass": true
   },
   "decision_table_row": {
    "D1": true,
    "D2": true,
-   "D3": false,
-   "D4": false
+   "D3": true,
+   "D4": true
   },
   "ledger_used": {
    "trials": 20,
@@ -119,24 +119,21 @@
   "e5_no_branch_leakage": true,
   "shuffled_c_control_bit_identical": true,
   "stage_E1_machinery_exact": true,
-  "stage_E2_machinery_exact": true,
+  "stage_E2_machinery_exact_F1_amended": true,
   "decision_table_emitted": true,
   "negative_controls": true,
   "ledger_isolation_and_ceiling": true
  },
  "harness_mechanics_PASS": true,
- "findings_for_adjudication": {
-  "F1_E2_endpoint_arithmetically_unreachable": {
-   "defect": "E2's f_meas25_E2 >= 0.973 criterion cannot be met by a full-strength captured representation under the frozen 1e-9 magnitude floor and 25-cycle decay",
-   "arithmetic": "max floorable weight in 25 cycles = 1e-9/exp(-25) = 72.00; captured edge weight = pristine + eta_c*c_max = pristine + 80 >= 80 on the REAL substrate -> w*exp(-25) >= 1.11e-9 > 1e-9 -> NEVER floored -> E2 = guaranteed terminal NEGATIVE on every repetition",
-   "synthetic_evidence": "captured w = 120.0 -> 1.667e-09 > 1e-9; observed f_meas25_E2 = 0.0 with aloneB25_E2 = [0.0, 0.0] (criterion ii passes; criterion i is unreachable)",
-   "status": "E2 as frozen would convert the binding erasure axis into a guaranteed negative - an endpoint defect, not a mechanism failure; requires adjudication (e.g. more cycles, a relative floor, or a criterion on the A2 RESPONSE) before any execution authorization"
+ "amendments_demonstrated": {
+  "F1_E2_endpoint_at_28_cycles": {
+   "arithmetic": "captured w = 120.0 -> 8.297e-11 < 1e-9 (floored); full range check: 766*exp(-28) = 5.296e-10 < 1e-9 - reachable across the ENTIRE permitted weight range",
+   "observed": "f_meas28_E2 = 1.0 (>= 0.973 criterion), aloneB28_E2 = [0.0, 0.0], a1_preserved = True, stage_E2 pass = True"
   },
-  "F2_D3_monotoneity_noise_fragile": {
-   "defect": "D3(i) strict non-increasing medians across ALL four arms is unmeetable when arms 20/40 capture NOTHING: with theta_tag=0.5, tags decay below theta at d > tau*ln(2) = 13.86 steps, so arms 20/40 measure the unconsolidated baseline (noise), not a decaying capture effect",
-   "synthetic_evidence": "medians [65.0, 68.0] / [64.0, 61.0] / [27.0, 24.0] / [28.0, 28.0] - captured_n = 0 at arms 20/40; baseline-noise inversion (25.5 -> 28) breaks strict monotoneity",
-   "status": "D3(i) needs a scope decision from the reviewer (e.g. monotoneity required only across above-threshold arms 0 vs 10, with arm-40 below-bar already covering expiry); requires adjudication before any execution authorization"
+  "F2_D3_revised_logic": {
+   "rule": "D3(i) = median(arm 0) >= median(arm 10); D3(ii) = arm-40 worst-case < 41.5; arms 20/40 descriptive only",
+   "observed": "arm-0 probes [65.0, 68.0] (median 66.5) >= arm-10 probes [64.0, 61.0] (median 62.5); arm-40 probes [28.0, 28.0] (max 28.0 < 41.5); arms 20/40 captured_n = 0 (below-threshold baseline, excluded from monotonicity)"
   }
  },
- "DRYRUN_VERDICT": "HARNESS MECHANICS VALIDATED; TWO CONCRETE FROZEN-PROTOCOL DEFECTS EXPOSED (F1 E2 endpoint unreachable at full-strength capture; F2 D3 monotoneity noise-fragile below the capture threshold) - returned for adjudication; NO execution authorization requested until resolved"
+ "DRYRUN_VERDICT": "HARNESS MECHANICS VALIDATED ON THE AMENDED PROTOCOL (successor-2): revised E2 endpoint (28 cycles) demonstrated reachable and passing; revised D3 logic demonstrated; execution-gate refusal re-confirmed; harness returned for the execution-authorization decision"
 }

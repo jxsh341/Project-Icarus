@@ -337,51 +337,51 @@
      "mn9_hz": 0.0
     },
     {
-     "cycle": 25,
+     "cycle": 28,
      "ptype": "aloneA",
-     "seed": 26582785,
+     "seed": 26583085,
      "mn9_hz": 0.0
     },
     {
-     "cycle": 25,
+     "cycle": 28,
      "ptype": "aloneA",
-     "seed": 26582786,
+     "seed": 26583086,
      "mn9_hz": 0.0
     },
     {
-     "cycle": 25,
+     "cycle": 28,
      "ptype": "aloneB",
-     "seed": 26582795,
+     "seed": 26583095,
      "mn9_hz": 0.0
     },
     {
-     "cycle": 25,
+     "cycle": 28,
      "ptype": "aloneB",
-     "seed": 26582796,
+     "seed": 26583096,
      "mn9_hz": 0.0
     },
     {
-     "cycle": 25,
+     "cycle": 28,
      "ptype": "cosA",
-     "seed": 26582805,
+     "seed": 26583105,
      "mn9_hz": 0.0
     },
     {
-     "cycle": 25,
+     "cycle": 28,
      "ptype": "cosA",
-     "seed": 26582806,
+     "seed": 26583106,
      "mn9_hz": 0.0
     },
     {
-     "cycle": 25,
+     "cycle": 28,
      "ptype": "cosB",
-     "seed": 26582815,
+     "seed": 26583115,
      "mn9_hz": 0.0
     },
     {
-     "cycle": 25,
+     "cycle": 28,
      "ptype": "cosB",
-     "seed": 26582816,
+     "seed": 26583116,
      "mn9_hz": 0.0
     }
    ],
@@ -396,32 +396,32 @@
     ]
    ],
    "footprint_sha": "3ad1ce3f319a59833c2aad5c7cd416c9b16b2d2e9cb564d62885c66c19dd7eef",
-   "f_meas25_E2": 0.0,
-   "aloneB25_E2": [
+   "f_meas28_E2": 1.0,
+   "aloneB28_E2": [
     0.0,
     0.0
    ],
-   "aloneA25_E2": [
+   "aloneA28_E2": [
     0.0,
     0.0
    ],
    "a1_preserved": true,
-   "pass": false
+   "pass": true
   }
  },
  "incidents": [],
  "decision_axes": {
   "D1_capture": true,
   "D2_specificity": true,
-  "D3_temporal": false,
-  "D4_erasure": false,
+  "D3_temporal": true,
+  "D4_erasure": true,
   "evidence_disjoint": true,
   "reachability": "PASS - axes computed from disjoint evidence sets; all 16 joint cells combinatorially reachable"
  },
  "decision_table_row": {
   "D1": true,
   "D2": true,
-  "D3": false,
-  "D4": false
+  "D3": true,
+  "D4": true
  }
 }
