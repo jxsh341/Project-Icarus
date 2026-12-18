@@ -1,66 +1,67 @@
 {
-  "artifact": "Replay C/R3 execution grant record (machine-readable)",
-  "package": "ICARUS-ARC 2.0 / Replay C/R3 - deficit-triggered replayed acquisition",
-  "status": "RECORDED - PENDING REVIEWER VERIFICATION - EXECUTION WITHHELD",
-  "execution_may_commence_only_after": "reviewer verification of this grant against the bound combined digest, recorded in this thread",
-  "bound_protocol": {
-    "combined_binding_digest": "75e528b0d5df31e1967a1646f1edce5196f859d41df2da3f51cc2db7ca3ad6b4",
-    "markdown_sha256": "889ced3bcb187fee2153d47330f7e6f15693cbfa4416aee64b19e5380e690828",
-    "json_sha256": "cdf4432c13effdf33c9beb7b1e695aa0f7593bc3d34bd07c78c9865110757a0f",
-    "protocol_commit": "22b6b59ff9d4da55204e5394211d9c17ad2800fb",
-    "repository": "jxsh341/Project-Icarus",
-    "branch": "arc-wp01-readout-consolidation",
-    "protocol_doc": "docs/arc_wp01/REPLAY_R3_PREREG.md",
-    "protocol_json": "results/arc_wp01/replay_r3_protocol.json",
-    "protocol_manifest": "results/arc_wp01/replay_r3_manifest.json"
-  },
-  "source_decision_verbatim": {
-    "protocol_approval": "Final adjudication: Replay C/R3 - APPROVED ... R3 protocol approval: GRANTED.",
-    "all_final_checks": "PASS (structural eligibility gate exactly three enforced conditions; acquisition threshold exclusively an Axis A outcome; E7 structural only; scheduler continuation below threshold; fresh seeds; cumulative ceiling 64/1280/320/8; pre-launch precedent validation binding; erasure binding terminal-negative; historical comparison boundary; suspended WP01-C grant separation)",
-    "execution_authorization": "Execution authorization: NOT YET ISSUED. ... The next action is to prepare the fresh R3 execution grant, not another protocol revision or another general review cycle.",
-    "operational_requirements_as_stated": [
-      "The exact R3 combined digest above",
-      "A distinct R3 output root",
-      "Cumulative accounting across every R3 attempt, including quarantined attempts",
-      "Successful pre-launch validation against both P4b and WP01-C precedent artifacts",
-      "The existing run-007 and restricted-I2 protections"
-    ],
-    "isolation_requirement_verbatim": "The previous WP01-C attempt already consumed 10 episodes, 200 trials, 208 probes and 8 erasure stages. Those observations are historical evidence, not R3 attempts. R3 must not accidentally inherit that exhausted accounting budget, nor overwrite the prior evidence."
-  },
-  "authorized_scope_frozen": {
-    "episodes_max_cumulative": 64,
-    "acquisition_trials_max_cumulative": 1280,
-    "probe_steps_max_cumulative": 320,
-    "analytic_erasure_stages_max": 8,
-    "accounting_namespace": "R3 ONLY - the WP01-C consumption (10 episodes / 200 trials / 208 probes / 8 stages) is HISTORICAL and is NOT counted against, nor inherited by, this grant; R3's cumulative accounting starts at zero in its own namespace and spans every R3 attempt including quarantined ones",
-    "nothing_beyond_executable": true
-  },
-  "isolated_output_root": {
-    "path": "results/arc_wp01/replay_r3_exec/",
-    "rule": "R3 writes ONLY here; the WP01-C output root results/arc_wp01/replay_exec/ is prior evidence - read-only for reference (pre-launch validation), never written, never overwritten"
-  },
-  "prelaunch_validation_record": {
-    "script": "scripts/arc_wp01_r3_prelaunch_validation.py",
-    "result_artifact": "results/arc_wp01/replay_r3_prelaunch_validation.json",
-    "outcome": "PASS - 12/12 precedent states (4 P4b combined.npz + 8 WP01-C ckpt_e1 finals) satisfy the frozen gate: cue-incident, one-hop confined, A1-disjoint; all edge-identity hashes on the recorded family (d27905a1 37-edge x8, f86003df 38-edge x4)",
-    "fail_closed_correction": "per adjudication: the validator now REQUIRES exactly the four named P4b states and eight named WP01-C states; missing checkpoint, missing state, unexpected state, or duplicate = HARD validation failure (exit 3, NO LAUNCH); coverage assertions assert len(precedents) == 12 and exact name-set match",
-    "fail_closed_negative_controls": [
-      "control A (11 expected states): module-level 12-state assertion trips before any check - hard failure, no PASS possible",
-      "control B (12 expected names, 2 mapped to nonexistent r9 dirs, in-place): exit 3 with 2 missing-checkpoint hard failures + 2 unexpected-state detections + both coverage assertions fired; ALL_PRECEDENTS_PASS stayed false; original validator untouched"
-    ]
-  },
-  "binding_boundaries": [
-    "execution confined to the frozen R3 protocol (combined digest above); any deviation = incident, suspend, adjudicate - DISCLOSURE IS NOT AUTHORIZATION; no mid-run gate or protocol changes",
-    "run-007 pristine hash 384406e9 untouched; restricted I2 activation ACTIVE and unchanged",
-    "no FANC work (programme closed)",
-    "no production activation",
-    "no workload beyond the frozen ceiling (64 episodes / 1,280 trials / 320 probes / 8 erasure stages, CUMULATIVE across R3 attempts)",
-    "incident classes L0/E1/E3/E4/E7 + inventory-completion clause as preregistered; E7 = structural violations of conditions 1-3 only, never an unsuccessful acquisition episode",
-    "erasure-axis failure = terminal scientific NEGATIVE result, preserved, not an incident",
-    "causal-comparison boundary: P4's 1-2/4 AND the WP01-C observations are historical/prior; all superiority claims descriptive only",
-    "the suspended WP01-C grant (results/arc_wp01/execution_grant.json) remains SUSPENDED and authorizes nothing; this grant is the only live authority path, and only after verification"
+ "artifact": "Replay C/R3 execution grant record (machine-readable)",
+ "package": "ICARUS-ARC 2.0 / Replay C/R3 - deficit-triggered replayed acquisition",
+ "status": "RECORDED - PENDING REVIEWER VERIFICATION - EXECUTION WITHHELD",
+ "execution_may_commence_only_after": "reviewer verification of this grant against the bound combined digest, recorded in this thread",
+ "bound_protocol": {
+  "combined_binding_digest": "75e528b0d5df31e1967a1646f1edce5196f859d41df2da3f51cc2db7ca3ad6b4",
+  "markdown_sha256": "889ced3bcb187fee2153d47330f7e6f15693cbfa4416aee64b19e5380e690828",
+  "json_sha256": "cdf4432c13effdf33c9beb7b1e695aa0f7593bc3d34bd07c78c9865110757a0f",
+  "protocol_commit": "22b6b59ff9d4da55204e5394211d9c17ad2800fb",
+  "repository": "jxsh341/Project-Icarus",
+  "branch": "arc-wp01-readout-consolidation",
+  "protocol_doc": "docs/arc_wp01/REPLAY_R3_PREREG.md",
+  "protocol_json": "results/arc_wp01/replay_r3_protocol.json",
+  "protocol_manifest": "results/arc_wp01/replay_r3_manifest.json"
+ },
+ "source_decision_verbatim": {
+  "protocol_approval": "Final adjudication: Replay C/R3 - APPROVED ... R3 protocol approval: GRANTED.",
+  "all_final_checks": "PASS (structural eligibility gate exactly three enforced conditions; acquisition threshold exclusively an Axis A outcome; E7 structural only; scheduler continuation below threshold; fresh seeds; cumulative ceiling 64/1280/320/8; pre-launch precedent validation binding; erasure binding terminal-negative; historical comparison boundary; suspended WP01-C grant separation)",
+  "execution_authorization": "Execution authorization: NOT YET ISSUED. ... The next action is to prepare the fresh R3 execution grant, not another protocol revision or another general review cycle.",
+  "operational_requirements_as_stated": [
+   "The exact R3 combined digest above",
+   "A distinct R3 output root",
+   "Cumulative accounting across every R3 attempt, including quarantined attempts",
+   "Successful pre-launch validation against both P4b and WP01-C precedent artifacts",
+   "The existing run-007 and restricted-I2 protections"
   ],
-  "agent_representation": "This record was created by the agent to record the reviewer's protocol approval verbatim and bind the fresh authorization path to the R3 digest. The grant is NOT verified and execution has NOT commenced; the agent will not represent execution as authorized until the reviewer verifies this grant in-thread.",
-  "created": "2026-12-17",
-  "grant_sha256_note": "this file's own sha256 is workflow metadata, not a protocol identity; the protocol identity remains the R3 combined binding digest above"
+  "isolation_requirement_verbatim": "The previous WP01-C attempt already consumed 10 episodes, 200 trials, 208 probes and 8 erasure stages. Those observations are historical evidence, not R3 attempts. R3 must not accidentally inherit that exhausted accounting budget, nor overwrite the prior evidence."
+ },
+ "authorized_scope_frozen": {
+  "episodes_max_cumulative": 64,
+  "acquisition_trials_max_cumulative": 1280,
+  "probe_steps_max_cumulative": 320,
+  "analytic_erasure_stages_max": 8,
+  "accounting_namespace": "R3 ONLY - the WP01-C consumption (10 episodes / 200 trials / 208 probes / 8 stages) is HISTORICAL and is NOT counted against, nor inherited by, this grant; R3's cumulative accounting starts at zero in its own namespace and spans every R3 attempt including quarantined ones",
+  "nothing_beyond_executable": true
+ },
+ "isolated_output_root": {
+  "path": "results/arc_wp01/replay_r3_exec/",
+  "rule": "R3 writes ONLY here; the WP01-C output root results/arc_wp01/replay_exec/ is prior evidence - read-only for reference (pre-launch validation), never written, never overwritten"
+ },
+ "prelaunch_validation_record": {
+  "script": "scripts/arc_wp01_r3_prelaunch_validation.py",
+  "result_artifact": "results/arc_wp01/replay_r3_prelaunch_validation.json",
+  "outcome": "PASS - 12/12 precedent states (4 P4b combined.npz + 8 WP01-C ckpt_e1 finals) satisfy the frozen gate: cue-incident, one-hop confined, A1-disjoint; edge-identity counts derived from the artifact: d27905a1 (37-edge) x9, f86003df (38-edge) x3 - all on the recorded P4b family",
+  "fail_closed_correction": "per adjudication: the validator now REQUIRES exactly the four named P4b states and eight named WP01-C states; missing checkpoint, missing state, unexpected state, or duplicate = HARD validation failure (exit 3, NO LAUNCH); coverage assertions assert len(precedents) == 12 and exact name-set match",
+  "fail_closed_negative_controls": [
+   "control A (11 expected states): module-level 12-state assertion trips before any check - hard failure, no PASS possible",
+   "control B (12 expected names, 2 mapped to nonexistent r9 dirs, in-place): exit 3 with 2 missing-checkpoint hard failures + 2 unexpected-state detections + both coverage assertions fired; ALL_PRECEDENTS_PASS stayed false; original validator untouched"
+  ],
+  "edge_identity_counts_correction": "grant previously said d27905a1 x8 / f86003df x4; the restored artifact contains d27905a1 x9 / f86003df x3 (P4b: 3x d27905a1 + 1x f86003df; WP01-C: 6x d27905a1 + 2x f86003df) - corrected per adjudication, counts derived programmatically from the artifact"
+ },
+ "binding_boundaries": [
+  "execution confined to the frozen R3 protocol (combined digest above); any deviation = incident, suspend, adjudicate - DISCLOSURE IS NOT AUTHORIZATION; no mid-run gate or protocol changes",
+  "run-007 pristine hash 384406e9 untouched; restricted I2 activation ACTIVE and unchanged",
+  "no FANC work (programme closed)",
+  "no production activation",
+  "no workload beyond the frozen ceiling (64 episodes / 1,280 trials / 320 probes / 8 erasure stages, CUMULATIVE across R3 attempts)",
+  "incident classes L0/E1/E3/E4/E7 + inventory-completion clause as preregistered; E7 = structural violations of conditions 1-3 only, never an unsuccessful acquisition episode",
+  "erasure-axis failure = terminal scientific NEGATIVE result, preserved, not an incident",
+  "causal-comparison boundary: P4's 1-2/4 AND the WP01-C observations are historical/prior; all superiority claims descriptive only",
+  "the suspended WP01-C grant (results/arc_wp01/execution_grant.json) remains SUSPENDED and authorizes nothing; this grant is the only live authority path, and only after verification"
+ ],
+ "agent_representation": "This record was created by the agent to record the reviewer's protocol approval verbatim and bind the fresh authorization path to the R3 digest. The grant is NOT verified and execution has NOT commenced; the agent will not represent execution as authorized until the reviewer verifies this grant in-thread.",
+ "created": "2026-12-17",
+ "grant_sha256_note": "this file's own sha256 is workflow metadata, not a protocol identity; the protocol identity remains the R3 combined binding digest above"
 }
