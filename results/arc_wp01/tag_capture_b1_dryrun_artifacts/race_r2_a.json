@@ -1,1 +1,1 @@
-{"outcome": "refused", "reason": "REFUSED: another execution process is active (pid 31924 holds race_r2.lock); concurrent executions must not share or overwrite the cumulative ledger", "pid": 6024}
+{"outcome": "refused", "reason": "REFUSED: another execution process is active (pid 28548 holds race_r2.lock); concurrent executions must not share or overwrite the cumulative ledger", "pid": 32944}

@@ -1,1 +1,1 @@
-{"outcome": "refused", "reason": "REFUSED: another execution process is active (pid 27112 holds race_r7.lock); concurrent executions must not share or overwrite the cumulative ledger", "pid": 16668}
+{"outcome": "acquired", "token": "6b5935e054ef4a45a217fb20cbb13569", "pid": 48764, "final_lock": {"pid": 48764, "token": "6b5935e054ef4a45a217fb20cbb13569", "started": "2026-12-18T22:18:03.548035+00:00"}}

@@ -414,20 +414,77 @@ except Suspend as s:
         # own mid-hold observation shows its claim intact, and the loser's
         # refusal names the winner's live PID as the holder
         lock_survived = bool(winner) and fl.get("pid") == winner.get("pid")
+        # explicit assertion (test-quality correction): the loser's refusal
+        # reason must contain the WINNER's PID - the refusal names the
+        # actual holder, not just any live-process error
+        loser_names_winner = bool(winner) and bool(refused) and \
+            str(winner.get("pid")) in refused[0].get("reason", "")
         rounds.append({"round": rnd, "exactly_one_acquirer": exactly_one,
                        "winner_token_retained": token_ok,
                        "winner_lock_survived": lock_survived,
+                       "loser_refusal_names_winner_pid": loser_names_winner,
                        "loser_reason": (refused[0]["reason"][:80] if refused else None)})
-        if not (exactly_one and token_ok and lock_survived):
+        if not (exactly_one and token_ok and lock_survived and loser_names_winner):
             all_ok = False
     race_pass = all_ok and len(rounds) == ROUNDS
     results["negative_control_stale_lock_race"] = {
         "rounds": ROUNDS, "all_rounds_exactly_one_winner": all(r["exactly_one_acquirer"] for r in rounds),
         "no_cross_removal": all(r["winner_token_retained"] and r["winner_lock_survived"] for r in rounds),
+        "loser_refusal_names_winner_pid_all_rounds": all(r["loser_refusal_names_winner_pid"] for r in rounds),
         "PASS": race_pass, "rounds_detail": rounds}
     print(f"stale-lock race: {ROUNDS} rounds, exactly-one-winner =",
           all(r["exactly_one_acquirer"] for r in rounds), "| PASS =", race_pass,
           flush=True)
+
+    # ---- negative control (j): Windows GUARD-TIMEOUT cleanup ----
+    # The adjudication defect: when the guard-acquisition retry timeout
+    # expires, the process never held the guard - the finally block must NOT
+    # attempt to unlock it (a spurious OSError there would mask the intended
+    # Suspend refusal). Parent holds the guard; a child with a short guard
+    # timeout must refuse with "guard lock busy" and no masked OSError.
+    runner_busy = DRY / "race_child_busy.py"
+    runner_busy.write_text('''
+import sys, json, os
+sys.path.insert(0, r"{worktree}")
+sys.path.insert(0, r"{worktree}\\scripts")
+from arc_wp01_b1_exec import ExecutionLock, Suspend
+lock_path, result_path = sys.argv[1], sys.argv[2]
+lock = ExecutionLock(lock_path)
+lock.guard_timeout_s = 0.5
+out = {{"pid": os.getpid()}}
+try:
+    lock.acquire()
+    out["outcome"] = "UNEXPECTEDLY_ACQUIRED"
+except Suspend as s:
+    out["outcome"] = "refused_busy"
+    out["reason"] = str(s)
+except OSError as e:
+    out["outcome"] = "MASKED_BY_OSERROR"  # the defect the correction removes
+    out["reason"] = repr(e)
+except Exception as e:
+    out["outcome"] = "UNEXPECTED_EXCEPTION"
+    out["reason"] = repr(e)
+json.dump(out, open(result_path, "w"))
+'''.format(worktree=str(ROOT)), encoding="utf-8")
+    busy_lock = DRY / "busy_guard.lock"
+    busy_result = DRY / "busy_guard_child.json"
+    parent_guard = open(str(busy_lock) + ".guard", "a+b")
+    H._lock_fd_exclusive(parent_guard)  # parent holds the OS guard
+    child = sp.Popen([sys.executable, str(runner_busy), str(busy_lock),
+                      str(busy_result)])
+    child.wait(timeout=60)
+    H._unlock_fd(parent_guard)
+    parent_guard.close()
+    busy = json.loads(busy_result.read_text())
+    busy_ok = (busy.get("outcome") == "refused_busy"
+               and "guard lock busy" in busy.get("reason", ""))
+    results["negative_control_guard_timeout_cleanup"] = {
+        "child_outcome": busy.get("outcome"),
+        "refused_with_intended_Suspend": busy_ok,
+        "not_masked_by_OSError": busy.get("outcome") != "MASKED_BY_OSERROR",
+        "reason": busy.get("reason", "")[:120]}
+    print("guard-timeout cleanup: child refused with intended Suspend,",
+          "not masked by OSError:", busy_ok, flush=True)
 
     # ---- verdict: harness MECHANICS vs frozen-protocol FINDINGS ----
     sp = results["synthetic_pipeline"]
@@ -447,7 +504,7 @@ except Suspend as s:
         "decision_table_emitted": bool(sp["decision_table_row"]),
         "negative_controls": (e7_fired and e8_fired and e5_detected is True
                               and refused and forged_refused and second_refused
-                              and stale_stolen and race_pass),
+                              and stale_stolen and race_pass and busy_ok),
         "grant_signature_mechanics": sig_ok is True and tamper_ok is True,
         "ledger_isolation_and_ceiling": (
             not results["real_ledger_isolation"]["real_exec_root_created_by_dryrun"]

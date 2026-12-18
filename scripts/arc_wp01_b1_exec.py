@@ -242,6 +242,7 @@ class ExecutionLock:
         self.path = Path(path)
         self.guard_path = Path(str(path) + ".guard")  # persistent, never removed
         self.acquired = False
+        self.guard_timeout_s = 15.0  # how long to wait for the OS guard before refusing
         self._token = None
 
     def _install_claim(self) -> None:
@@ -258,8 +259,10 @@ class ExecutionLock:
 
     def acquire(self) -> None:
         guard = open(self.guard_path, "a+b")
+        guard_held = False
         try:
-            _lock_fd_exclusive(guard)
+            _lock_fd_exclusive(guard, timeout_s=self.guard_timeout_s)
+            guard_held = True
             if self.path.exists():
                 pid = None
                 try:
@@ -286,7 +289,12 @@ class ExecutionLock:
                 self._install_claim()
             self.acquired = True
         finally:
-            _unlock_fd(guard)
+            # Windows guard-timeout cleanup (adjudication correction): unlock
+            # ONLY if the guard was actually acquired - a timed-out attempt
+            # never held it, and unlocking then raises a spurious OSError
+            # that would mask the intended refusal
+            if guard_held:
+                _unlock_fd(guard)
             guard.close()
 
     def release(self) -> None:
@@ -295,8 +303,10 @@ class ExecutionLock:
         if not self.acquired:
             return
         guard = open(self.guard_path, "a+b")
+        guard_held = False
         try:
-            _lock_fd_exclusive(guard)
+            _lock_fd_exclusive(guard, timeout_s=self.guard_timeout_s)
+            guard_held = True
             if self.path.exists():
                 try:
                     cur = json.loads(self.path.read_text())
@@ -306,7 +316,8 @@ class ExecutionLock:
                     self.path.unlink()
                 # else: not ours any more - never remove another process's lock
         finally:
-            _unlock_fd(guard)
+            if guard_held:  # same guard-timeout cleanup rule as acquire()
+                _unlock_fd(guard)
             guard.close()
         self.acquired = False
 
