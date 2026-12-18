@@ -1,0 +1,26 @@
+{
+ "binding_rule": "the combined binding digest is the SOLE current R3 identity; BOTH representations hashed and bound; the JSON is the controlling representation; if the two disagree the protocol is INVALID and must be re-frozen - no execution under either representation",
+ "combined_binding_digest": "bfc19192dfc70b53927be5a78b131f87ce923cdbc0771436e97b20be934893ae",
+ "frozen": "2026-12-17",
+ "json_sha256": "4a4d7a01e81c356a45646a2cc38caf5c0b6447943b46ee1af00333f0d2955565",
+ "markdown_sha256": "4ec5a315dc8e952b76657e888eb201d38460cde14ad0aaa659cd407b8e27c73c",
+ "package": "ICARUS-ARC 2.0 / Replay C/R3 preregistration",
+ "protocol_doc": "docs/arc_wp01/REPLAY_R3_PREREG.md",
+ "r3_corrections": [
+  "C1: eligibility gate defined precisely (cue-incident, one-hop target confinement, index space, verified orientation) - the WP01-C defect fixed",
+  "C2: cumulative workload accounting across attempts (ceiling judged on the cumulative total)",
+  "C3: PRE-LAUNCH GATE VALIDATION binding (gate must pass on recorded precedent artifacts before any launch)",
+  "C4: fresh repetition-seed space (20261223, 20-24M) - independent replication, not a deterministic rerun",
+  "C5: release designation R3 consistent across Markdown, JSON and manifest; supersedes chain complete"
+ ],
+ "rep_seeds_location": "results/arc_wp01/replay_r3_protocol.json key 'rep_seeds_frozen'",
+ "status": "FROZEN R3 - NOT EXECUTED; execution requires a FRESH authorization naming the combined binding digest (the suspended WP01-C grant authorizes nothing)",
+ "supersedes": [
+  "eb0b4db0fd2cc3e8cbbf9507827a2b7439f26bfa4494b53ac190fe83a9919cd4 (WP01-C v1)",
+  "bc70bace0af66714b1355eb39b01655e152015b30e494bc27dc864b9de756af3 (v2)",
+  "c36e5cad87989e94b360c99bdc61e6b15b57dc39874574917454221bf3fa2661 (v3)",
+  "b5935b028dd88c0a523e677bbd6ce47bd8b01b8f38715957ccc3bd734e54fe59 (v4)",
+  "4e7963bff4c0446fc0e207462a32a11f323adf60a2942ea6ec5017c366606b45 (v4.1 wording)",
+  "887e843f2c3501412cb074d6c2beabb617fe18991f022838d30e490c6c57033c (v4.1 final; executed uncertified under grant 50180d0/93ad02e; grant SUSPENDED by adjudication)"
+ ]
+}

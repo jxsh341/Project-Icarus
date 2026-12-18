@@ -1,0 +1,156 @@
+{
+ "a1_identity": {
+  "association": "GNG521",
+  "episodes": "NONE (loaded, not replayed)",
+  "footprint_25_edges_sha256": "43313db60de5c3faad5ed932a5c0fe31649a21628fbfbf7444a230acdf9f2589"
+ },
+ "acquisition_schedule_frozen": {
+  "association": "GNG491",
+  "cue_body_ids": [
+   14094
+  ],
+  "duration_ms_per_trial": 1000.0,
+  "p1_provenance_anchors_not_executed": {
+   "original_outcome": "acquired; cue_alone_t20 [72,77] Hz; footprint 37 edges sha d27905a168750fc47ce37b78f184e633fa2c655e3bcfa0d94b8a296e32515878",
+   "original_train_seeds_t1_t20": [
+    2401584,
+    2401585,
+    2401586,
+    2401587,
+    2401588,
+    2401589,
+    2401590,
+    2401591,
+    2401592,
+    2401593,
+    2401594,
+    2401595,
+    2401596,
+    2401597,
+    2401598,
+    2401599,
+    2401600,
+    2401601,
+    2401602,
+    2401603
+   ]
+  },
+  "r_cue_hz": 200.0,
+  "r_drive_hz": 200.0,
+  "source_evidence": {
+   "harness": "scripts/phase7b_harness.py @ 0b912b6",
+   "records": [
+    "results/phase7b/launcher_manifest.json",
+    "results/phase7b/P1_VERDICT.json"
+   ]
+  },
+  "sugar_drive_body_ids": [
+   163597,
+   183084,
+   187492,
+   209155,
+   557646,
+   213650853,
+   72059,
+   92440,
+   101087,
+   120303,
+   140015,
+   142827,
+   202888,
+   215556,
+   516217,
+   942168,
+   957530
+  ],
+  "sugar_source": {
+   "file": "data/processed/neuprint_snapshots/wp6c_grn_seeds.json",
+   "key": "sugar_R",
+   "sha256": "1131c0a5813c4da1b9f3a4db1f19ec7bdc267a7aaa4275bed527adeaaac79620"
+  },
+  "trials_per_episode": 20
+ },
+ "axes": {
+  "A_acquisition": "per-repetition success = A2 >= 41.5 Hz (worst-case both probe seeds) within the <=8-episode budget; calibration rate = successful reps / 4, >=3/4 criterion; validation same definition, separate, replicates without upgrade/downgrade; never pooled; MIXED stays MIXED",
+  "B_erasure_after_replay_BINDING": "rank-targeted decay tau=1 on A1's 25-edge footprint: f_meas25 >= 0.973, aloneA25 all exactly 0 Hz (P4b c1 recipe), A2's modified edges bit-unchanged (exact weight equality), guard silent; FAILURE = terminal scientific NEGATIVE result (preserved), not an incident; P4b innate cosugar band (75-95 Hz) recorded descriptively",
+  "C_bit_identity": "A1's 25 edges bit-identical to R1CK values between every episode; drift = E4 suspend"
+ },
+ "causal_comparison_boundary": "P4's 1-2/4 AND the WP01-C observations are historical/prior results, not concurrent controls; all superiority claims DESCRIPTIVE, never causal",
+ "could_establish": [
+  "protocol-conformant certified answer: acquisition (replayed acquisition >=3/4?)",
+  "interference (A2 strengthening leaves A1 bit-intact?)",
+  "erasure compatibility (A1's certified erasure leaves A2 bit-intact?)"
+ ],
+ "could_not_establish": [
+  "causal superiority over P4 (descriptive only)",
+  "anything about FANC (closed)",
+  "B1 claims (design-stage until this evidence exists)",
+  "production activation",
+  "run-007 changes"
+ ],
+ "cumulative_accounting_BINDING": "workload accounting spans attempts: every launched attempt's episodes/trials/probes/stages count toward the ceiling whether completed or quarantined; ceiling-exceeded judged on the CUMULATIVE total; harness reads prior attempt counters from the output tree at startup and refuses to launch if the cumulative total would exceed the ceiling",
+ "design": "THE INDEPENDENT UNIT IS THE REPETITION: each repetition starts independently from frozen R1CK with its own training-seed sequence; episodes are fresh-seed sequential cumulative attempts (no rollback), not themselves independent instantiations; A1 LOADED (no episodes), A2 acquired via replayed-acquisition episodes",
+ "execution_authorized": false,
+ "frozen_invariants": "engine eta=1e-4 V_CLIP w_max=766, guard 150k, erase machinery, readout MN9_L only, run-007 hash 384406e9 untouched, restricted I2 ACTIVE unchanged",
+ "incident_classes": {
+  "E1": "integrity/hash mismatch -> suspend",
+  "E3": "guard/LifecycleError -> suspend",
+  "E4": "bit-identity drift -> suspend",
+  "E7": "trajectory-gate violation -> quarantine + one labeled re-episode; persistent -> suspend/adjudicate",
+  "L0": "pre-build launch failure; re-run missing runs only, identical frozen inputs, failed attempt logged; incomplete attempt != completed measurement; CUMULATIVE accounting per the binding rule",
+  "deviations": "any deviation = incident, suspend, adjudicate - DISCLOSURE IS NOT AUTHORIZATION; no mid-run gate or protocol changes",
+  "inventory": "complete inventory before analysis; missing = re-execute missing only with disclosure; no completed measurement ever redone"
+ },
+ "lineage": "successor to WP01-C v4.1 (combined digest 887e843f...7033c, executed uncertified, grant SUSPENDED); R3 carries the WP01-C run's lessons as corrections; the WP01-C observations are prior evidence only",
+ "package": "ICARUS-ARC 2.0 / Replay C/R3 - deficit-triggered replayed acquisition (FROZEN)",
+ "purpose": "protocol-conformant certified execution of the accepted design; R3 is judged solely on its own preregistered criteria with a FRESH repetition-seed space (independent replication, not a deterministic same-seed rerun)",
+ "r1ck_identity": {
+  "digest_recipe": "sha256 over 'relative_path:file_sha256' for all 30 files sorted by relative path",
+  "directory_digest": "f93cfd24d6254fa8b3e2d19ab8227321a3642f4d41e17c05b08199d6ffa042dd",
+  "path": "results/phase2/taskB_r1/ckpt_l1_gng521_feed_0",
+  "verified_before": "episode 1 of EVERY repetition"
+ },
+ "rep_seed_space": {
+  "episode_probes": "seeds REP_SEED + 100*e + s, e=1..8, s in {0,1}, ptype aloneB (worst-case both >= 41.5 = bar met)",
+  "erasure_probes": "seeds REP_SEED + 100000 + 100c + 10p + s, c in {5,15,25}, p in 0..3, s in {0,1}",
+  "generation": "random.Random(20261223), range 20,000,000-24,000,000, pairwise distance > 200,000; disjoint from every prior programme space (P7B 2.4-2.6M, phase2 80-85k, P1 5.4M, WP01-C 5-9M)",
+  "role": "rep seed = probe-seed base ONLY; episode training seeds = REP_SEED + 10000*e + t (max offset 80,020)"
+ },
+ "rep_seeds_frozen": {
+  "calibration": [
+   22800445,
+   22304007,
+   20286896,
+   23068325
+  ],
+  "validation": [
+   23306485,
+   20493349,
+   20701486,
+   21148840
+  ]
+ },
+ "research_question": "does repeated instantiation of A2's (GNG491) acquisition protocol - same frozen stimulus schedule, a fresh stochastic realisation per repetition - acquire A2 reliably (>=3/4 of independent repetitions reaching >=41.5 Hz within the episode budget) in A1's (GNG521, loaded from frozen R1CK) presence while preserving certified erasure of A1 (P4 historical: 1-2/4)",
+ "scheduler_frozen": "before each episode: deficit = max(0, 41.5 - latest aloneB response); largest-deficit wins, round-robin only breaks ties, deficit + selection logged before every episode; reduces to repeat-until-bar-or-budget for the single acquiring association; episode 1 always runs (deficit = 41.5)",
+ "status": "FROZEN PREREGISTRATION R3 - NOT EXECUTED (PROTOCOL DEVELOPMENT ONLY)",
+ "stopping_and_analysis": "calibration determines verdict; validation replicates (cannot upgrade/downgrade); MIXED stays MIXED (non-aggregating); stop on E1/E3/E4, persistent E7, cumulative budget exhaustion, or completion; report every repetition's schedule as executed (deficits + selections logged), all responses, edge-identity hashes vs recorded families, floors, bit-identity hashes",
+ "trajectory_gate_frozen_R3": {
+  "E7": "violation of (1)-(3) -> quarantine episode set + ONE re-episode under a new label (failed attempt permanently logged); persistent -> suspend + adjudicate",
+  "PRE_LAUNCH_GATE_VALIDATION_BINDING": "before ANY launch the gate code must PASS on recorded precedent artifacts: (i) P4b recorded episode states (results/phase7p4b/rep_r{0..3}/combined.npz vs R1CK), (ii) WP01-C recorded episode states (results/arc_wp01/replay_exec/*/ckpt_e1 finals vs R1CK); validation failure = NO LAUNCH, defect goes to adjudication",
+  "descriptive_reporting": "per-episode edge-identity hash reported against recorded families (P4b 37-edge d27905a1... 3/4, 38-edge f86003df... 1/4; WP01-C same two identities 8/8) - match/mismatch reported, neither suspends",
+  "enforced_per_episode_readonly": [
+   "(1) every modified edge (vs R1CK) A2-cue-incident: i == idx_of[14094]",
+   "(2) every modified edge's postsynaptic target j in the A2 cue's one-hop postsynaptic target set (47 cells, index space)",
+   "(3) modified-edge set disjoint from A1's 25-edge footprint (overlap = 0)",
+   "(4) post-episode aloneB >= 41.5 Hz (worst-case of 2 probe seeds); value reported descriptively"
+  ],
+  "orientation_verified": "(i,j) = presynaptic i -> postsynaptic j (fly/dynamics/lif.py kick delivery getrow(i); fly/training.py leg-1 observe_rate_pair(ci, tgt_idx)); ALL edge endpoints are INDICES into node_ids - bodyId sets mapped through idx_of before comparison"
+ },
+ "workload_ceiling_frozen": {
+  "TOTAL_ACROSS_ALL_ATTEMPTS": "1280 trials + 320 probe steps + 8 analytic erasure stages",
+  "episode_probes": "aloneB x 2 seeds per episode = 128 probe steps",
+  "episodes": "<= 8 per rep x 8 reps = 64 episodes = 1280 acquisition trials (20 each)",
+  "erasure_decay": "rank-targeted analytic decay tau=1, 25 cycles/stage, sim-independent (P3/P4b-validated); no trials consumed",
+  "erasure_probes": "P4b pattern bound exactly: cycles {5,15,25} x ptypes {aloneA,aloneB,cosA,cosB} x 2 seeds = 24/stage = 192 across 8 stages"
+ }
+}
