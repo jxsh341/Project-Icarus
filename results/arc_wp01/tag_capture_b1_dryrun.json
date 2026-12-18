@@ -1,0 +1,142 @@
+{
+ "authorization": "harness construction + dry-run validation ONLY; no experimental repetitions, no capture on run-007, no experimental erasure stages",
+ "protocol_digest": "d0cdc456c0c3864eef2690310ad6a54459a735979b7afc7fd99c571f5875f0e9",
+ "preflight_real_readonly": {
+  "protocol": "OK",
+  "module_sha": "OK",
+  "test_suite": "15 passed in 0.29s",
+  "run007_both_hashes": "OK",
+  "sugar": "OK",
+  "r1ck": "OK"
+ },
+ "synthetic_pipeline": {
+  "completed": true,
+  "tagset_n": 2,
+  "tagset_sha": "3ad1ce3f319a59833c2aad5c7cd416c9b16b2d2e9cb564d62885c66c19dd7eef",
+  "structural_gate": {
+   "cue_incident": true,
+   "one_hop_confined": true,
+   "overlap_a1": 0,
+   "gate_ok": true
+  },
+  "pre_capture": {
+   "aloneB_hz": [
+    32.0,
+    28.0
+   ]
+  },
+  "branches": {
+   "0": {
+    "captured_n": 2,
+    "probes": [
+     65.0,
+     68.0
+    ]
+   },
+   "10": {
+    "captured_n": 2,
+    "probes": [
+     64.0,
+     61.0
+    ]
+   },
+   "20": {
+    "captured_n": 0,
+    "probes": [
+     27.0,
+     24.0
+    ]
+   },
+   "40": {
+    "captured_n": 0,
+    "probes": [
+     28.0,
+     28.0
+    ]
+   }
+  },
+  "shuffled_c_control": {
+   "bit_identical": true,
+   "captured_n": 0
+  },
+  "stage_E1": {
+   "f_meas25": 1.0,
+   "aloneA25": [
+    0.0,
+    0.0
+   ],
+   "a2_captured_unchanged": true,
+   "pass": true
+  },
+  "stage_E2": {
+   "f_meas25_E2": 0.0,
+   "aloneB25_E2": [
+    0.0,
+    0.0
+   ],
+   "a1_preserved": true,
+   "pass": false
+  },
+  "decision_table_row": {
+   "D1": true,
+   "D2": true,
+   "D3": false,
+   "D4": false
+  },
+  "ledger_used": {
+   "trials": 20,
+   "probes": 58,
+   "erasure_stages": 2,
+   "attempts": 1
+  }
+ },
+ "negative_control_E7": {
+  "suspended": true
+ },
+ "negative_control_E8": {
+  "suspended": true
+ },
+ "negative_control_E5": {
+  "detected": true
+ },
+ "negative_control_execution_gate": {
+  "refused": true,
+  "rc": 4
+ },
+ "real_ledger_isolation": {
+  "real_exec_root_created_by_dryrun": false,
+  "dryrun_ledger": {
+   "trials": 20,
+   "probes": 58,
+   "erasure_stages": 2,
+   "attempts": 1
+  },
+  "ceiling_respected": true
+ },
+ "harness_mechanics": {
+  "pipeline_completed_all_phases": true,
+  "structural_gate_evaluated": true,
+  "e5_no_branch_leakage": true,
+  "shuffled_c_control_bit_identical": true,
+  "stage_E1_machinery_exact": true,
+  "stage_E2_machinery_exact": true,
+  "decision_table_emitted": true,
+  "negative_controls": true,
+  "ledger_isolation_and_ceiling": true
+ },
+ "harness_mechanics_PASS": true,
+ "findings_for_adjudication": {
+  "F1_E2_endpoint_arithmetically_unreachable": {
+   "defect": "E2's f_meas25_E2 >= 0.973 criterion cannot be met by a full-strength captured representation under the frozen 1e-9 magnitude floor and 25-cycle decay",
+   "arithmetic": "max floorable weight in 25 cycles = 1e-9/exp(-25) = 72.00; captured edge weight = pristine + eta_c*c_max = pristine + 80 >= 80 on the REAL substrate -> w*exp(-25) >= 1.11e-9 > 1e-9 -> NEVER floored -> E2 = guaranteed terminal NEGATIVE on every repetition",
+   "synthetic_evidence": "captured w = 120.0 -> 1.667e-09 > 1e-9; observed f_meas25_E2 = 0.0 with aloneB25_E2 = [0.0, 0.0] (criterion ii passes; criterion i is unreachable)",
+   "status": "E2 as frozen would convert the binding erasure axis into a guaranteed negative - an endpoint defect, not a mechanism failure; requires adjudication (e.g. more cycles, a relative floor, or a criterion on the A2 RESPONSE) before any execution authorization"
+  },
+  "F2_D3_monotoneity_noise_fragile": {
+   "defect": "D3(i) strict non-increasing medians across ALL four arms is unmeetable when arms 20/40 capture NOTHING: with theta_tag=0.5, tags decay below theta at d > tau*ln(2) = 13.86 steps, so arms 20/40 measure the unconsolidated baseline (noise), not a decaying capture effect",
+   "synthetic_evidence": "medians [65.0, 68.0] / [64.0, 61.0] / [27.0, 24.0] / [28.0, 28.0] - captured_n = 0 at arms 20/40; baseline-noise inversion (25.5 -> 28) breaks strict monotoneity",
+   "status": "D3(i) needs a scope decision from the reviewer (e.g. monotoneity required only across above-threshold arms 0 vs 10, with arm-40 below-bar already covering expiry); requires adjudication before any execution authorization"
+  }
+ },
+ "DRYRUN_VERDICT": "HARNESS MECHANICS VALIDATED; TWO CONCRETE FROZEN-PROTOCOL DEFECTS EXPOSED (F1 E2 endpoint unreachable at full-strength capture; F2 D3 monotoneity noise-fragile below the capture threshold) - returned for adjudication; NO execution authorization requested until resolved"
+}
