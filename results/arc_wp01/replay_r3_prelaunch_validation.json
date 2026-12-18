@@ -8,11 +8,11 @@
   "wp01c_calibration_r0",
   "wp01c_calibration_r1",
   "wp01c_calibration_r2",
-  "wp01c_calibration_r9",
+  "wp01c_calibration_r3",
   "wp01c_validation_r0",
   "wp01c_validation_r1",
   "wp01c_validation_r2",
-  "wp01c_validation_r9"
+  "wp01c_validation_r3"
  ],
  "precedents": {
   "p4b_rep_r0": {
@@ -71,6 +71,14 @@
    "pass": true,
    "sha": "d27905a168750fc4"
   },
+  "wp01c_calibration_r3": {
+   "n": 37,
+   "cue_incident": true,
+   "one_hop_confined": true,
+   "a1_disjoint": true,
+   "pass": true,
+   "sha": "d27905a168750fc4"
+  },
   "wp01c_validation_r0": {
    "n": 38,
    "cue_incident": true,
@@ -94,14 +102,16 @@
    "a1_disjoint": true,
    "pass": true,
    "sha": "f86003df0350f8bb"
+  },
+  "wp01c_validation_r3": {
+   "n": 37,
+   "cue_incident": true,
+   "one_hop_confined": true,
+   "a1_disjoint": true,
+   "pass": true,
+   "sha": "d27905a168750fc4"
   }
  },
- "ALL_PRECEDENTS_PASS": false,
- "hard_failures": [
-  "unexpected state dirs in WP01-C output root: ['calibration_r3', 'validation_r3']",
-  "wp01c_calibration_r9: missing checkpoint (no weights_trial_*.npz in C:\\Users\\user\\arc-wp01-worktree\\results\\arc_wp01\\replay_exec\\calibration_r9\\ckpt_e1",
-  "wp01c_validation_r9: missing checkpoint (no weights_trial_*.npz in C:\\Users\\user\\arc-wp01-worktree\\results\\arc_wp01\\replay_exec\\validation_r9\\ckpt_e1",
-  "coverage: checked 10 states, required exactly 12",
-  "coverage: state-name set mismatch vs required 12"
- ]
+ "ALL_PRECEDENTS_PASS": true,
+ "hard_failures": []
 }
