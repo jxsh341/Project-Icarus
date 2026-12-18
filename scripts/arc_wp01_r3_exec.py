@@ -160,6 +160,7 @@ def main() -> int:
     base_dir = MAIN / "data/processed/neuprint_snapshots/run-007"
     pristine = sparse.load_npz(base_dir / "connectivity_matrix_signed.npz").tocsr()
     nodes = np.load(base_dir / "connectivity_nodes.npy").tolist()
+    idx_of = {n: i for i, n in enumerate(nodes)}
     lif_params = dataclasses.replace(LIFParams(), r_poisson_Hz=200.0)
 
     rule0 = HebbianRule(PlasticityConfig(eta=ETA, semantics=Semantics.V_CLIP, w_max=W_MAX))
