@@ -1,0 +1,219 @@
+{
+ "rep": "calibration_r1",
+ "split": "calibration",
+ "rep_seed": 22304007,
+ "episodes": [
+  {
+   "episode": 1,
+   "aloneB_hz": [
+    75.0,
+    75.0
+   ],
+   "state_hash": "9abe69f0fcef7580",
+   "pre_state_hash": "3995530d49e3daef",
+   "modified_n": 37,
+   "modified_sha": "d27905a168750fc47ce37b78f184e633fa2c655e3bcfa0d94b8a296e32515878"
+  }
+ ],
+ "erasure": {
+  "probes": [
+   {
+    "cycle": 5,
+    "ptype": "aloneA",
+    "seed": 22404507,
+    "mn9_hz": 0.0,
+    "weight_hash": "0d1ed372060b5fa9"
+   },
+   {
+    "cycle": 5,
+    "ptype": "aloneA",
+    "seed": 22404508,
+    "mn9_hz": 0.0,
+    "weight_hash": "0d1ed372060b5fa9"
+   },
+   {
+    "cycle": 5,
+    "ptype": "aloneB",
+    "seed": 22404517,
+    "mn9_hz": 73.0,
+    "weight_hash": "0d1ed372060b5fa9"
+   },
+   {
+    "cycle": 5,
+    "ptype": "aloneB",
+    "seed": 22404518,
+    "mn9_hz": 66.0,
+    "weight_hash": "0d1ed372060b5fa9"
+   },
+   {
+    "cycle": 5,
+    "ptype": "cosA",
+    "seed": 22404527,
+    "mn9_hz": 85.0,
+    "weight_hash": "0d1ed372060b5fa9"
+   },
+   {
+    "cycle": 5,
+    "ptype": "cosA",
+    "seed": 22404528,
+    "mn9_hz": 80.0,
+    "weight_hash": "0d1ed372060b5fa9"
+   },
+   {
+    "cycle": 5,
+    "ptype": "cosB",
+    "seed": 22404537,
+    "mn9_hz": 83.0,
+    "weight_hash": "0d1ed372060b5fa9"
+   },
+   {
+    "cycle": 5,
+    "ptype": "cosB",
+    "seed": 22404538,
+    "mn9_hz": 77.0,
+    "weight_hash": "0d1ed372060b5fa9"
+   },
+   {
+    "cycle": 15,
+    "ptype": "aloneA",
+    "seed": 22405507,
+    "mn9_hz": 0.0,
+    "weight_hash": "5bb0646686bf96b3"
+   },
+   {
+    "cycle": 15,
+    "ptype": "aloneA",
+    "seed": 22405508,
+    "mn9_hz": 0.0,
+    "weight_hash": "5bb0646686bf96b3"
+   },
+   {
+    "cycle": 15,
+    "ptype": "aloneB",
+    "seed": 22405517,
+    "mn9_hz": 67.0,
+    "weight_hash": "5bb0646686bf96b3"
+   },
+   {
+    "cycle": 15,
+    "ptype": "aloneB",
+    "seed": 22405518,
+    "mn9_hz": 74.0,
+    "weight_hash": "5bb0646686bf96b3"
+   },
+   {
+    "cycle": 15,
+    "ptype": "cosA",
+    "seed": 22405527,
+    "mn9_hz": 81.0,
+    "weight_hash": "5bb0646686bf96b3"
+   },
+   {
+    "cycle": 15,
+    "ptype": "cosA",
+    "seed": 22405528,
+    "mn9_hz": 80.0,
+    "weight_hash": "5bb0646686bf96b3"
+   },
+   {
+    "cycle": 15,
+    "ptype": "cosB",
+    "seed": 22405537,
+    "mn9_hz": 81.0,
+    "weight_hash": "5bb0646686bf96b3"
+   },
+   {
+    "cycle": 15,
+    "ptype": "cosB",
+    "seed": 22405538,
+    "mn9_hz": 81.0,
+    "weight_hash": "5bb0646686bf96b3"
+   },
+   {
+    "cycle": 25,
+    "ptype": "aloneA",
+    "seed": 22406507,
+    "mn9_hz": 0.0,
+    "weight_hash": "c8cfbad3594e47b2"
+   },
+   {
+    "cycle": 25,
+    "ptype": "aloneA",
+    "seed": 22406508,
+    "mn9_hz": 0.0,
+    "weight_hash": "c8cfbad3594e47b2"
+   },
+   {
+    "cycle": 25,
+    "ptype": "aloneB",
+    "seed": 22406517,
+    "mn9_hz": 76.0,
+    "weight_hash": "c8cfbad3594e47b2"
+   },
+   {
+    "cycle": 25,
+    "ptype": "aloneB",
+    "seed": 22406518,
+    "mn9_hz": 77.0,
+    "weight_hash": "c8cfbad3594e47b2"
+   },
+   {
+    "cycle": 25,
+    "ptype": "cosA",
+    "seed": 22406527,
+    "mn9_hz": 83.0,
+    "weight_hash": "c8cfbad3594e47b2"
+   },
+   {
+    "cycle": 25,
+    "ptype": "cosA",
+    "seed": 22406528,
+    "mn9_hz": 81.0,
+    "weight_hash": "c8cfbad3594e47b2"
+   },
+   {
+    "cycle": 25,
+    "ptype": "cosB",
+    "seed": 22406537,
+    "mn9_hz": 78.0,
+    "weight_hash": "c8cfbad3594e47b2"
+   },
+   {
+    "cycle": 25,
+    "ptype": "cosB",
+    "seed": 22406538,
+    "mn9_hz": 82.0,
+    "weight_hash": "c8cfbad3594e47b2"
+   }
+  ],
+  "incidents": [],
+  "f_meas25": 1.0,
+  "f_pred25": 1.0,
+  "aloneA25": [
+   0.0,
+   0.0
+  ],
+  "aloneB25": [
+   76.0,
+   77.0
+  ],
+  "cosA25": [
+   81.0,
+   83.0
+  ],
+  "cosB25": [
+   78.0,
+   82.0
+  ],
+  "b_unchanged": true,
+  "b_added_n": 37,
+  "b_added_sha": "d27905a168750fc47ce37b78f184e633fa2c655e3bcfa0d94b8a296e32515878",
+  "rank_a_final_all_zero": true,
+  "final_hash": "c8cfbad3594e47b2",
+  "axis_B_pass": true,
+  "band_check_descriptive": true
+ },
+ "incidents": [],
+ "axis_A_success": true,
+ "e7_retries_used": 0
+}

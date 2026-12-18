@@ -1,0 +1,13 @@
+{
+ "rep": "validation_r3",
+ "complete": true,
+ "axis_A_success": true,
+ "axis_B_pass": true,
+ "ledger": {
+  "episodes": 8,
+  "trials": 160,
+  "probes": 208,
+  "erasure_stages": 8,
+  "attempts": 1
+ }
+}

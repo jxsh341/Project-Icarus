@@ -1,0 +1,29 @@
+{"event": "rep_start", "rep_seed": 20286896, "r1ck_digest": "f93cfd24d6254fa8b3e2d19ab8227321a3642f4d41e17c05b08199d6ffa042dd"}
+{"event": "scheduler_decision", "episode": 1, "deficit": 41.5, "decision": "run_episode_e1_largest_deficit_41.5"}
+{"event": "trial", "episode": 1, "trial": 1, "seed": 20296897, "readout_hz": 83, "weight_hash": "b869b4d5b925b181"}
+{"event": "trial", "episode": 1, "trial": 2, "seed": 20296898, "readout_hz": 86, "weight_hash": "24beb7da8180517c"}
+{"event": "trial", "episode": 1, "trial": 3, "seed": 20296899, "readout_hz": 80, "weight_hash": "f6d59b5e04176e53"}
+{"event": "trial", "episode": 1, "trial": 4, "seed": 20296900, "readout_hz": 79, "weight_hash": "b8898b564d286bc1"}
+{"event": "trial", "episode": 1, "trial": 5, "seed": 20296901, "readout_hz": 81, "weight_hash": "9e02c79404eecb81"}
+{"event": "trial", "episode": 1, "trial": 6, "seed": 20296902, "readout_hz": 82, "weight_hash": "bb5c0185211c9d5e"}
+{"event": "trial", "episode": 1, "trial": 7, "seed": 20296903, "readout_hz": 85, "weight_hash": "aa6f5e4048eedf16"}
+{"event": "trial", "episode": 1, "trial": 8, "seed": 20296904, "readout_hz": 83, "weight_hash": "d7edd323cc318730"}
+{"event": "trial", "episode": 1, "trial": 9, "seed": 20296905, "readout_hz": 82, "weight_hash": "feb7eb35e40c3287"}
+{"event": "trial", "episode": 1, "trial": 10, "seed": 20296906, "readout_hz": 87, "weight_hash": "017de3a64f6e688e"}
+{"event": "trial", "episode": 1, "trial": 11, "seed": 20296907, "readout_hz": 82, "weight_hash": "f522fd794db496df"}
+{"event": "trial", "episode": 1, "trial": 12, "seed": 20296908, "readout_hz": 83, "weight_hash": "acba5dcf9248bb9b"}
+{"event": "trial", "episode": 1, "trial": 13, "seed": 20296909, "readout_hz": 79, "weight_hash": "dc3f3a937fe0becc"}
+{"event": "trial", "episode": 1, "trial": 14, "seed": 20296910, "readout_hz": 81, "weight_hash": "a3bbf42d2b5e6ed7"}
+{"event": "trial", "episode": 1, "trial": 15, "seed": 20296911, "readout_hz": 83, "weight_hash": "d4ec5c2f387b9e8c"}
+{"event": "trial", "episode": 1, "trial": 16, "seed": 20296912, "readout_hz": 81, "weight_hash": "bbac5d87c455848a"}
+{"event": "trial", "episode": 1, "trial": 17, "seed": 20296913, "readout_hz": 80, "weight_hash": "d804554ef6969c82"}
+{"event": "trial", "episode": 1, "trial": 18, "seed": 20296914, "readout_hz": 81, "weight_hash": "12b174ed9ac9f11e"}
+{"event": "trial", "episode": 1, "trial": 19, "seed": 20296915, "readout_hz": 81, "weight_hash": "b170ff9c473fdb6a"}
+{"event": "trial", "episode": 1, "trial": 20, "seed": 20296916, "readout_hz": 80, "weight_hash": "77b390ec5808667b"}
+{"event": "structural_gate", "episode": 1, "modified_n": 37, "modified_sha": "d27905a168750fc47ce37b78f184e633fa2c655e3bcfa0d94b8a296e32515878", "cue_incident": true, "one_hop_confined": true, "overlap_a1": 0, "gate_ok": true}
+{"event": "probe", "episode": 1, "ptype": "aloneB", "seed": 20286996, "mn9_hz": 76.0}
+{"event": "probe", "episode": 1, "ptype": "aloneB", "seed": 20286997, "mn9_hz": 72.0}
+{"event": "acquisition_outcome", "episode": 1, "aloneB_hz": [76.0, 72.0], "worst_case": 72.0, "axis_A_note": "outcome only - below-bar continues within budget"}
+{"event": "bar_met", "episode": 1, "aloneB_hz": [76.0, 72.0]}
+{"event": "scheduler_decision", "episode": 2, "deficit": 0.0, "decision": "bar_met_no_further_episodes"}
+{"event": "erasure_done", "f_meas25": 1.0, "f_pred25": 1.0, "aloneA25": [0.0, 0.0], "aloneB25": [73.0, 73.0], "b_unchanged": true, "axis_B_pass": true, "band_check_descriptive": true}

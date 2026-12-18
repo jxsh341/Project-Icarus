@@ -1,0 +1,13 @@
+{
+ "rep": "calibration_r3",
+ "complete": true,
+ "axis_A_success": true,
+ "axis_B_pass": true,
+ "ledger": {
+  "episodes": 4,
+  "trials": 80,
+  "probes": 104,
+  "erasure_stages": 4,
+  "attempts": 1
+ }
+}

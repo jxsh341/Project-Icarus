@@ -1,0 +1,10 @@
+{"event": "integrity_ok", "combined_digest": "75e528b0d5df31e1967a1646f1edce5196f859d41df2da3f51cc2db7ca3ad6b4", "rank_a_sha": "43313db60de5c3faad5ed932a5c0fe31649a21628fbfbf7444a230acdf9f2589", "cue_targets": 47, "ledger_at_start": {"episodes": 0, "trials": 0, "probes": 0, "erasure_stages": 0, "attempts": 1}, "started": "2026-12-18T12:04:43.395625+00:00"}
+{"event": "rep_complete", "rep": "calibration_r0", "axis_A_success": true, "axis_B_pass": true, "ledger": {"episodes": 1, "trials": 20, "probes": 26, "erasure_stages": 1, "attempts": 1}}
+{"event": "rep_complete", "rep": "calibration_r1", "axis_A_success": true, "axis_B_pass": true, "ledger": {"episodes": 2, "trials": 40, "probes": 52, "erasure_stages": 2, "attempts": 1}}
+{"event": "rep_complete", "rep": "calibration_r2", "axis_A_success": true, "axis_B_pass": true, "ledger": {"episodes": 3, "trials": 60, "probes": 78, "erasure_stages": 3, "attempts": 1}}
+{"event": "rep_complete", "rep": "calibration_r3", "axis_A_success": true, "axis_B_pass": true, "ledger": {"episodes": 4, "trials": 80, "probes": 104, "erasure_stages": 4, "attempts": 1}}
+{"event": "rep_complete", "rep": "validation_r0", "axis_A_success": true, "axis_B_pass": true, "ledger": {"episodes": 5, "trials": 100, "probes": 130, "erasure_stages": 5, "attempts": 1}}
+{"event": "rep_complete", "rep": "validation_r1", "axis_A_success": true, "axis_B_pass": true, "ledger": {"episodes": 6, "trials": 120, "probes": 156, "erasure_stages": 6, "attempts": 1}}
+{"event": "rep_complete", "rep": "validation_r2", "axis_A_success": true, "axis_B_pass": true, "ledger": {"episodes": 7, "trials": 140, "probes": 182, "erasure_stages": 7, "attempts": 1}}
+{"event": "rep_complete", "rep": "validation_r3", "axis_A_success": true, "axis_B_pass": true, "ledger": {"episodes": 8, "trials": 160, "probes": 208, "erasure_stages": 8, "attempts": 1}}
+{"event": "execution_complete", "ledger": {"episodes": 8, "trials": 160, "probes": 208, "erasure_stages": 8, "attempts": 1}}
