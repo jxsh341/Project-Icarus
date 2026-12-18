@@ -39,6 +39,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -193,44 +194,120 @@ def _pid_alive(pid: int) -> bool:
         return False
 
 
+def _lock_fd_exclusive(f, timeout_s: float = 15.0) -> None:
+    """OS-level exclusive lock on the guard file descriptor - the primitive
+    that makes stale-lock reclamation atomic (harness correction: the
+    unlink-then-recreate sequence had a race in which two reclaimers could
+    each remove the other's fresh claim). All lock-file mutations happen
+    while this guard is held."""
+    f.seek(0)
+    if os.name == "nt":
+        import msvcrt
+        deadline = time.time() + timeout_s
+        while True:
+            try:
+                msvcrt.locking(f.fileno(), msvcrt.LK_NBLCK, 1)
+                return
+            except OSError:
+                if time.time() >= deadline:
+                    raise Suspend(f"guard lock busy: {f.name}")
+                time.sleep(0.05)
+    else:
+        import fcntl
+        fcntl.flock(f.fileno(), fcntl.LOCK_EX)
+
+
+def _unlock_fd(f) -> None:
+    f.seek(0)
+    if os.name == "nt":
+        import msvcrt
+        msvcrt.locking(f.fileno(), msvcrt.LK_UNLCK, 1)
+    else:
+        import fcntl
+        fcntl.flock(f.fileno(), fcntl.LOCK_UN)
+
+
 class ExecutionLock:
-    """Exclusive execution lock (O_CREAT|O_EXCL) held for the process
-    lifetime; records the holder PID; a stale lock from a DEAD process is
-    stolen and the steal is logged; a lock held by a LIVE process refuses
-    the second invocation."""
+    """Exclusive execution lock with ATOMIC stale-lock reclamation.
+
+    Every mutation of the lock file happens while an OS-level exclusive
+    guard (a persistent second file, locked via msvcrt/fcntl) is held, so
+    two contenders can never interleave observe->remove->create. Claims are
+    installed by os.replace (atomic) and carry a unique token; a claimant
+    verifies its token still owns the file before proceeding, and release
+    removes the file ONLY if it still carries this holder's token and PID -
+    no process can remove a replacement installed by another."""
 
     def __init__(self, path: Path):
         self.path = Path(path)
+        self.guard_path = Path(str(path) + ".guard")  # persistent, never removed
         self.acquired = False
+        self._token = None
+
+    def _install_claim(self) -> None:
+        self._token = uuid.uuid4().hex
+        claim = {"pid": os.getpid(), "token": self._token,
+                 "started": datetime.now(timezone.utc).isoformat()}
+        tmp = self.path.with_suffix(f".claim-{self._token}")
+        tmp.write_text(json.dumps(claim), encoding="utf-8")
+        os.replace(tmp, self.path)  # atomic claim installation
+        cur = json.loads(self.path.read_text())
+        if cur.get("token") != self._token:
+            self.acquired = False
+            raise Suspend("lost the lock-claim race to another process")
 
     def acquire(self) -> None:
-        if self.path.exists():
-            pid = None
-            try:
-                pid = json.loads(self.path.read_text()).get("pid")
-            except Exception:
+        guard = open(self.guard_path, "a+b")
+        try:
+            _lock_fd_exclusive(guard)
+            if self.path.exists():
                 pid = None
-            if pid is not None and _pid_alive(int(pid)):
-                raise Suspend(
-                    f"REFUSED: another execution process is active (pid {pid} "
-                    f"holds {self.path.name}); concurrent executions must not "
-                    f"share or overwrite the cumulative ledger")
-            steal_log = self.path.parent / "b1_lock_steal_log.jsonl"
-            with steal_log.open("a", encoding="utf-8") as fh:
-                fh.write(json.dumps({
-                    "event": "stale_lock_stolen", "stolen_pid": pid,
-                    "by_pid": os.getpid(),
-                    "at": datetime.now(timezone.utc).isoformat()}) + "\n")
-            self.path.unlink()  # remove the stale lock before re-acquiring
-        fd = os.open(self.path, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
-        os.write(fd, json.dumps({"pid": os.getpid(),
-                                 "started": datetime.now(timezone.utc).isoformat()}).encode())
-        os.close(fd)
-        self.acquired = True
+                try:
+                    pid = json.loads(self.path.read_text()).get("pid")
+                except Exception:
+                    pid = None
+                if pid is not None and _pid_alive(int(pid)):
+                    raise Suspend(
+                        f"REFUSED: another execution process is active (pid {pid} "
+                        f"holds {self.path.name}); concurrent executions must not "
+                        f"share or overwrite the cumulative ledger")
+                # STALE: dead holder. Reclaim atomically under the guard -
+                # no unlink-then-create window, and a contender that already
+                # holds the guard's successor claim is detected by the token
+                # check in _install_claim.
+                steal_log = self.path.parent / "b1_lock_steal_log.jsonl"
+                with steal_log.open("a", encoding="utf-8") as fh:
+                    fh.write(json.dumps({
+                        "event": "stale_lock_stolen", "stolen_pid": pid,
+                        "by_pid": os.getpid(),
+                        "at": datetime.now(timezone.utc).isoformat()}) + "\n")
+                self._install_claim()
+            else:
+                self._install_claim()
+            self.acquired = True
+        finally:
+            _unlock_fd(guard)
+            guard.close()
 
     def release(self) -> None:
-        if self.acquired and self.path.exists():
-            self.path.unlink()
+        """Ownership-verified removal: the lock file is unlinked ONLY if it
+        still carries this holder's token and PID."""
+        if not self.acquired:
+            return
+        guard = open(self.guard_path, "a+b")
+        try:
+            _lock_fd_exclusive(guard)
+            if self.path.exists():
+                try:
+                    cur = json.loads(self.path.read_text())
+                except Exception:
+                    cur = {}
+                if cur.get("token") == self._token and cur.get("pid") == os.getpid():
+                    self.path.unlink()
+                # else: not ours any more - never remove another process's lock
+        finally:
+            _unlock_fd(guard)
+            guard.close()
         self.acquired = False
 
 

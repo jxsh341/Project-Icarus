@@ -4,7 +4,7 @@
  "preflight_real_readonly": {
   "protocol": "OK",
   "module_sha": "OK",
-  "test_suite": "15 passed in 2.58s",
+  "test_suite": "15 passed in 0.26s",
   "run007_both_hashes": "OK",
   "sugar": "OK",
   "r1ck": "OK"
@@ -127,7 +127,85 @@
  },
  "negative_control_stale_lock": {
   "stolen": true,
-  "dead_pid_was": 27652
+  "dead_pid_was": 56864
+ },
+ "negative_control_stale_lock_race": {
+  "rounds": 10,
+  "all_rounds_exactly_one_winner": true,
+  "no_cross_removal": true,
+  "PASS": true,
+  "rounds_detail": [
+   {
+    "round": 0,
+    "exactly_one_acquirer": true,
+    "winner_token_retained": true,
+    "winner_lock_survived": true,
+    "loser_reason": "REFUSED: another execution process is active (pid 47724 holds race_r0.lock); con"
+   },
+   {
+    "round": 1,
+    "exactly_one_acquirer": true,
+    "winner_token_retained": true,
+    "winner_lock_survived": true,
+    "loser_reason": "REFUSED: another execution process is active (pid 58360 holds race_r1.lock); con"
+   },
+   {
+    "round": 2,
+    "exactly_one_acquirer": true,
+    "winner_token_retained": true,
+    "winner_lock_survived": true,
+    "loser_reason": "REFUSED: another execution process is active (pid 31924 holds race_r2.lock); con"
+   },
+   {
+    "round": 3,
+    "exactly_one_acquirer": true,
+    "winner_token_retained": true,
+    "winner_lock_survived": true,
+    "loser_reason": "REFUSED: another execution process is active (pid 49088 holds race_r3.lock); con"
+   },
+   {
+    "round": 4,
+    "exactly_one_acquirer": true,
+    "winner_token_retained": true,
+    "winner_lock_survived": true,
+    "loser_reason": "REFUSED: another execution process is active (pid 68116 holds race_r4.lock); con"
+   },
+   {
+    "round": 5,
+    "exactly_one_acquirer": true,
+    "winner_token_retained": true,
+    "winner_lock_survived": true,
+    "loser_reason": "REFUSED: another execution process is active (pid 66640 holds race_r5.lock); con"
+   },
+   {
+    "round": 6,
+    "exactly_one_acquirer": true,
+    "winner_token_retained": true,
+    "winner_lock_survived": true,
+    "loser_reason": "REFUSED: another execution process is active (pid 27688 holds race_r6.lock); con"
+   },
+   {
+    "round": 7,
+    "exactly_one_acquirer": true,
+    "winner_token_retained": true,
+    "winner_lock_survived": true,
+    "loser_reason": "REFUSED: another execution process is active (pid 27112 holds race_r7.lock); con"
+   },
+   {
+    "round": 8,
+    "exactly_one_acquirer": true,
+    "winner_token_retained": true,
+    "winner_lock_survived": true,
+    "loser_reason": "REFUSED: another execution process is active (pid 20300 holds race_r8.lock); con"
+   },
+   {
+    "round": 9,
+    "exactly_one_acquirer": true,
+    "winner_token_retained": true,
+    "winner_lock_survived": true,
+    "loser_reason": "REFUSED: another execution process is active (pid 54884 holds race_r9.lock); con"
+   }
+  ]
  },
  "harness_mechanics": {
   "pipeline_completed_all_phases": true,

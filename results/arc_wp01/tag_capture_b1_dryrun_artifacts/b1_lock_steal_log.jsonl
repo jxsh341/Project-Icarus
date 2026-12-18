@@ -1,1 +1,11 @@
-{"event": "stale_lock_stolen", "stolen_pid": 27652, "by_pid": 34332, "at": "2026-12-18T21:06:10.307686+00:00"}
+{"event": "stale_lock_stolen", "stolen_pid": 56864, "by_pid": 5684, "at": "2026-12-18T21:41:36.663172+00:00"}
+{"event": "stale_lock_stolen", "stolen_pid": 20264, "by_pid": 47724, "at": "2026-12-18T21:41:37.465941+00:00"}
+{"event": "stale_lock_stolen", "stolen_pid": 64916, "by_pid": 58360, "at": "2026-12-18T21:41:39.807964+00:00"}
+{"event": "stale_lock_stolen", "stolen_pid": 56900, "by_pid": 31924, "at": "2026-12-18T21:41:42.143252+00:00"}
+{"event": "stale_lock_stolen", "stolen_pid": 56644, "by_pid": 49088, "at": "2026-12-18T21:41:44.469664+00:00"}
+{"event": "stale_lock_stolen", "stolen_pid": 58040, "by_pid": 68116, "at": "2026-12-18T21:41:46.807388+00:00"}
+{"event": "stale_lock_stolen", "stolen_pid": 23824, "by_pid": 66640, "at": "2026-12-18T21:41:49.137889+00:00"}
+{"event": "stale_lock_stolen", "stolen_pid": 68172, "by_pid": 27688, "at": "2026-12-18T21:41:51.472970+00:00"}
+{"event": "stale_lock_stolen", "stolen_pid": 46440, "by_pid": 27112, "at": "2026-12-18T21:41:53.797319+00:00"}
+{"event": "stale_lock_stolen", "stolen_pid": 38488, "by_pid": 20300, "at": "2026-12-18T21:41:56.150977+00:00"}
+{"event": "stale_lock_stolen", "stolen_pid": 67748, "by_pid": 54884, "at": "2026-12-18T21:41:58.491787+00:00"}

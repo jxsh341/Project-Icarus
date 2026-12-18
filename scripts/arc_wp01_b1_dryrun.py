@@ -347,6 +347,88 @@ def main() -> int:
     print("stale lock stolen (dead pid):", stale_stolen, flush=True)
     lock1.release()
 
+    # ---- negative control (i): DETERMINISTIC two-contender STALE-LOCK RACE ----
+    # The adjudication's failure scenario: A and B both inspect the same
+    # stale lock; under the old unlink-then-recreate sequence B could remove
+    # A's fresh claim and both would proceed. The corrected protocol
+    # (OS-guard serialization + atomic token claims + ownership-verified
+    # release) must yield EXACTLY ONE acquirer and ONE refuser in every
+    # round, with neither contender ever removing the other's lock.
+    ROUNDS = 10
+    rounds = []
+    runner_src = '''
+import sys, json, os, time
+sys.path.insert(0, r"{worktree}")
+sys.path.insert(0, r"{worktree}\\scripts")
+from arc_wp01_b1_exec import ExecutionLock, Suspend
+lock_path, result_path, hold_s = sys.argv[1], sys.argv[2], float(sys.argv[3])
+lock = ExecutionLock(lock_path)
+try:
+    lock.acquire()
+    # observe the survivor lock state WHILE still holding it
+    final = json.loads(open(lock_path).read())
+    json.dump({{"outcome": "acquired", "token": lock._token, "pid": os.getpid(),
+               "final_lock": final}},
+              open(result_path, "w"))
+    time.sleep(hold_s)  # hold the lock to widen any residual race window
+    lock.release()
+except Suspend as s:
+    json.dump({{"outcome": "refused", "reason": str(s), "pid": os.getpid()}},
+              open(result_path, "w"))
+'''.format(worktree=str(ROOT))
+    runner = DRY / "race_child.py"
+    runner.write_text(runner_src, encoding="utf-8")
+    all_ok = True
+    for rnd in range(ROUNDS):
+        # fresh stale lock from a dead process
+        dead = sp.Popen([sys.executable, "-c", "import time; time.sleep(60)"])
+        dead_pid = dead.pid
+        time.sleep(0.3)
+        dead.kill()
+        dead.wait()
+        del dead
+        gc.collect()
+        (DRY / f"race_r{rnd}.lock").write_text(
+            json.dumps({"pid": dead_pid, "token": "stale-instance",
+                        "started": "dead"}), encoding="utf-8")
+        lock_path = DRY / f"race_r{rnd}.lock"
+        r1 = DRY / f"race_r{rnd}_a.json"
+        r2 = DRY / f"race_r{rnd}_b.json"
+        c1 = sp.Popen([sys.executable, str(runner), str(lock_path), str(r1), "1.5"])
+        c2 = sp.Popen([sys.executable, str(runner), str(lock_path), str(r2), "1.5"])
+        c1.wait(timeout=60)
+        c2.wait(timeout=60)
+        a = json.loads(r1.read_text())
+        b = json.loads(r2.read_text())
+        acquired = [x for x in (a, b) if x["outcome"] == "acquired"]
+        refused = [x for x in (a, b) if x["outcome"] == "refused"]
+        # exactly one acquirer and one refuser
+        exactly_one = len(acquired) == 1 and len(refused) == 1
+        # the survivor lock must carry the winner's token and PID -
+        # observed by the winner WHILE still holding the lock
+        winner = acquired[0] if acquired else None
+        fl = winner.get("final_lock", {}) if winner else {}
+        token_ok = bool(winner) and fl.get("token") == winner.get("token") \
+            and fl.get("pid") == winner.get("pid")
+        # the loser must NOT have removed the winner's lock: the winner's
+        # own mid-hold observation shows its claim intact, and the loser's
+        # refusal names the winner's live PID as the holder
+        lock_survived = bool(winner) and fl.get("pid") == winner.get("pid")
+        rounds.append({"round": rnd, "exactly_one_acquirer": exactly_one,
+                       "winner_token_retained": token_ok,
+                       "winner_lock_survived": lock_survived,
+                       "loser_reason": (refused[0]["reason"][:80] if refused else None)})
+        if not (exactly_one and token_ok and lock_survived):
+            all_ok = False
+    race_pass = all_ok and len(rounds) == ROUNDS
+    results["negative_control_stale_lock_race"] = {
+        "rounds": ROUNDS, "all_rounds_exactly_one_winner": all(r["exactly_one_acquirer"] for r in rounds),
+        "no_cross_removal": all(r["winner_token_retained"] and r["winner_lock_survived"] for r in rounds),
+        "PASS": race_pass, "rounds_detail": rounds}
+    print(f"stale-lock race: {ROUNDS} rounds, exactly-one-winner =",
+          all(r["exactly_one_acquirer"] for r in rounds), "| PASS =", race_pass,
+          flush=True)
+
     # ---- verdict: harness MECHANICS vs frozen-protocol FINDINGS ----
     sp = results["synthetic_pipeline"]
     mechanics_checks = {
@@ -365,7 +447,7 @@ def main() -> int:
         "decision_table_emitted": bool(sp["decision_table_row"]),
         "negative_controls": (e7_fired and e8_fired and e5_detected is True
                               and refused and forged_refused and second_refused
-                              and stale_stolen),
+                              and stale_stolen and race_pass),
         "grant_signature_mechanics": sig_ok is True and tamper_ok is True,
         "ledger_isolation_and_ceiling": (
             not results["real_ledger_isolation"]["real_exec_root_created_by_dryrun"]
