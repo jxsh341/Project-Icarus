@@ -1,7 +1,14 @@
 {
  "artifact": "Replay C/R3 execution grant record (machine-readable)",
  "package": "ICARUS-ARC 2.0 / Replay C/R3 - deficit-triggered replayed acquisition",
- "status": "RECORDED - PENDING REVIEWER VERIFICATION - EXECUTION WITHHELD",
+ "status": "VERIFIED - EXECUTION AUTHORIZED",
+ "verification_record": {
+   "reviewer_verification": "FINAL REVIEWER DECISION: GRANTED (in-thread, after the record-consistency correction). All checks PASS: grant correction committed; edge-identity tally d27905a1 x9 / f86003df x3 matches the artifact (P4b 3+1, WP01-C 6+2); pre-launch validation 12/12 states PASS, all three structural conditions satisfied, zero hard failures; fail-closed validator ACCEPTED; R3 protocol binding exact; output isolation and R3-only cumulative accounting PASS; scope and protections PASS. EXECUTION of Replay C/R3 is now AUTHORIZED, strictly under the frozen protocol and the grant recorded at 23635c8.",
+   "permitted": ["up to 64 cumulative episodes", "up to 1,280 acquisition trials", "up to 320 probe steps", "up to 8 analytic erasure stages", "all attempts including quarantined/incomplete count toward cumulative limits", "writes only to results/arc_wp01/replay_r3_exec/"],
+   "prohibited": ["any change to the frozen protocol, gates, seeds, or execution semantics", "any writes to the previous WP01-C evidence directory", "any modification of run-007 or restricted I2", "FANC work or production activation", "any execution beyond the authorized workload"],
+   "deviation_rule": "any deviation requires suspension and fresh adjudication; disclosure does not authorize a deviation; an Axis B erasure failure remains a terminal scientific negative result, not an incident to work around",
+   "scope_limit": "this authorization applies only to Replay C/R3; it does not reinstate the suspended WP01-C grant or authorize broader Icarus work"
+ },
  "execution_may_commence_only_after": "reviewer verification of this grant against the bound combined digest, recorded in this thread",
  "bound_protocol": {
   "combined_binding_digest": "75e528b0d5df31e1967a1646f1edce5196f859d41df2da3f51cc2db7ca3ad6b4",
