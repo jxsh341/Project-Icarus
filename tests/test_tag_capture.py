@@ -1,15 +1,17 @@
-"""B1 tag-and-capture prototype tests — the five binding acceptance conditions.
+"""B1 tag-and-capture prototype tests — the five binding acceptance conditions
+plus regression tests for the five implementation-review corrections.
 
 Isolated prototype: synthetic 6x6 structural matrix, no substrate, no
 operational-pathway coupling. Each test names the condition it verifies.
 """
+import json
 import math
 
-import numpy as np
 import pytest
 from scipy import sparse
 
-from fly.tag_capture import TagConfig, EligibilityTags, capture, erase_pathway
+from fly.tag_capture import (TagConfig, EligibilityTags, CaptureMode,
+                             capture, erase_pathway, structure_hash)
 
 
 def make_matrix():
@@ -18,15 +20,21 @@ def make_matrix():
     edges = [(0, 3, 4.0), (1, 3, 5.0), (2, 4, 6.0), (3, 4, 0.0),
              (4, 5, 7.0), (5, 3, 2.0), (0, 4, 1.5), (2, 5, 3.0)]
     for r, c, v in edges:
-        rows.append(r); cols.append(c); vals.append(v)
+        rows.append(r)
+        cols.append(c)
+        vals.append(v)
     return sparse.csr_matrix((vals, (rows, cols)), shape=(6, 6))
 
 
 CFG = TagConfig(tau_tag=10.0, theta_tag=0.5, eta_c=2.0, c_max=3.0, w_max=766.0)
-A_EDGES = [(0, 3), (1, 3)]   # association A's eligible pathway
-B_EDGES = [(2, 4), (2, 5)]   # association B's pathway
+A_EDGES = [(0, 3), (1, 3)]    # association A's eligible pathway
+B_EDGES = [(2, 4), (2, 5)]    # association B's pathway
 OFF_EDGES = [(4, 5), (5, 3)]  # structural edges outside both pathways
 
+
+# ---------------------------------------------------------------------------
+# The five binding acceptance conditions
+# ---------------------------------------------------------------------------
 
 def test_tag_specificity_only_eligible_changes_receive_tags():
     """Condition 1: tags are set only where an eligible (structural) edge
@@ -134,7 +142,7 @@ def test_erasure_compatibility_and_tag_clearing():
     tags.tag(A_EDGES + B_EDGES, w)
     # capture both associations' tags (their weights are now 'captured' state)
     w_cap, _ = capture(tags, w, signal=2.0, pathway=A_EDGES + B_EDGES,
-                       clear_captured=False)  # keep tags to prove clearing works
+                       mode=CaptureMode.REPEATED)  # explicit mode keeps tags
     assert set(tags.tags()) == set(A_EDGES + B_EDGES)
 
     # erase A: tags cleared first, then weights decayed
@@ -207,3 +215,145 @@ def test_config_validation():
         TagConfig(tau_tag=0, theta_tag=0.5, eta_c=2.0, c_max=3.0, w_max=766.0)
     with pytest.raises(ValueError):
         TagConfig(tau_tag=10.0, theta_tag=1.5, eta_c=2.0, c_max=3.0, w_max=766.0)
+
+
+# ---------------------------------------------------------------------------
+# Implementation-review corrections (five) — regression tests
+# ---------------------------------------------------------------------------
+
+def signed_matrix():
+    """Variant of make_matrix with NEGATIVE structural weights."""
+    rows = [0, 1, 2, 3, 4, 5]
+    cols = [3, 3, 4, 4, 5, 3]
+    vals = [-4.0, 5.0, 6.0, 0.0, 7.0, -2.5]
+    return sparse.csr_matrix((vals, (rows, cols)), shape=(6, 6))
+
+
+def test_correction_a_signed_weight_erasure_floor():
+    """Correction (a): the erasure floor is applied on MAGNITUDE — a
+    negative weight decays proportionally like a positive one and is
+    floored only near zero, never zeroed merely for being negative."""
+    w = signed_matrix()
+    # small dose: both signs decay proportionally, NEITHER is floored
+    w2, _ = erase_pathway(w, None, [(0, 3), (1, 3)], decay_fraction=0.1)
+    f = math.exp(-0.1)
+    assert math.isclose(float(w2[0, 3]), -4.0 * f, rel_tol=1e-12)
+    assert math.isclose(float(w2[1, 3]), 5.0 * f, rel_tol=1e-12)
+    # huge dose: both signs floor to exactly 0.0
+    w3, _ = erase_pathway(w, None, [(0, 3), (1, 3)], decay_fraction=25.0)
+    assert float(w3[0, 3]) == 0.0 and float(w3[1, 3]) == 0.0
+
+
+def test_correction_b_input_validation():
+    """Correction (b): decay_fraction and decay steps must be finite and
+    >= 0; TagConfig fields must be finite (NaN/inf rejected)."""
+    w = make_matrix()
+    for bad in (-1.0, float("nan"), float("inf")):
+        with pytest.raises(ValueError):
+            erase_pathway(w, None, A_EDGES, decay_fraction=bad)
+    tags = EligibilityTags(CFG)
+    tags.tag(A_EDGES, w)
+    for bad in (-0.5, float("nan"), float("inf")):
+        with pytest.raises(ValueError):
+            tags.decay(steps=bad)
+    for bad in (float("nan"), float("inf"), 0.0, -1.0):
+        with pytest.raises(ValueError):
+            TagConfig(tau_tag=bad, theta_tag=0.5, eta_c=2.0, c_max=3.0, w_max=766.0)
+        with pytest.raises(ValueError):
+            TagConfig(tau_tag=10.0, theta_tag=0.5, eta_c=bad, c_max=3.0, w_max=766.0)
+
+
+def test_correction_c_honest_capture_accounting():
+    """Correction (c): capture reports and consumes exactly the updates it
+    actually applied — and with structure binding, a tagged edge absent
+    from the supplied matrix is IMPOSSIBLE to slip past silently: the
+    structure mismatch is a hard error, not a silent skip."""
+    w = make_matrix()
+    tags = EligibilityTags(CFG)
+    tags.tag(A_EDGES, w)
+    w2, rep = capture(tags, w, signal=1.0, pathway=A_EDGES)
+    assert rep["captured_n"] == 2 and rep["skipped_absent"] == []
+    assert tags.tags() == {}  # exactly the applied updates were consumed
+    # single-capture contract: a second identical C captures nothing
+    w3, rep3 = capture(tags, w2, signal=1.0, pathway=A_EDGES)
+    assert rep3["captured_n"] == 0 and (w3 != w2).nnz == 0
+    # a matrix MISSING the tagged edge is structurally different: hard error
+    coo = w.tocoo(copy=True)
+    keep = [k for k, (r, c) in enumerate(zip(coo.row, coo.col))
+            if (int(r), int(c)) != A_EDGES[0]]
+    w_missing = sparse.coo_matrix((coo.data[keep],
+                                   (coo.row[keep], coo.col[keep])),
+                                  shape=coo.shape).tocsr()
+    tags2 = EligibilityTags(CFG)
+    tags2.tag(A_EDGES, w)
+    with pytest.raises(RuntimeError, match="structure mismatch"):
+        capture(tags2, w_missing, signal=1.0, pathway=A_EDGES)
+    assert tags2.age_of_capture(A_EDGES[0]) == 1.0  # not consumed
+
+
+def test_correction_d_explicit_repeated_capture_mode():
+    """Correction (d): SINGLE is the default contract; repeated capture of
+    the same tag requires the explicitly named CaptureMode.REPEATED."""
+    w = make_matrix()
+    tags = EligibilityTags(CFG)
+    tags.tag(A_EDGES, w)
+    # default = SINGLE: first capture applies and consumes
+    w1, rep1 = capture(tags, w, signal=1.0, pathway=A_EDGES)
+    assert rep1["mode"] == "single" and rep1["captured_n"] == 2
+    assert tags.tags() == {}
+    # REPEATED must be requested explicitly and keeps tags across captures
+    tags_r = EligibilityTags(CFG)
+    tags_r.tag(A_EDGES, w)
+    wr1, rr1 = capture(tags_r, w, signal=1.0, pathway=A_EDGES,
+                       mode=CaptureMode.REPEATED)
+    assert rr1["mode"] == "repeated" and tags_r.tags() == {e: 1.0 for e in A_EDGES}
+    wr2, rr2 = capture(tags_r, wr1, signal=1.0, pathway=A_EDGES,
+                       mode=CaptureMode.REPEATED)
+    assert rr2["captured_n"] == 2  # captured again under the explicit mode
+    for i, j in A_EDGES:
+        assert math.isclose(float(wr2[i, j]) - float(wr1[i, j]),
+                            CFG.eta_c * 1.0, rel_tol=1e-12)
+    # a bare string is not a mode
+    with pytest.raises(TypeError):
+        capture(tags_r, w, signal=1.0, pathway=A_EDGES, mode="repeated")
+
+
+def test_correction_e_structure_identity_binding():
+    """Correction (e): the tag store binds a structural identity and
+    rejects mismatched matrices; rebinding is explicit and clears tags;
+    a value-changed matrix with the SAME structure is accepted
+    (value-blind, matching HebbianRule's structural-edge semantics)."""
+    w = make_matrix()
+    tags = EligibilityTags(CFG)
+    tags.tag(A_EDGES, w)
+    s_w = tags.checkpoint()
+    assert json.loads(s_w)["structure"] == structure_hash(w)
+    # same structure, different values: accepted, capture works
+    coo = w.tocoo(copy=True)
+    data = coo.data.copy()
+    data[0] = 99.0
+    w_vals = sparse.coo_matrix((data, (coo.row, coo.col)), shape=coo.shape).tocsr()
+    assert structure_hash(w_vals) == structure_hash(w)
+    w2, rep = capture(tags, w_vals, signal=1.0, pathway=A_EDGES)
+    assert rep["captured_n"] == 2
+    # different structure (drops (2,5), adds (1,4)): rejected everywhere
+    rows = [0, 1, 2, 3, 4, 5, 0, 1]
+    cols = [3, 3, 4, 4, 5, 3, 4, 4]
+    vals = [4.0, 5.0, 6.0, 0.0, 7.0, 2.0, 1.5, 3.0]
+    w_other = sparse.csr_matrix((vals, (rows, cols)), shape=(6, 6))
+    assert structure_hash(w_other) != structure_hash(w)
+    tags3 = EligibilityTags(CFG)
+    tags3.tag(A_EDGES, w)
+    with pytest.raises(RuntimeError, match="structure mismatch"):
+        tags3.tag([(1, 4)], w_other)          # (1,4) exists ONLY in w_other
+    with pytest.raises(RuntimeError, match="structure mismatch"):
+        capture(tags3, w_other, signal=1.0, pathway=A_EDGES)
+    with pytest.raises(RuntimeError, match="structure mismatch"):
+        erase_pathway(w_other, tags3, A_EDGES, decay_fraction=1.0)
+    # explicit rebind clears tags and adopts the new structure
+    s = tags3.bind_structure(w_other, force=True)
+    assert s == structure_hash(w_other) and tags3.tags() == {}
+    # checkpoint roundtrip preserves the binding
+    t4 = EligibilityTags.from_checkpoint(tags.checkpoint(), CFG)
+    with pytest.raises(RuntimeError):
+        t4.tag([(0, 1)], w_other)
