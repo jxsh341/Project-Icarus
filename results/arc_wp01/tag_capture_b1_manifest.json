@@ -1,17 +1,24 @@
 {
+ "adjudication_corrections_applied": [
+  "C1: erasure branch DESIGNATED BEFORE EXECUTION - Stages E1/E2 operate on the delay-arm-0 (zero-delay) branch's post-capture state; arms 10/20/40 remain independent analytic siblings, never erased",
+  "C2: E2 explicit binding acceptance criteria (f_meas25_E2 >= 0.973, aloneB25(E2) = 0 Hz, A1 bit-identical to post-E1 + aloneA25(E2) = 0 Hz, guard silent; E2 failure = terminal scientific NEGATIVE, symmetric with E1; no-invention rule)",
+  "C3: COMPLETE run-007 identity - full untruncated pristine sha256 (weight_matrix_hash recipe) + raw .npz file sha256, exact equality of BOTH at preflight; the truncated prefix 384406e9... demoted to legacy reference"
+ ],
  "binding_rule": "the combined binding digest is the SOLE current B1 identity; BOTH representations hashed and bound; the JSON is the controlling representation; if the two disagree the protocol is INVALID and must be re-frozen - no execution under either representation",
- "combined_binding_digest": "2390430a79dc14a0149f897b3a2b4d1a2d06ce0ac09ce2b2a4dc917fa5caf1b2",
+ "combined_binding_digest": "d0cdc456c0c3864eef2690310ad6a54459a735979b7afc7fd99c571f5875f0e9",
  "design_sources": [
   "docs/arc_wp01/TAG_AND_CAPTURE_DESIGN.md (formulation B1)",
   "signed-off implementation commit 32936053590341a41082104e8cb9abc4ef6bf9d7"
  ],
  "frozen": "2026-12-18",
  "implementation_binding_location": "results/arc_wp01/tag_capture_b1_protocol.json key 'implementation_binding'",
- "json_sha256": "88cd84ad4f1f52963bdec972498dd6320776c6261c606cb124acb704c2b61684",
- "markdown_sha256": "fee12546fbb1d1c7548f6127b69eda515007636bb4f24aac6ca34b2d33556e37",
+ "json_sha256": "14e98a65b9c29057de73ac18586ea20322bf5b7c24a751716db686aa61b3ed47",
+ "markdown_sha256": "5dd38f5d2e441544043c1b232914b189b8340b3c051c7b2c784a0533445be349",
  "package": "ICARUS-ARC 2.0 / B1 tag-and-capture preregistration",
  "protocol_doc": "docs/arc_wp01/TAG_CAPTURE_B1_PREREG.md",
  "rep_seeds_location": "results/arc_wp01/tag_capture_b1_protocol.json key 'rep_seeds_frozen'",
- "status": "FROZEN B1 - NOT EXECUTED; execution requires a FRESH authorization naming the combined binding digest (the implementation sign-off authorizes nothing)",
- "supersedes": []
+ "status": "FROZEN B1 SUCCESSOR - NOT EXECUTED; execution requires a FRESH authorization naming THIS combined binding digest (the implementation sign-off authorizes nothing)",
+ "supersedes": [
+  "2390430a79dc14a0149f897b3a2b4d1a2d06ce0ac09ce2b2a4dc917fa5caf1b2 (B1 prereg v1; CONDITIONALLY ACCEPTED - three adjudication corrections applied in this successor)"
+ ]
 }

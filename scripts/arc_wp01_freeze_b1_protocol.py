@@ -32,6 +32,24 @@ module = root / "fly/tag_capture.py"
 module_sha = hashlib.sha256(module.read_bytes()).hexdigest()
 print("tag_capture.py sha256 (signed-off state):", module_sha)
 
+# COMPLETE run-007 identity (adjudication correction 3): full untruncated
+# sha256 over the weight_matrix_hash byte recipe + raw .npz file sha256.
+# Computed HERE and printed - never pre-typed.
+import numpy as np
+from scipy import sparse
+run007_dir = Path("C:/Users/user/fly-cognition/data/processed/neuprint_snapshots/run-007")
+run007_file = run007_dir / "connectivity_matrix_signed.npz"
+m = sparse.load_npz(run007_file).tocsr()
+h = hashlib.sha256()
+h.update(np.ascontiguousarray(m.indptr).tobytes())
+h.update(np.ascontiguousarray(m.indices).tobytes())
+h.update(np.ascontiguousarray(m.data).tobytes())
+run007_pristine_full = h.hexdigest()
+run007_file_sha = hashlib.sha256(run007_file.read_bytes()).hexdigest()
+assert run007_pristine_full[:16] == "384406e9278ae0c0", run007_pristine_full
+print("run007_pristine_sha256 (FULL):", run007_pristine_full)
+print("run007_matrix_file_sha256:", run007_file_sha)
+
 protocol = {
   "package": "ICARUS-ARC 2.0 / B1 synaptic tagging and capture - consolidation without re-presentation (FROZEN)",
   "status": "FROZEN PREREGISTRATION B1 - NOT EXECUTED (PROTOCOL DEVELOPMENT ONLY)",
@@ -39,7 +57,12 @@ protocol = {
   "lineage": "builds on the SIGNED-OFF isolated B1 implementation (commit 32936053590341a41082104e8cb9abc4ef6bf9d7, five implementation corrections, 15/15 tests); R3 (combined digest 75e528b0...3ad6b4) is CLOSED and CERTIFIED and is prior evidence only",
   "sign_off_scope_binding": "the implementation sign-off covers the software implementation ONLY, not biological validity or efficacy; this experiment is the evidence that would address those; execution requires a FRESH authorization naming the combined binding digest",
   "research_question": "can the B1 mechanism - per-synapse eligibility trace set by detected coincidence, captured later by a pathway-scoped consolidation signal C(t) - consolidate A2 (GNG491) to the >=41.5 Hz readout bar WITHOUT re-presenting the pairing episode, while satisfying specificity/isolation and preserving certified selective erasure of both associations",
-  "substrate_binding": {"run007_pristine_sha_prefix": "384406e9278ae0c0", "orientation": "pre=row (verified); endpoints are node_ids INDICES; bodyId sets mapped through idx_of",
+  "substrate_binding": {"run007_pristine_sha256_FULL": run007_pristine_full,
+                         "run007_pristine_sha256_recipe": "FULL untruncated sha256 over the weight_matrix_hash byte recipe (indptr + indices + data of the loaded pristine matrix, np.ascontiguousarray)",
+                         "run007_matrix_file_sha256": run007_file_sha,
+                         "run007_pristine_sha_prefix_LEGACY_ONLY": "384406e9278ae0c0 (truncated historical reference - NOT an adequate execution identity)",
+                         "preflight_rule": "EXACT equality of BOTH full hashes required at execution preflight; mismatch = E1 suspend",
+                         "orientation": "pre=row (verified); endpoints are node_ids INDICES; bodyId sets mapped through idx_of",
                          "boundaries": "run-007 never modified; restricted I2 ACTIVE unchanged; no production activation; no FANC work"},
   "a1_identity": {"association": "GNG521", "loaded_from": "results/phase2/taskB_r1/ckpt_l1_gng521_feed_0",
                    "r1ck_directory_digest": "f93cfd24d6254fa8b3e2d19ab8227321a3642f4d41e17c05b08199d6ffa042dd",
@@ -56,7 +79,16 @@ protocol = {
                                "content_hash_note": "TagConfig content hash recorded at execution start; full-capture dw = eta_c*c_max*tag = 80.0 per tagged edge, calibrated against R3 evidence (one 20-trial episode reaches 70-80 Hz)",
                                "declared_simplification": "tags are BINARY (1.0 on any detected coincidence), not graded by coincidence count - the design spec's formulation; capture strength uniform across tagged edges",
                                "decay_step_unit": "one trial-equivalent of tag age"},
-  "design": "THE INDEPENDENT UNIT IS THE REPETITION (8 reps: 4 calibration + 4 validation, each starting independently from frozen R1CK with its own seed sequence). Per repetition five phases: (1) TAG PHASE = the ONLY A2 presentation, 20 trials, plasticity application DISABLED (no Hebbian dw; coincidences recorded as tags; tag-set rule frozen: tag=1.0 on structural edges (idx_of[14094], j) whose postsynaptic j fired in >=1 tag trial); (2) pre-capture probe aloneB x2 (descriptive, NOT a gate); (3) FOUR independent capture branches from the identical post-tag state: delay arms d in {0,10,20,40} decay-steps, each = decay(d) -> capture(signal=c_max, pathway=tag set, CaptureMode.SINGLE) -> aloneB x2; fifth control branch = shuffled-C (C on a FRESH empty tag store), bit-identity check only; (4) Stage E1 erase A1 (certified pattern, tag-clearing-first); (5) Stage E2 erase A2's captured footprint",
+  "design": "THE INDEPENDENT UNIT IS THE REPETITION (8 reps: 4 calibration + 4 validation, each starting independently from frozen R1CK with its own seed sequence). Per repetition five phases: (1) TAG PHASE = the ONLY A2 presentation, 20 trials, plasticity application DISABLED (no Hebbian dw; coincidences recorded as tags; tag-set rule frozen: tag=1.0 on structural edges (idx_of[14094], j) whose postsynaptic j fired in >=1 tag trial); (2) pre-capture probe aloneB x2 (descriptive, NOT a gate); (3) FOUR independent capture branches from the identical post-tag state: delay arms d in {0,10,20,40} decay-steps, each = decay(d) -> capture(signal=c_max, pathway=tag set, CaptureMode.SINGLE) -> aloneB x2; fifth control branch = shuffled-C (C on a FRESH empty tag store), bit-identity check only; (4) Stage E1 erase A1 (certified pattern, tag-clearing-first) ON THE DESIGNATED ARM-0 BRANCH STATE; (5) Stage E2 erase A2's captured footprint (arm-0 branch's captured edge set) with explicit binding criteria",
+  "erasure_designation_frozen": {"designated_branch": "delay-arm-0 (zero-delay) capture branch - DESIGNATED BEFORE EXECUTION per adjudication correction 1; erasure compatibility is tested on the strongest intended captured representation; arms 10/20/40 remain independent analytic siblings: measured (D2/D3) then discarded - never erased, never carried into any erasure stage",
+                                   "E1_state": "the arm-0 branch's post-capture state",
+                                   "E2_footprint": "EXACTLY the arm-0 branch's captured edge set (the tag set, recorded and frozen at capture time per repetition)"},
+  "E2_acceptance_criteria_BINDING": {"f_meas25_E2": ">= 0.973 (fraction of A2's captured edges floored after the 25-cycle decay)",
+                                      "aloneB25_E2": "all exactly 0 Hz (A2's cue-alone response zeroed)",
+                                      "a1_preservation": "A1's 25 edges bit-identical to their post-E1 values AND aloneA25(E2) all exactly 0 Hz",
+                                      "guard": "silent",
+                                      "failure_disposition": "E2 FAILURE = terminal scientific NEGATIVE result, SYMMETRIC with E1 (preserved, not an incident)",
+                                      "no_invention_rule": "the harness may not invent or adjust these criteria"},
   "structural_gate_frozen": {"conditions": ["(1) every tagged edge A2-cue-incident: i == idx_of[14094]",
                                               "(2) every tagged edge's j in the A2 cue's one-hop postsynaptic target set (47 cells)",
                                               "(3) tag set disjoint from A1's 25-edge footprint"],
@@ -66,7 +98,7 @@ protocol = {
     "D1_capture": "post-capture aloneB (delay arm 0, worst-case of 2 seeds) >= 41.5 Hz - consolidation without re-presentation",
     "D2_specificity_isolation": "ALL of: (i) A1's 25 edges bit-identical to R1CK after every branch; (ii) all non-tagged structural edges bit-identical after every branch; (iii) shuffled-C control branch bit-identical to the post-tag state",
     "D3_temporal_validity": "BOTH of: (i) median post-capture aloneB non-increasing across arms {0,10,20,40}; (ii) arm 40 below 41.5 Hz (worst-case) - capture expired at 2*tau",
-    "D4_erasure_compatibility_BINDING": "Stage E1: f_meas25 >= 0.973 AND aloneA25 all exactly 0 Hz AND A2's captured edges bit-unchanged through A1's decay AND guard silent; FAILURE = terminal scientific NEGATIVE result (preserved), not an incident; Stage E2 reported: A2's captured edges floored, A1 remains zero",
+    "D4_erasure_compatibility_BINDING": "ON THE DESIGNATED ARM-0 BRANCH. Stage E1: f_meas25 >= 0.973 AND aloneA25 all exactly 0 Hz AND A2's captured edges bit-unchanged through A1's decay AND guard silent; FAILURE = terminal scientific NEGATIVE result (preserved), not an incident. Stage E2 (same binding status, explicit criteria key E2_acceptance_criteria_BINDING): f_meas25_E2 >= 0.973, aloneB25(E2) = 0 Hz, A1 bit-identical to post-E1 and aloneA25(E2) = 0 Hz; E2 FAILURE = terminal scientific NEGATIVE result, symmetric with E1",
     "per_axis_verdict": ">= 3/4 calibration repetitions pass; validation same definition, separate, replicates without upgrade/downgrade; never pooled; MIXED stays MIXED",
     "reachability_rule_BINDING": "harness emits the per-repetition D1xD2xD3xD4 joint table (16 cells) and runs a reachability pass; an arithmetically unreachable cell = broken pipeline = incident class E9, NOT a hypothesis outcome"},
   "seed_space_frozen": {"generation": "random.Random(20261224), range 26,000,000-30,000,000, pairwise distance > 200,000; disjoint from R3 (20-24M), WP01-C (5-9M), P1 (5.4M), P7B (2.4-2.6M), phase2 (80-85k)",
@@ -104,11 +136,15 @@ man = {
   "markdown_sha256": md_sha,
   "json_sha256": json_sha,
   "binding_rule": "the combined binding digest is the SOLE current B1 identity; BOTH representations hashed and bound; the JSON is the controlling representation; if the two disagree the protocol is INVALID and must be re-frozen - no execution under either representation",
-  "status": "FROZEN B1 - NOT EXECUTED; execution requires a FRESH authorization naming the combined binding digest (the implementation sign-off authorizes nothing)",
+  "status": "FROZEN B1 SUCCESSOR - NOT EXECUTED; execution requires a FRESH authorization naming THIS combined binding digest (the implementation sign-off authorizes nothing)",
   "protocol_doc": "docs/arc_wp01/TAG_CAPTURE_B1_PREREG.md",
   "implementation_binding_location": "results/arc_wp01/tag_capture_b1_protocol.json key 'implementation_binding'",
   "rep_seeds_location": "results/arc_wp01/tag_capture_b1_protocol.json key 'rep_seeds_frozen'",
-  "supersedes": [],
+  "supersedes": ["2390430a79dc14a0149f897b3a2b4d1a2d06ce0ac09ce2b2a4dc917fa5caf1b2 (B1 prereg v1; CONDITIONALLY ACCEPTED - three adjudication corrections applied in this successor)"],
+  "adjudication_corrections_applied": [
+    "C1: erasure branch DESIGNATED BEFORE EXECUTION - Stages E1/E2 operate on the delay-arm-0 (zero-delay) branch's post-capture state; arms 10/20/40 remain independent analytic siblings, never erased",
+    "C2: E2 explicit binding acceptance criteria (f_meas25_E2 >= 0.973, aloneB25(E2) = 0 Hz, A1 bit-identical to post-E1 + aloneA25(E2) = 0 Hz, guard silent; E2 failure = terminal scientific NEGATIVE, symmetric with E1; no-invention rule)",
+    "C3: COMPLETE run-007 identity - full untruncated pristine sha256 (weight_matrix_hash recipe) + raw .npz file sha256, exact equality of BOTH at preflight; the truncated prefix 384406e9... demoted to legacy reference"],
   "frozen": "2026-12-18",
   "design_sources": ["docs/arc_wp01/TAG_AND_CAPTURE_DESIGN.md (formulation B1)", "signed-off implementation commit 32936053590341a41082104e8cb9abc4ef6bf9d7"]}
 (out / "tag_capture_b1_manifest.json").write_text(json.dumps(man, indent=1, sort_keys=True), encoding="utf-8")
