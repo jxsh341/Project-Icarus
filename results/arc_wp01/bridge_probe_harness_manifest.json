@@ -4,13 +4,20 @@
  "protocol_combined_digest": "940c04fa82991dea941b3498620a2c5367e0f06dbaf05fb08fb74e0804ae9424",
  "implementation_binding": {
   "files": {
-   "scripts/arc_wp01_bridge_exec.py": "754a23ff6cf7f59e28629e19a9c3d03de70e569d6af8e036f88f53059a57ea16",
-   "scripts/arc_wp01_b1_exec.py (imported primitives: ExecutionLock, canonical_grant_body, r1ck_digest, edge_sha, edges_of, Suspend)": "c882558663f59e3b3cccd91f0b25e7c81e9e43a8d2b8e7626e8bad0aa027f312"
+   "scripts/arc_wp01_bridge_exec.py": "af82df041f41a5c2f2890c7d3444e35ec6f74555221ac5c4828d9e74177a47ce",
+   "scripts/arc_wp01_b1_exec.py (imported primitives: ExecutionLock, canonical_grant_body, r1ck_digest, edge_sha, edges_of, Suspend)": "c882558663f59e3b3cccd91f0b25e7c81e9e43a8d2b8e7626e8bad0aa027f312",
+   "tests/test_bridge_probe.py (pure regression tests - no engine, no substrate, no simulate_lif)": "368d636222d5096a9feb850a95bd33b5bb1547939f31ccc7ef343c614eb4b53a"
   },
   "note": "any changed sha = E1-style suspend; the certified engine (fly/) is UNMODIFIED and enforced via preflight substrate hashes; B1 harness primitives imported unmodified"
  },
  "episode4_shared_probe_point": "EXPLICIT IMPLEMENTATION DECISION (the reviewer's construction question): when a repetition stops at episode 4, the episode-4 probe pair IS the repetition's final probe point - ONE shared probe point, never two separately scheduled pairs; the final-episode pair is executed ONLY when the repetition continues to episode 8; stopped-at-4 reps use 6 probes, continuing reps 12; frozen worst case 12/rep, 96 total, unchanged and under the hard 160 ceiling",
  "grant_gate": "refuses rc=4 without a verified grant; same cryptographic mechanism as B1 (canonical body BINARY-written, ssh-keygen -Y verify against the pinned approver key, body-hash + protocol-binding + frozen-scope + status checks)",
  "tests_note": "test suite not included in this delivery and not run - per the authorization boundary (no simulations); test/dry-run validation is a separate gate as in the B1 flow",
- "no_simulations_run": true
+ "no_simulations_run": true,
+ "review_corrections": {
+  "blocker_1_runtime_variable": "FIXED - main() passes the defined spec_template (the undefined _spec_template removed); regression test asserts the source contains no _spec_template",
+  "blocker_2_c2_clamp": "FIXED - the frozen C2 intervention is now IMPLEMENTED: apply_c2_clamp() restores 919942->12364 to EXACTLY 7.0 after every C2 trial, records the pre-clamp value, and verifies the restoration (clamp failure = Suspend); C1 keeps a SEPARATE unchanged-weight check (changed bridge = violation, never silently clamped); regression tests cover restore, idempotence, and the C1/clamp separation",
+  "blocker_3_p3_shuffled_control": "NOT SILENTLY WAIVED - returned for explicit protocol review: the frozen trial ceiling (3,840) is EXACTLY consumed by the three arms (160 x 3 x 8), so implementing the shuffled control requires additional trials = a PROTOCOL AMENDMENT (new combined digest, re-freeze, fresh authorization chain). The harness now REFUSES to run (raise Suspend before the repetition loop) with the amendment spelled out (proposed: trial ceiling 3,840 -> 4,000; control = one 20-trial shuffled-cue episode per repetition, plasticity ENABLED, on a throwaway copy; bridge edge + A1 footprint required bit-identical to base; full engine diff reported). The old waiver string is gone; a regression test asserts the refusal stance and the budget arithmetic",
+  "regression_tests": "tests/test_bridge_probe.py - 11 PURE tests (tiny in-memory matrices and plain arithmetic; NO simulate_lif, NO substrate, NO engine runs - the no-simulations boundary respected), all passing: 11 passed in 0.32s"
+ }
 }

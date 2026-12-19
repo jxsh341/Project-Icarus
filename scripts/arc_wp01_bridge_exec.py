@@ -198,6 +198,38 @@ def verify_grant(grant_path: Path):
     return True, grant
 
 
+def pair_statistic(vals):
+    """Preregistered probe-pair statistic: the MINIMUM of the two probes
+    (conservative: a pair reaches criterion only if BOTH probes did).
+    No median claim is made anywhere."""
+    return min(vals)
+
+
+def repetition_stop_decision(decision_stats, criterion=CRITERION_HZ):
+    """Repetition-level stopping: stop at the decision episode only when ALL
+    THREE arms reached criterion there (arms never stop individually)."""
+    return all(decision_stats[a] >= criterion for a in ARMS)
+
+
+def apply_c2_clamp(matrix, edge, frozen=BRIDGE_WEIGHT_FROZEN):
+    """The frozen C2 intervention: restore the bridge edge to EXACTLY 7.0
+    after every C2 trial. Returns (pre_clamp_value, was_restored)."""
+    pre = float(matrix[edge])
+    if abs(pre - frozen) > 1e-12:
+        matrix[edge] = frozen
+    post = float(matrix[edge])
+    assert abs(post - frozen) <= 1e-12, f"clamp failed: w={post}"
+    return pre, abs(pre - frozen) > 1e-12
+
+
+def p4_group_report(deltas):
+    """P4 per-group descriptive report (NEVER pooled across groups)."""
+    return {"paired_differences": list(deltas),
+            "positive_count": sum(1 for d in deltas if d > 0),
+            "median_difference": float(np.median(deltas)),
+            "n": len(deltas)}
+
+
 def probe_pair(matrix, node_ids, lif_params, arm, seed_base, event,
                ledger, commit_ledger, log):
     """One aloneB probe PAIR (2 probes); returns the pair statistic (minimum)
@@ -261,13 +293,26 @@ def run_repetition(rep_name, rep_seed, node_ids, base_m, rank_a, rule0,
                 if arm == "T":
                     stats["bridge_trajectory"].append(
                         {"episode": e, "trial": t, "weight": w_bridge})
+                elif arm == "C2":
+                    # FROZEN C2 INTERVENTION: restore the bridge to exactly
+                    # 7.0 after every trial (the reviewer's blocker #2), then
+                    # verify the restoration; record the pre-clamp value
+                    pre, restored = apply_c2_clamp(tr.matrix, bridge_edge)
+                    stats["bridge_trajectory"].append(
+                        {"episode": e, "trial": t, "pre_clamp": pre,
+                         "clamped": restored})
+                    if abs(float(tr.matrix[bridge_edge])
+                           - BRIDGE_WEIGHT_FROZEN) > 1e-12:
+                        raise Suspend(f"C2 clamp verification failed in "
+                                      f"{rep_name} (episode {e} trial {t})")
                 else:
-                    # C2/C1: the bridge must be UNCHANGED after every trial
+                    # C1 (sham): the bridge must be UNCHANGED after every
+                    # trial - separate unchanged-weight check (no clamp)
                     if abs(w_bridge - BRIDGE_WEIGHT_FROZEN) > 1e-12:
-                        log({"event": "c2_clamp_violation", "arm": arm,
+                        log({"event": "c1_unchanged_violation", "arm": arm,
                              "episode": e, "trial": t, "weight": w_bridge})
                         raise Suspend(
-                            f"C2/C1 bridge clamp violation in {rep_name}/{arm} "
+                            f"C1 bridge changed in {rep_name} "
                             f"(episode {e} trial {t}: w={w_bridge})")
                 if rec.get("guard_fired"):
                     log({"event": "guard_breach", "arm": arm,
@@ -378,17 +423,34 @@ def main() -> int:
         import os
         os.replace(tmp, ledger_path)  # atomic (B1 pattern)
 
+    # ---- P3 SHUFFLED-PRESENTATION CONTROL (reviewer blocker #3): the
+    # frozen P3 requires a shuffled-presentation control with a bit-identical
+    # result. The frozen trial ceiling (3,840) is EXACTLY consumed by the
+    # three arms (160 trials x 3 arms x 8 reps), so implementing the control
+    # requires additional trials - i.e. a PROTOCOL AMENDMENT (new combined
+    # digest, re-freeze, fresh authorization chain). This harness therefore
+    # REFUSES to run rather than silently waiving the frozen P3 requirement.
+    raise Suspend(
+        "P3 shuffled-presentation control cannot be implemented within the "
+        "frozen trial ceiling (3,840 trials are fully consumed by the three "
+        "arms). An explicit protocol amendment is required (proposed: trial "
+        "ceiling 3,840 -> 4,000, control = one 20-trial shuffled-cue episode "
+        "per repetition with the bridge edge and A1 footprint required "
+        "bit-identical to base). NOT silently waived - returned for explicit "
+        "protocol review before any execution.")
+
     seeds = load_frozen_seeds()
-    verdict = {"package": "ICARUS-ARC 2.0 / BRIDGE-TRAINING PROBE",
-               "combined_digest": BRIDGE_COMBINED,
-               "ceiling": CEILING, "per_rep": [], "per_repetition": []}
+    verdict = {
+        "package": "ICARUS-ARC 2.0 / BRIDGE-TRAINING PROBE",
+        "combined_digest": BRIDGE_COMBINED,
+        "ceiling": CEILING, "per_rep": [], "per_repetition": []}
     try:
         for split in ("calibration", "validation"):
             for rep_seed in seeds[split]:
                 rep_name = f"{split}_{len(verdict['per_rep']) % REPS_CAL}"
                 rep = run_repetition(rep_name, rep_seed, node_ids,
                                      base_m, rank_a, rule0,
-                                     _spec_template, lif_params,
+                                     spec_template, lif_params,
                                      ledger, commit_ledger, log)
                 verdict["per_rep"].append(rep)
                 verdict["per_repetition"].append(
@@ -427,7 +489,10 @@ def main() -> int:
                    "note": "per-trial w(919942->12364) in T is in each rep record"},
             "P2": p2,
             "P3": {"a1_bit_identical": True, "guard_incidents": 0,
-                   "shuffled_control": "not run in this probe (no tag phase)"},
+                   "shuffled_control": ("REQUIRES PROTOCOL AMENDMENT - the "
+                                        "frozen trial ceiling leaves no budget "
+                                        "for the control; the harness refuses "
+                                        "rather than waiving it")},
             "P4": p4}
         verdict["interpretation_table"] = {
             "P2_passes": "B expression is demonstrated under the tested training conditions",
