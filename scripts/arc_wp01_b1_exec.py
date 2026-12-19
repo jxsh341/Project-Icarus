@@ -116,9 +116,15 @@ class Suspend(Exception):
 # protocol binding -> frozen-scope match -> status check (necessary, NOT
 # sufficient) -> ssh-keygen -Y verify against the pinned key.
 # ---------------------------------------------------------------------------
+# APPROVER KEY - PINNED AT AUTHORIZATION FINALIZATION (user authorization
+# given in the execution-readiness closure; commit c4097fc is the approved
+# harness). The DEDICATED private key lives OUTSIDE the repository at
+# ~/.ssh/icarus_b1_approver_ed25519 (host path, under the approver's
+# control; never committed). Signing procedure: scripts/arc_wp01_issue_b1_grant.py
+# writes the canonical body in BINARY and signs with ssh-keygen -Y.
 PINNED_SIGNER = {
-    "identity": None,    # pinned at authorization time (approver's SSH identity)
-    "public_key": None,  # e.g. "ssh-ed25519 AAAA... comment"
+    "identity": "icarus-b1-approver",
+    "public_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFwXQq7DLJUZZACv4SPgthk+t0NWq16GQZNNmaavUgC0 icarus-b1-approver",
     "namespace": "icarus-b1-execution",
 }
 GRANT_SCOPE_FROZEN = {"trials": 160, "probes": 464, "erasure_stages": 16}

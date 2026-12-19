@@ -1,0 +1,20 @@
+{
+ "status": "VERIFIED - EXECUTION AUTHORIZED",
+ "approver": "icarus-b1-approver",
+ "bound_protocol": {
+  "combined_binding_digest": "295360f481acb2af7c77cf6ee7ca4cc07b0b7a9ca83afcc9201e9aa5c4d81197",
+  "markdown_sha256": "709554b4647d6036b11986cdcba31add6604731c5d0514b20e459cebb06696af",
+  "json_sha256": "82f6f4596519ad145748498790692a5a2c09702b8bb7f0ea47ba329eb229d9a3",
+  "manifest": "results/arc_wp01/tag_capture_b1_manifest.json"
+ },
+ "authorized_scope": {
+  "trials": 160,
+  "probes": 464,
+  "erasure_stages": 16
+ },
+ "decision_verbatim": "Harness-readiness review CLOSED - APPROVED at commit c4097fc71edd9ff427a0f453093706d4e52ce237. Windows guard-timeout cleanup: PASS; stale-lock reclamation race protection: PASS; ownership-verified lock release: PASS; ten-round concurrent race test and winner-PID assertions: PASS; protocol identity unchanged (combined digest 295360f481acb2af7c77cf6ee7ca4cc07b0b7a9ca83afcc9201e9aa5c4d81197); signed-off fly/tag_capture.py unchanged. Harness readiness: APPROVED. User authorization: GIVEN. The next action is to bind the approver key, generate and sign the exact-scope grant against the frozen digest, and verify it through the harness - authorization finalization, not another protocol review.",
+ "approved_harness_commit": "c4097fc71edd9ff427a0f453093706d4e52ce237",
+ "created": "2026-12-19T05:35:59.236255+00:00",
+ "grant_body_sha256": "99a11c399dfa90598c9a03fc4c2196919e9be4b3eb8b54cbaba9e50ce4d0a207",
+ "grant_signature": "LS0tLS1CRUdJTiBTU0ggU0lHTkFUVVJFLS0tLS0KVTFOSVUwbEhBQUFBQVFBQUFETUFBQUFMYzNOb0xXVmtNalUxTVRrQUFBQWdYQmRDcnNNc2xSbGtBSy9oSStDMkdUNjNRMQphclhvWkJrMDJacHE5U0FMUUFBQUFUYVdOaGNuVnpMV0l4TFdWNFpXTjFkR2x2YmdBQUFBQUFBQUFHYzJoaE5URXlBQUFBClV3QUFBQXR6YzJndFpXUXlOVFV4T1FBQUFFREloMWVTZjhzSE5POXZPb1lBK0ZkU0hhKzZPMTRRcFBqc29JdHk5Q0ZqNVMKR2VITkkvNFVxWFF4M1lrRzJIQStwUXpURVFqdG0wcnFyNkgzM3BiMkVQCi0tLS0tRU5EIFNTSCBTSUdOQVRVUkUtLS0tLQo="
+}
