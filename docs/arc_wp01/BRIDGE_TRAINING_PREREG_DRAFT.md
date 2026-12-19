@@ -38,7 +38,20 @@ runs three matched arms with identical B-presentation schedules and seeds:
 | **C1 (sham)** | engine DISABLED | unchanged | does training matter at all? |
 
 - B presentation: episodes of 20 trials (engine-standard), up to 8 episodes per arm
-  (160 trials/arm), stopping early if the arm's aloneB probe reaches the frozen criterion.
+  (160 trials/arm).
+- **Matched-exposure stopping rule (single rule, no arm-level stopping):** all three arms
+  of a repetition ALWAYS run the identical episode schedule — no arm ever stops while
+  another continues. The only stopping is REPETITION-LEVEL at the episode-4 decision
+  point: if all three arms have reached criterion there (see probe statistic below), the
+  whole repetition stops after episode 4; otherwise it runs to episode 8. Exposure
+  histories never diverge within a repetition.
+- **Probe schedule and statistic (reconciled with the probe ceiling):** probe pairs
+  (aloneB ×2) occur ONLY at the episode-4 decision point and at the final episode —
+  2 probes × 3 arms × 2 points = 12 probes per repetition, **96 total** (worst case,
+  all 8 reps running to episode 8), inside the hard 160-probe ceiling. **Probe-pair
+  statistic = the MINIMUM of the two probes** (conservative; n = 2 so median = min);
+  "criterion reached at a decision point" iff the pair minimum ≥ 41.5 Hz. Both
+  individual probe values are reported wherever the statistic is used.
 - The ONLY difference between T and C2 is the bridge's freedom to change; therefore a
   T-vs-C2 response difference is attributable to the bridge. The ONLY difference between
   T and C1 is plasticity itself.
@@ -52,9 +65,10 @@ runs three matched arms with identical B-presentation schedules and seeds:
 
 1. **Bridge weight change:** w(919942→12364) recorded after every trial in T (and verified
    = 7.0 after every trial in C2 and C1).
-2. **Readout response:** aloneB ×2 probes after each episode (T, C2, C1), scored as
-   MN9_L firing rate exactly as in B1 (same probe machinery, same cue definition,
-   CUE_B = 14094 alone, no sugar).
+2. **Readout response:** aloneB ×2 probe pairs at the episode-4 decision point and the
+   final episode only (T, C2, C1), scored as MN9_L firing rate exactly as in B1 (same
+   probe machinery, same cue definition, CUE_B = 14094 alone, no sugar). Pair statistic
+   = minimum of the two probes (both values always reported).
 3. **Invariance checks (all arms, all reps):**
    - A1 footprint (25 rank_a edges) bit-identical to R1CK at start and end;
    - the set of edges modified by training is reported in full (engine diff vs base);
@@ -71,13 +85,25 @@ runs three matched arms with identical B-presentation schedules and seeds:
 
 - **P1 (training happened):** in T, w(919942→12364) increases above 7.0 during training
   (recorded per trial; the value trajectory is reported whether or not P2 passes).
-- **P2 (B expression):** T-arm aloneB reaches MN9_L ≥ **41.5 Hz** — the existing frozen
-  readout criterion, unmodified — in ≥ 3/4 calibration reps and replicated in validation
-  (≥ 3/4) without upgrade/downgrade.
+- **P2 (B expression):** T-arm probe-pair statistic (minimum of the pair) reaches
+  MN9_L ≥ **41.5 Hz** — the existing frozen readout criterion, unmodified — at the
+  FINAL probe point in ≥ 3/4 calibration reps and replicated in validation (≥ 3/4)
+  without upgrade/downgrade.
 - **P3 (invariance):** A1 footprint bit-identical in all arms/reps; zero guard incidents;
   shuffled control bit-identical.
-- **P4 (causal attribution):** T response exceeds C2 response (bridge necessary) or does
-  not (bridge not necessary under this training) — reported, not gated.
+- **P4 (causal attribution — DESCRIPTIVE ONLY, operational definition, not a success
+  criterion and not adjustable):**
+  - *Response statistic compared:* the FINAL probe-point pair minimum, per arm per
+    repetition (the same statistic P2 uses).
+  - *Pairing:* per-repetition paired difference **Δ_r = stat_T,r − stat_C2,r** over the
+    8 repetitions; calibration (4) and validation (4) reported SEPARATELY, never pooled.
+  - *What counts as a bridge-attributable difference:* Δ_r > 0 in at least 7/8
+    repetitions AND median Δ_r > 0 (reported with all individual values). A smaller or
+    inconsistent difference is reported AS a small inconsistent difference — it is never
+    interpreted as proof that the bridge is necessary.
+  - *Crossing pattern:* reported descriptively alongside (e.g. "T crosses 41.5 Hz while
+    C2 does not, k/8 repetitions") without converting it into a second threshold.
+  - C1 is reported descriptively in the same terms; no criterion attaches to it.
 - Interpretation table: P2 pass + P4 bridge-necessary → the indirect route supports
   functional expression when trained; P2 pass + bridge-not-necessary → expression does
   not require the bridge; P2 fail → evidence against the bridge under the TESTED training
@@ -87,10 +113,12 @@ runs three matched arms with identical B-presentation schedules and seeds:
 
 ## 6. Ceilings, isolation, incidents
 
-- Trials ≤ 160/arm/repetition × 3 arms × 8 reps = **3,840 trials**; probes ≤ 160 total;
-  erasure stages 0; single attempt per repetition beyond L0; dedicated output root
-  `results/arc_wp01/bridge_probe/`; cumulative ledger with the same atomic, lock-protected
-  accounting as B1; execution lock and grant gate reused unmodified.
+- Trials ≤ 160/arm/repetition × 3 arms × 8 reps = **3,840 trials**; probes: schedule is
+  12 per repetition (2 decision points × 3 arms × 2 probes) = **96 worst-case total**,
+  against a hard ceiling of **160** that the ledger enforces — the schedule can never
+  exceed it; erasure stages 0; single attempt per repetition beyond L0; dedicated output
+  root `results/arc_wp01/bridge_probe/`; cumulative ledger with the same atomic,
+  lock-protected accounting as B1; execution lock and grant gate reused unmodified.
 - Review may adjust the episode cap and probe schedule; the 41.5 Hz criterion is NOT
   adjustable.
 
