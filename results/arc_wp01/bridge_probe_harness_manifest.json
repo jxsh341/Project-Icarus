@@ -1,0 +1,16 @@
+{
+ "package": "ICARUS-ARC 2.0 / BRIDGE-TRAINING PROBE - HARNESS IMPLEMENTATION IDENTITY",
+ "status": "FROZEN IMPLEMENTATION IDENTITY - SUBMITTED FOR HARNESS REVIEW; NO EXECUTION AUTHORIZED; execution requires a separate cryptographic grant bound to combined digest 940c04fa82991dea941b3498620a2c5367e0f06dbaf05fb08fb74e0804ae9424",
+ "protocol_combined_digest": "940c04fa82991dea941b3498620a2c5367e0f06dbaf05fb08fb74e0804ae9424",
+ "implementation_binding": {
+  "files": {
+   "scripts/arc_wp01_bridge_exec.py": "754a23ff6cf7f59e28629e19a9c3d03de70e569d6af8e036f88f53059a57ea16",
+   "scripts/arc_wp01_b1_exec.py (imported primitives: ExecutionLock, canonical_grant_body, r1ck_digest, edge_sha, edges_of, Suspend)": "c882558663f59e3b3cccd91f0b25e7c81e9e43a8d2b8e7626e8bad0aa027f312"
+  },
+  "note": "any changed sha = E1-style suspend; the certified engine (fly/) is UNMODIFIED and enforced via preflight substrate hashes; B1 harness primitives imported unmodified"
+ },
+ "episode4_shared_probe_point": "EXPLICIT IMPLEMENTATION DECISION (the reviewer's construction question): when a repetition stops at episode 4, the episode-4 probe pair IS the repetition's final probe point - ONE shared probe point, never two separately scheduled pairs; the final-episode pair is executed ONLY when the repetition continues to episode 8; stopped-at-4 reps use 6 probes, continuing reps 12; frozen worst case 12/rep, 96 total, unchanged and under the hard 160 ceiling",
+ "grant_gate": "refuses rc=4 without a verified grant; same cryptographic mechanism as B1 (canonical body BINARY-written, ssh-keygen -Y verify against the pinned approver key, body-hash + protocol-binding + frozen-scope + status checks)",
+ "tests_note": "test suite not included in this delivery and not run - per the authorization boundary (no simulations); test/dry-run validation is a separate gate as in the B1 flow",
+ "no_simulations_run": true
+}
