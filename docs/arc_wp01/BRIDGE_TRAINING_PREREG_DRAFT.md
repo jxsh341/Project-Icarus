@@ -111,12 +111,17 @@ runs three matched arms with identical B-presentation schedules and seeds:
   - *Crossing pattern:* reported descriptively alongside (e.g. "T crosses 41.5 Hz while
     C2 does not, k/8 repetitions") without converting it into a second threshold.
   - C1 is reported descriptively in the same terms; no criterion attaches to it.
-- Interpretation table: P2 pass + P4 bridge-necessary → the indirect route supports
-  functional expression when trained; P2 pass + bridge-not-necessary → expression does
-  not require the bridge; P2 fail → evidence against the bridge under the TESTED training
-  conditions only (does NOT prove cue-incident scope is the only limitation). All outcomes
-  terminal for this probe; no reruns beyond the per-rep L0 quarantine rule (incomplete rep
-  quarantined and re-run ONCE within ceilings, as in B1).
+- **Bounded interpretation table (descriptions, not necessity claims):**
+  - P2 passes → B expression is demonstrated under the tested training conditions.
+  - T responses consistently exceed C2 → the observed pattern is CONSISTENT WITH a
+    contribution from bridge strengthening; it does not establish that the bridge is
+    necessary.
+  - T and C2 both express → bridge strengthening was NOT necessary for expression
+    under these tested conditions.
+  - P2 fails → evidence against this bridge under the tested training conditions only.
+  Calibration and validation are kept separate in all reporting under this table. All
+  outcomes terminal for this probe; no reruns beyond the per-rep L0 quarantine rule
+  (incomplete rep quarantined and re-run ONCE within ceilings, as in B1).
 
 ## 6. Ceilings, isolation, incidents
 
