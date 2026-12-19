@@ -48,9 +48,10 @@ runs three matched arms with identical B-presentation schedules and seeds:
 - **Probe schedule and statistic (reconciled with the probe ceiling):** probe pairs
   (aloneB ×2) occur ONLY at the episode-4 decision point and at the final episode —
   2 probes × 3 arms × 2 points = 12 probes per repetition, **96 total** (worst case,
-  all 8 reps running to episode 8), inside the hard 160-probe ceiling. **Probe-pair
-  statistic = the MINIMUM of the two probes** (conservative; n = 2 so median = min);
-  "criterion reached at a decision point" iff the pair minimum ≥ 41.5 Hz. Both
+  all 8 reps running to episode 8), inside the hard 160-probe ceiling.  **Probe-pair
+  statistic = the MINIMUM of the two probes** (the preregistered statistic, chosen as
+  the conservative one: a pair only counts as reaching criterion if BOTH of its probes
+  did). "Criterion reached at a decision point" iff the pair minimum ≥ 41.5 Hz. Both
   individual probe values are reported wherever the statistic is used.
 - The ONLY difference between T and C2 is the bridge's freedom to change; therefore a
   T-vs-C2 response difference is attributable to the bridge. The ONLY difference between
@@ -95,12 +96,18 @@ runs three matched arms with identical B-presentation schedules and seeds:
   criterion and not adjustable):**
   - *Response statistic compared:* the FINAL probe-point pair minimum, per arm per
     repetition (the same statistic P2 uses).
-  - *Pairing:* per-repetition paired difference **Δ_r = stat_T,r − stat_C2,r** over the
-    8 repetitions; calibration (4) and validation (4) reported SEPARATELY, never pooled.
-  - *What counts as a bridge-attributable difference:* Δ_r > 0 in at least 7/8
-    repetitions AND median Δ_r > 0 (reported with all individual values). A smaller or
-    inconsistent difference is reported AS a small inconsistent difference — it is never
-    interpreted as proof that the bridge is necessary.
+  - *Pairing:* per-repetition paired difference **Δ_r = stat_T,r − stat_C2,r**;
+    calibration (4) and validation (4) are reported SEPARATELY and NEVER pooled —
+    no pooled threshold exists at any point.
+  - *Reported per group (all individual values, no aggregation beyond these):*
+    all four calibration paired differences; all four validation paired differences;
+    the positive-difference count in each group; the median difference in each group.
+  - *Direction consistency:* described qualitatively across the two groups (e.g.
+    "the effect direction is consistent in both groups" or "consistent in calibration
+    only"). This is a description, not a decision threshold.
+  - *No necessity claim from small differences:* a small or inconsistent difference is
+    reported AS a small inconsistent difference — it is never interpreted as proof that
+    the bridge is necessary, and P4 contains no pooled decision standard by design.
   - *Crossing pattern:* reported descriptively alongside (e.g. "T crosses 41.5 Hz while
     C2 does not, k/8 repetitions") without converting it into a second threshold.
   - C1 is reported descriptively in the same terms; no criterion attaches to it.
