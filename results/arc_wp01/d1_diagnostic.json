@@ -1,0 +1,155 @@
+{
+ "question": "why captured, structurally-qualified edges give 0 Hz at MN9_L",
+ "substrate": {
+  "n": 40290,
+  "base_state": "R1CK ckpt_l1_gng521_feed_0 (A1-trained)"
+ },
+ "reachability": {
+  "CUE_A->MN9_L": 2,
+  "CUE_B->MN9_L": 2,
+  "CUE_A out-degree": 11,
+  "CUE_B out-degree": 47,
+  "CUE_A reachable within 12 hops": 34250,
+  "CUE_B reachable within 12 hops": 34250
+ },
+ "captured_edges": {
+  "tagset_sizes_per_rep": [
+   38,
+   38,
+   36,
+   37,
+   38,
+   37,
+   37,
+   38
+  ],
+  "union_n": 38,
+  "all_cue_B_incident": true,
+  "postsyn_id_sample": [
+   10313,
+   10385,
+   10557,
+   11231,
+   11708,
+   11896,
+   12230,
+   12675,
+   12757,
+   12807,
+   12808,
+   12900
+  ]
+ },
+ "readout_in_degree": 10,
+ "captured_to_readout": {
+  "direct_hits (j == MN9_L)": 0,
+  "one_hop (j -> MN9_L directly)": 2,
+  "two_or_three_hops": 31,
+  "any_path_within_6_hops": 38,
+  "n_captured_postsyn": 38
+ },
+ "a1_footprint_to_readout": {
+  "n_edges": 25,
+  "postsyn_within_1_hop_of_MN9": 0,
+  "any_path_within_6_hops": 20,
+  "postsyn_ids": [
+   11231,
+   12364,
+   12757,
+   12807,
+   13510,
+   14249,
+   14803,
+   14953,
+   15649,
+   16037,
+   18474,
+   19073,
+   20178,
+   66802,
+   516493,
+   521928,
+   524078,
+   555235,
+   555850,
+   567143
+  ],
+  "direct_hits": 0
+ },
+ "capture_update": {
+  "edges_updated_algebraically": 38,
+  "dw_per_edge": 80.0,
+  "note": "V_CLIP composition; zeroed edges stay dead"
+ },
+ "effective_support_into_MN9": {
+  "cue_A (existing A1 pathway, functional 65-82 Hz)": 3218.7825000000007,
+  "cue_B pre-capture": 764.0,
+  "cue_B post-capture (algebraic +80 on captured edges)": 66924.0,
+  "readout paths from cue_A (top 3 by gain)": [
+   [
+    3479.0688,
+    [
+     15957,
+     567143,
+     12364,
+     10331
+    ]
+   ],
+   [
+    169.1214,
+    [
+     15957,
+     567143,
+     10703,
+     10331
+    ]
+   ],
+   [
+    144.9612,
+    [
+     15957,
+     567143,
+     11160,
+     10331
+    ]
+   ]
+  ],
+  "readout paths from cue_B post-capture (top 3 by gain)": [
+   [
+    54432.0,
+    [
+     14094,
+     919942,
+     12364,
+     10331
+    ]
+   ],
+   [
+    14904.0,
+    [
+     14094,
+     919942,
+     10673,
+     10331
+    ]
+   ],
+   [
+    1134.0,
+    [
+     14094,
+     567143,
+     10703,
+     10331
+    ]
+   ]
+  ]
+ },
+ "probe_anchors": {
+  "cue_A probes (working pathway)": [
+   82.0,
+   82.0
+  ],
+  "cue_B post-capture": 0.0,
+  "note": "existing recorded evidence only; no simulation run here"
+ }
+}
