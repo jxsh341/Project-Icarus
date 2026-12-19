@@ -1,0 +1,16 @@
+{
+ "rep": "calibration_r2",
+ "complete": true,
+ "axes": {
+  "D1": false,
+  "D2": true,
+  "D3": true,
+  "D4": true
+ },
+ "ledger": {
+  "trials": 60,
+  "probes": 174,
+  "erasure_stages": 6,
+  "attempts": 1
+ }
+}

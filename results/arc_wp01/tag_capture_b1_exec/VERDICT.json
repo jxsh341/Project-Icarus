@@ -1,0 +1,185 @@
+{
+ "package": "ICARUS-ARC 2.0 / B1 tag-and-capture",
+ "combined_digest": "295360f481acb2af7c77cf6ee7ca4cc07b0b7a9ca83afcc9201e9aa5c4d81197",
+ "cumulative_ledger": {
+  "trials": 160,
+  "probes": 464,
+  "erasure_stages": 16,
+  "attempts": 1
+ },
+ "ceiling": {
+  "trials": 160,
+  "probes": 464,
+  "erasure_stages": 16
+ },
+ "per_rep": {
+  "calibration": [
+   {
+    "rep": "calibration_r0",
+    "axes": {
+     "D1": false,
+     "D2": true,
+     "D3": true,
+     "D4": true
+    },
+    "tagset_n": 38,
+    "tagset_sha": "f86003df0350f8bb188f3a152e42d007e9abe9b58c9891d04dbd52e5757acc3d",
+    "stage_E1_pass": true,
+    "stage_E2_pass": true,
+    "incidents": []
+   },
+   {
+    "rep": "calibration_r1",
+    "axes": {
+     "D1": false,
+     "D2": true,
+     "D3": true,
+     "D4": true
+    },
+    "tagset_n": 38,
+    "tagset_sha": "f86003df0350f8bb188f3a152e42d007e9abe9b58c9891d04dbd52e5757acc3d",
+    "stage_E1_pass": true,
+    "stage_E2_pass": true,
+    "incidents": []
+   },
+   {
+    "rep": "calibration_r2",
+    "axes": {
+     "D1": false,
+     "D2": true,
+     "D3": true,
+     "D4": true
+    },
+    "tagset_n": 36,
+    "tagset_sha": "7a70e8c66b3044b1e4fd8eb02096811dea37b7c187bd3709b15e535c8e3d74d7",
+    "stage_E1_pass": true,
+    "stage_E2_pass": true,
+    "incidents": []
+   },
+   {
+    "rep": "calibration_r3",
+    "axes": {
+     "D1": false,
+     "D2": true,
+     "D3": true,
+     "D4": true
+    },
+    "tagset_n": 37,
+    "tagset_sha": "d27905a168750fc47ce37b78f184e633fa2c655e3bcfa0d94b8a296e32515878",
+    "stage_E1_pass": true,
+    "stage_E2_pass": true,
+    "incidents": []
+   }
+  ],
+  "validation": [
+   {
+    "rep": "validation_r0",
+    "axes": {
+     "D1": false,
+     "D2": true,
+     "D3": true,
+     "D4": true
+    },
+    "tagset_n": 38,
+    "tagset_sha": "f86003df0350f8bb188f3a152e42d007e9abe9b58c9891d04dbd52e5757acc3d",
+    "stage_E1_pass": true,
+    "stage_E2_pass": true,
+    "incidents": []
+   },
+   {
+    "rep": "validation_r1",
+    "axes": {
+     "D1": false,
+     "D2": true,
+     "D3": true,
+     "D4": true
+    },
+    "tagset_n": 37,
+    "tagset_sha": "d27905a168750fc47ce37b78f184e633fa2c655e3bcfa0d94b8a296e32515878",
+    "stage_E1_pass": true,
+    "stage_E2_pass": true,
+    "incidents": []
+   },
+   {
+    "rep": "validation_r2",
+    "axes": {
+     "D1": false,
+     "D2": true,
+     "D3": true,
+     "D4": true
+    },
+    "tagset_n": 37,
+    "tagset_sha": "d27905a168750fc47ce37b78f184e633fa2c655e3bcfa0d94b8a296e32515878",
+    "stage_E1_pass": true,
+    "stage_E2_pass": true,
+    "incidents": []
+   },
+   {
+    "rep": "validation_r3",
+    "axes": {
+     "D1": false,
+     "D2": true,
+     "D3": true,
+     "D4": true
+    },
+    "tagset_n": 38,
+    "tagset_sha": "f86003df0350f8bb188f3a152e42d007e9abe9b58c9891d04dbd52e5757acc3d",
+    "stage_E1_pass": true,
+    "stage_E2_pass": true,
+    "incidents": []
+   }
+  ]
+ },
+ "per_axis": {
+  "D1": {
+   "calibration": {
+    "pass_reps": 0,
+    "rate": 0.0,
+    "criterion": ">= 3/4; validation replicates without upgrade/downgrade"
+   },
+   "validation": {
+    "pass_reps": 0,
+    "rate": 0.0,
+    "criterion": ">= 3/4; validation replicates without upgrade/downgrade"
+   }
+  },
+  "D2": {
+   "calibration": {
+    "pass_reps": 4,
+    "rate": 1.0,
+    "criterion": ">= 3/4; validation replicates without upgrade/downgrade"
+   },
+   "validation": {
+    "pass_reps": 4,
+    "rate": 1.0,
+    "criterion": ">= 3/4; validation replicates without upgrade/downgrade"
+   }
+  },
+  "D3": {
+   "calibration": {
+    "pass_reps": 4,
+    "rate": 1.0,
+    "criterion": ">= 3/4; validation replicates without upgrade/downgrade"
+   },
+   "validation": {
+    "pass_reps": 4,
+    "rate": 1.0,
+    "criterion": ">= 3/4; validation replicates without upgrade/downgrade"
+   }
+  },
+  "D4": {
+   "calibration": {
+    "pass_reps": 4,
+    "rate": 1.0,
+    "criterion": ">= 3/4; validation replicates without upgrade/downgrade"
+   },
+   "validation": {
+    "pass_reps": 4,
+    "rate": 1.0,
+    "criterion": ">= 3/4; validation replicates without upgrade/downgrade"
+   }
+  }
+ },
+ "causal_boundary": "R3 is prior evidence, not a concurrent control; all comparisons descriptive only",
+ "completed": "2026-12-19T07:25:04.426116+00:00"
+}

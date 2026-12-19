@@ -1,0 +1,571 @@
+{
+ "rep": "validation_r0",
+ "rep_seed": 28070742,
+ "phases": {
+  "tag": {
+   "n_trials": 20,
+   "trial_seeds": [
+    28070743,
+    28070744,
+    28070745,
+    28070746,
+    28070747,
+    28070748,
+    28070749,
+    28070750,
+    28070751,
+    28070752,
+    28070753,
+    28070754,
+    28070755,
+    28070756,
+    28070757,
+    28070758,
+    28070759,
+    28070760,
+    28070761,
+    28070762
+   ],
+   "tagset_n": 38,
+   "tagset_sha": "f86003df0350f8bb188f3a152e42d007e9abe9b58c9891d04dbd52e5757acc3d"
+  },
+  "structural_gate": {
+   "cue_incident": true,
+   "one_hop_confined": true,
+   "overlap_a1": 0,
+   "gate_ok": true
+  },
+  "pre_capture": {
+   "aloneB_hz": [
+    0.0,
+    0.0
+   ]
+  },
+  "branches": {
+   "0": {
+    "predicted_n": 38,
+    "captured_n": 38,
+    "probes": [
+     0.0,
+     0.0
+    ],
+    "captured_sha": "f86003df0350f8bb188f3a152e42d007e9abe9b58c9891d04dbd52e5757acc3d"
+   },
+   "10": {
+    "predicted_n": 38,
+    "captured_n": 38,
+    "probes": [
+     0.0,
+     0.0
+    ],
+    "captured_sha": "f86003df0350f8bb188f3a152e42d007e9abe9b58c9891d04dbd52e5757acc3d"
+   },
+   "20": {
+    "predicted_n": 0,
+    "captured_n": 0,
+    "probes": [
+     0.0,
+     0.0
+    ],
+    "captured_sha": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "40": {
+    "predicted_n": 0,
+    "captured_n": 0,
+    "probes": [
+     0.0,
+     0.0
+    ],
+    "captured_sha": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   }
+  },
+  "shuffled_c_control": {
+   "bit_identical": true,
+   "captured_n": 0
+  },
+  "stage_E1": {
+   "probes": [
+    {
+     "cycle": 5,
+     "ptype": "aloneA",
+     "seed": 28171242,
+     "mn9_hz": 0.0
+    },
+    {
+     "cycle": 5,
+     "ptype": "aloneA",
+     "seed": 28171243,
+     "mn9_hz": 0.0
+    },
+    {
+     "cycle": 5,
+     "ptype": "aloneB",
+     "seed": 28171252,
+     "mn9_hz": 0.0
+    },
+    {
+     "cycle": 5,
+     "ptype": "aloneB",
+     "seed": 28171253,
+     "mn9_hz": 0.0
+    },
+    {
+     "cycle": 5,
+     "ptype": "cosA",
+     "seed": 28171262,
+     "mn9_hz": 82.0
+    },
+    {
+     "cycle": 5,
+     "ptype": "cosA",
+     "seed": 28171263,
+     "mn9_hz": 79.0
+    },
+    {
+     "cycle": 5,
+     "ptype": "cosB",
+     "seed": 28171272,
+     "mn9_hz": 74.0
+    },
+    {
+     "cycle": 5,
+     "ptype": "cosB",
+     "seed": 28171273,
+     "mn9_hz": 71.0
+    },
+    {
+     "cycle": 15,
+     "ptype": "aloneA",
+     "seed": 28172242,
+     "mn9_hz": 0.0
+    },
+    {
+     "cycle": 15,
+     "ptype": "aloneA",
+     "seed": 28172243,
+     "mn9_hz": 0.0
+    },
+    {
+     "cycle": 15,
+     "ptype": "aloneB",
+     "seed": 28172252,
+     "mn9_hz": 0.0
+    },
+    {
+     "cycle": 15,
+     "ptype": "aloneB",
+     "seed": 28172253,
+     "mn9_hz": 0.0
+    },
+    {
+     "cycle": 15,
+     "ptype": "cosA",
+     "seed": 28172262,
+     "mn9_hz": 90.0
+    },
+    {
+     "cycle": 15,
+     "ptype": "cosA",
+     "seed": 28172263,
+     "mn9_hz": 88.0
+    },
+    {
+     "cycle": 15,
+     "ptype": "cosB",
+     "seed": 28172272,
+     "mn9_hz": 71.0
+    },
+    {
+     "cycle": 15,
+     "ptype": "cosB",
+     "seed": 28172273,
+     "mn9_hz": 70.0
+    },
+    {
+     "cycle": 25,
+     "ptype": "aloneA",
+     "seed": 28173242,
+     "mn9_hz": 0.0
+    },
+    {
+     "cycle": 25,
+     "ptype": "aloneA",
+     "seed": 28173243,
+     "mn9_hz": 0.0
+    },
+    {
+     "cycle": 25,
+     "ptype": "aloneB",
+     "seed": 28173252,
+     "mn9_hz": 0.0
+    },
+    {
+     "cycle": 25,
+     "ptype": "aloneB",
+     "seed": 28173253,
+     "mn9_hz": 0.0
+    },
+    {
+     "cycle": 25,
+     "ptype": "cosA",
+     "seed": 28173262,
+     "mn9_hz": 83.0
+    },
+    {
+     "cycle": 25,
+     "ptype": "cosA",
+     "seed": 28173263,
+     "mn9_hz": 82.0
+    },
+    {
+     "cycle": 25,
+     "ptype": "cosB",
+     "seed": 28173272,
+     "mn9_hz": 70.0
+    },
+    {
+     "cycle": 25,
+     "ptype": "cosB",
+     "seed": 28173273,
+     "mn9_hz": 69.0
+    }
+   ],
+   "f_meas25": 1.0,
+   "aloneA25": [
+    0.0,
+    0.0
+   ],
+   "a2_captured_unchanged": true,
+   "pass": true
+  },
+  "stage_E2": {
+   "probes": [
+    {
+     "cycle": 5,
+     "ptype": "aloneA",
+     "seed": 28171242,
+     "mn9_hz": 0.0
+    },
+    {
+     "cycle": 5,
+     "ptype": "aloneA",
+     "seed": 28171243,
+     "mn9_hz": 0.0
+    },
+    {
+     "cycle": 5,
+     "ptype": "aloneB",
+     "seed": 28171252,
+     "mn9_hz": 0.0
+    },
+    {
+     "cycle": 5,
+     "ptype": "aloneB",
+     "seed": 28171253,
+     "mn9_hz": 0.0
+    },
+    {
+     "cycle": 5,
+     "ptype": "cosA",
+     "seed": 28171262,
+     "mn9_hz": 85.0
+    },
+    {
+     "cycle": 5,
+     "ptype": "cosA",
+     "seed": 28171263,
+     "mn9_hz": 86.0
+    },
+    {
+     "cycle": 5,
+     "ptype": "cosB",
+     "seed": 28171272,
+     "mn9_hz": 83.0
+    },
+    {
+     "cycle": 5,
+     "ptype": "cosB",
+     "seed": 28171273,
+     "mn9_hz": 85.0
+    },
+    {
+     "cycle": 15,
+     "ptype": "aloneA",
+     "seed": 28172242,
+     "mn9_hz": 0.0
+    },
+    {
+     "cycle": 15,
+     "ptype": "aloneA",
+     "seed": 28172243,
+     "mn9_hz": 0.0
+    },
+    {
+     "cycle": 15,
+     "ptype": "aloneB",
+     "seed": 28172252,
+     "mn9_hz": 0.0
+    },
+    {
+     "cycle": 15,
+     "ptype": "aloneB",
+     "seed": 28172253,
+     "mn9_hz": 0.0
+    },
+    {
+     "cycle": 15,
+     "ptype": "cosA",
+     "seed": 28172262,
+     "mn9_hz": 90.0
+    },
+    {
+     "cycle": 15,
+     "ptype": "cosA",
+     "seed": 28172263,
+     "mn9_hz": 88.0
+    },
+    {
+     "cycle": 15,
+     "ptype": "cosB",
+     "seed": 28172272,
+     "mn9_hz": 83.0
+    },
+    {
+     "cycle": 15,
+     "ptype": "cosB",
+     "seed": 28172273,
+     "mn9_hz": 83.0
+    },
+    {
+     "cycle": 28,
+     "ptype": "aloneA",
+     "seed": 28173542,
+     "mn9_hz": 0.0
+    },
+    {
+     "cycle": 28,
+     "ptype": "aloneA",
+     "seed": 28173543,
+     "mn9_hz": 0.0
+    },
+    {
+     "cycle": 28,
+     "ptype": "aloneB",
+     "seed": 28173552,
+     "mn9_hz": 0.0
+    },
+    {
+     "cycle": 28,
+     "ptype": "aloneB",
+     "seed": 28173553,
+     "mn9_hz": 0.0
+    },
+    {
+     "cycle": 28,
+     "ptype": "cosA",
+     "seed": 28173562,
+     "mn9_hz": 81.0
+    },
+    {
+     "cycle": 28,
+     "ptype": "cosA",
+     "seed": 28173563,
+     "mn9_hz": 85.0
+    },
+    {
+     "cycle": 28,
+     "ptype": "cosB",
+     "seed": 28173572,
+     "mn9_hz": 84.0
+    },
+    {
+     "cycle": 28,
+     "ptype": "cosB",
+     "seed": 28173573,
+     "mn9_hz": 83.0
+    }
+   ],
+   "footprint": [
+    [
+     2759,
+     217
+    ],
+    [
+     2759,
+     267
+    ],
+    [
+     2759,
+     388
+    ],
+    [
+     2759,
+     874
+    ],
+    [
+     2759,
+     1224
+    ],
+    [
+     2759,
+     1353
+    ],
+    [
+     2759,
+     1587
+    ],
+    [
+     2759,
+     1876
+    ],
+    [
+     2759,
+     1925
+    ],
+    [
+     2759,
+     1957
+    ],
+    [
+     2759,
+     1958
+    ],
+    [
+     2759,
+     2020
+    ],
+    [
+     2759,
+     2423
+    ],
+    [
+     2759,
+     2457
+    ],
+    [
+     2759,
+     2707
+    ],
+    [
+     2759,
+     2900
+    ],
+    [
+     2759,
+     3218
+    ],
+    [
+     2759,
+     3250
+    ],
+    [
+     2759,
+     3371
+    ],
+    [
+     2759,
+     3756
+    ],
+    [
+     2759,
+     4404
+    ],
+    [
+     2759,
+     4596
+    ],
+    [
+     2759,
+     5097
+    ],
+    [
+     2759,
+     5108
+    ],
+    [
+     2759,
+     5508
+    ],
+    [
+     2759,
+     10917
+    ],
+    [
+     2759,
+     23816
+    ],
+    [
+     2759,
+     24147
+    ],
+    [
+     2759,
+     24474
+    ],
+    [
+     2759,
+     24483
+    ],
+    [
+     2759,
+     24534
+    ],
+    [
+     2759,
+     24719
+    ],
+    [
+     2759,
+     25719
+    ],
+    [
+     2759,
+     26120
+    ],
+    [
+     2759,
+     27079
+    ],
+    [
+     2759,
+     27198
+    ],
+    [
+     2759,
+     27389
+    ],
+    [
+     2759,
+     38042
+    ]
+   ],
+   "footprint_sha": "f86003df0350f8bb188f3a152e42d007e9abe9b58c9891d04dbd52e5757acc3d",
+   "f_meas28_E2": 1.0,
+   "aloneB28_E2": [
+    0.0,
+    0.0
+   ],
+   "aloneA28_E2": [
+    0.0,
+    0.0
+   ],
+   "a1_preserved": true,
+   "pass": true
+  }
+ },
+ "incidents": [],
+ "decision_axes": {
+  "D1_capture": false,
+  "D2_specificity": true,
+  "D3_temporal": true,
+  "D4_erasure": true,
+  "evidence_disjoint": true,
+  "reachability": "PASS - axes computed from disjoint evidence sets; all 16 joint cells combinatorially reachable"
+ },
+ "decision_table_row": {
+  "D1": false,
+  "D2": true,
+  "D3": true,
+  "D4": true
+ }
+}

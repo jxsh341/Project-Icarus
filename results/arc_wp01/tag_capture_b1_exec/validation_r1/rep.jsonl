@@ -1,0 +1,87 @@
+{"event": "tag_trial", "trial": 1, "seed": 28524590, "new_tags": 35, "total_spikes": 21051}
+{"event": "tag_trial", "trial": 2, "seed": 28524591, "new_tags": 36, "total_spikes": 19944}
+{"event": "tag_trial", "trial": 3, "seed": 28524592, "new_tags": 34, "total_spikes": 20862}
+{"event": "tag_trial", "trial": 4, "seed": 28524593, "new_tags": 35, "total_spikes": 21265}
+{"event": "tag_trial", "trial": 5, "seed": 28524594, "new_tags": 35, "total_spikes": 20807}
+{"event": "tag_trial", "trial": 6, "seed": 28524595, "new_tags": 36, "total_spikes": 20448}
+{"event": "tag_trial", "trial": 7, "seed": 28524596, "new_tags": 35, "total_spikes": 20657}
+{"event": "tag_trial", "trial": 8, "seed": 28524597, "new_tags": 35, "total_spikes": 20899}
+{"event": "tag_trial", "trial": 9, "seed": 28524598, "new_tags": 34, "total_spikes": 20015}
+{"event": "tag_trial", "trial": 10, "seed": 28524599, "new_tags": 35, "total_spikes": 20748}
+{"event": "tag_trial", "trial": 11, "seed": 28524600, "new_tags": 36, "total_spikes": 20417}
+{"event": "tag_trial", "trial": 12, "seed": 28524601, "new_tags": 34, "total_spikes": 20866}
+{"event": "tag_trial", "trial": 13, "seed": 28524602, "new_tags": 36, "total_spikes": 20923}
+{"event": "tag_trial", "trial": 14, "seed": 28524603, "new_tags": 34, "total_spikes": 20156}
+{"event": "tag_trial", "trial": 15, "seed": 28524604, "new_tags": 36, "total_spikes": 20372}
+{"event": "tag_trial", "trial": 16, "seed": 28524605, "new_tags": 35, "total_spikes": 19624}
+{"event": "tag_trial", "trial": 17, "seed": 28524606, "new_tags": 35, "total_spikes": 20609}
+{"event": "tag_trial", "trial": 18, "seed": 28524607, "new_tags": 35, "total_spikes": 20614}
+{"event": "tag_trial", "trial": 19, "seed": 28524608, "new_tags": 35, "total_spikes": 20778}
+{"event": "tag_trial", "trial": 20, "seed": 28524609, "new_tags": 35, "total_spikes": 19998}
+{"event": "structural_gate", "cue_incident": true, "one_hop_confined": true, "overlap_a1": 0, "gate_ok": true, "modified_n": 37, "modified_sha": "d27905a168750fc47ce37b78f184e633fa2c655e3bcfa0d94b8a296e32515878"}
+{"event": "probe", "probe": "pre_0", "seed": 28525589, "mn9_hz": 0.0}
+{"event": "probe", "probe": "pre_1", "seed": 28525590, "mn9_hz": 0.0}
+{"event": "probe", "probe": "arm0_0", "seed": 28526589, "mn9_hz": 0.0}
+{"event": "probe", "probe": "arm0_1", "seed": 28526590, "mn9_hz": 1.0}
+{"event": "branch", "arm": 0, "decay_steps": 0, "predicted_n": 37, "captured_n": 37, "probes": [0.0, 1.0], "e5_ok": true}
+{"event": "probe", "probe": "arm10_0", "seed": 28526689, "mn9_hz": 0.0}
+{"event": "probe", "probe": "arm10_1", "seed": 28526690, "mn9_hz": 0.0}
+{"event": "branch", "arm": 10, "decay_steps": 10, "predicted_n": 37, "captured_n": 37, "probes": [0.0, 0.0], "e5_ok": true}
+{"event": "probe", "probe": "arm20_0", "seed": 28526789, "mn9_hz": 0.0}
+{"event": "probe", "probe": "arm20_1", "seed": 28526790, "mn9_hz": 0.0}
+{"event": "branch", "arm": 20, "decay_steps": 20, "predicted_n": 0, "captured_n": 0, "probes": [0.0, 0.0], "e5_ok": true}
+{"event": "probe", "probe": "arm40_0", "seed": 28526889, "mn9_hz": 0.0}
+{"event": "probe", "probe": "arm40_1", "seed": 28526890, "mn9_hz": 0.0}
+{"event": "branch", "arm": 40, "decay_steps": 40, "predicted_n": 0, "captured_n": 0, "probes": [0.0, 0.0], "e5_ok": true}
+{"event": "shuffled_c_control", "bit_identical": true}
+{"event": "probe", "probe": "E1_c5_aloneA_0", "seed": 28625089, "mn9_hz": 0.0}
+{"event": "probe", "probe": "E1_c5_aloneA_1", "seed": 28625090, "mn9_hz": 0.0}
+{"event": "probe", "probe": "E1_c5_aloneB_0", "seed": 28625099, "mn9_hz": 0.0}
+{"event": "probe", "probe": "E1_c5_aloneB_1", "seed": 28625100, "mn9_hz": 0.0}
+{"event": "probe", "probe": "E1_c5_cosA_0", "seed": 28625109, "mn9_hz": 86.0}
+{"event": "probe", "probe": "E1_c5_cosA_1", "seed": 28625110, "mn9_hz": 80.0}
+{"event": "probe", "probe": "E1_c5_cosB_0", "seed": 28625119, "mn9_hz": 70.0}
+{"event": "probe", "probe": "E1_c5_cosB_1", "seed": 28625120, "mn9_hz": 14.0}
+{"event": "probe", "probe": "E1_c15_aloneA_0", "seed": 28626089, "mn9_hz": 0.0}
+{"event": "probe", "probe": "E1_c15_aloneA_1", "seed": 28626090, "mn9_hz": 0.0}
+{"event": "probe", "probe": "E1_c15_aloneB_0", "seed": 28626099, "mn9_hz": 0.0}
+{"event": "probe", "probe": "E1_c15_aloneB_1", "seed": 28626100, "mn9_hz": 0.0}
+{"event": "probe", "probe": "E1_c15_cosA_0", "seed": 28626109, "mn9_hz": 82.0}
+{"event": "probe", "probe": "E1_c15_cosA_1", "seed": 28626110, "mn9_hz": 82.0}
+{"event": "probe", "probe": "E1_c15_cosB_0", "seed": 28626119, "mn9_hz": 73.0}
+{"event": "probe", "probe": "E1_c15_cosB_1", "seed": 28626120, "mn9_hz": 67.0}
+{"event": "probe", "probe": "E1_c25_aloneA_0", "seed": 28627089, "mn9_hz": 0.0}
+{"event": "probe", "probe": "E1_c25_aloneA_1", "seed": 28627090, "mn9_hz": 0.0}
+{"event": "probe", "probe": "E1_c25_aloneB_0", "seed": 28627099, "mn9_hz": 0.0}
+{"event": "probe", "probe": "E1_c25_aloneB_1", "seed": 28627100, "mn9_hz": 0.0}
+{"event": "probe", "probe": "E1_c25_cosA_0", "seed": 28627109, "mn9_hz": 82.0}
+{"event": "probe", "probe": "E1_c25_cosA_1", "seed": 28627110, "mn9_hz": 81.0}
+{"event": "probe", "probe": "E1_c25_cosB_0", "seed": 28627119, "mn9_hz": 72.0}
+{"event": "probe", "probe": "E1_c25_cosB_1", "seed": 28627120, "mn9_hz": 72.0}
+{"event": "stage_E1", "f_meas25": 1.0, "aloneA25": [0.0, 0.0], "a2_unchanged": true, "pass": true}
+{"event": "probe", "probe": "E2_c5_aloneA_0", "seed": 28625089, "mn9_hz": 0.0}
+{"event": "probe", "probe": "E2_c5_aloneA_1", "seed": 28625090, "mn9_hz": 0.0}
+{"event": "probe", "probe": "E2_c5_aloneB_0", "seed": 28625099, "mn9_hz": 0.0}
+{"event": "probe", "probe": "E2_c5_aloneB_1", "seed": 28625100, "mn9_hz": 0.0}
+{"event": "probe", "probe": "E2_c5_cosA_0", "seed": 28625109, "mn9_hz": 84.0}
+{"event": "probe", "probe": "E2_c5_cosA_1", "seed": 28625110, "mn9_hz": 85.0}
+{"event": "probe", "probe": "E2_c5_cosB_0", "seed": 28625119, "mn9_hz": 87.0}
+{"event": "probe", "probe": "E2_c5_cosB_1", "seed": 28625120, "mn9_hz": 83.0}
+{"event": "probe", "probe": "E2_c15_aloneA_0", "seed": 28626089, "mn9_hz": 0.0}
+{"event": "probe", "probe": "E2_c15_aloneA_1", "seed": 28626090, "mn9_hz": 0.0}
+{"event": "probe", "probe": "E2_c15_aloneB_0", "seed": 28626099, "mn9_hz": 0.0}
+{"event": "probe", "probe": "E2_c15_aloneB_1", "seed": 28626100, "mn9_hz": 0.0}
+{"event": "probe", "probe": "E2_c15_cosA_0", "seed": 28626109, "mn9_hz": 82.0}
+{"event": "probe", "probe": "E2_c15_cosA_1", "seed": 28626110, "mn9_hz": 82.0}
+{"event": "probe", "probe": "E2_c15_cosB_0", "seed": 28626119, "mn9_hz": 83.0}
+{"event": "probe", "probe": "E2_c15_cosB_1", "seed": 28626120, "mn9_hz": 84.0}
+{"event": "probe", "probe": "E2_c28_aloneA_0", "seed": 28627389, "mn9_hz": 0.0}
+{"event": "probe", "probe": "E2_c28_aloneA_1", "seed": 28627390, "mn9_hz": 0.0}
+{"event": "probe", "probe": "E2_c28_aloneB_0", "seed": 28627399, "mn9_hz": 0.0}
+{"event": "probe", "probe": "E2_c28_aloneB_1", "seed": 28627400, "mn9_hz": 0.0}
+{"event": "probe", "probe": "E2_c28_cosA_0", "seed": 28627409, "mn9_hz": 83.0}
+{"event": "probe", "probe": "E2_c28_cosA_1", "seed": 28627410, "mn9_hz": 82.0}
+{"event": "probe", "probe": "E2_c28_cosB_0", "seed": 28627419, "mn9_hz": 82.0}
+{"event": "probe", "probe": "E2_c28_cosB_1", "seed": 28627420, "mn9_hz": 84.0}
+{"event": "stage_E2", "f_meas28_E2": 1.0, "aloneB28_E2": [0.0, 0.0], "a1_preserved": true, "pass": true}
+{"event": "decision_table_row", "D1": false, "D2": true, "D3": true, "D4": true}

@@ -1,0 +1,16 @@
+{
+ "rep": "validation_r1",
+ "complete": true,
+ "axes": {
+  "D1": false,
+  "D2": true,
+  "D3": true,
+  "D4": true
+ },
+ "ledger": {
+  "trials": 120,
+  "probes": 348,
+  "erasure_stages": 12,
+  "attempts": 1
+ }
+}

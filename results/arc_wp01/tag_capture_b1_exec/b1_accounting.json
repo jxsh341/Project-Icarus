@@ -1,0 +1,6 @@
+{
+ "trials": 160,
+ "probes": 464,
+ "erasure_stages": 16,
+ "attempts": 1
+}

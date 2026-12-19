@@ -1,0 +1,10 @@
+{"event": "integrity_ok", "combined_digest": "295360f481acb2af7c77cf6ee7ca4cc07b0b7a9ca83afcc9201e9aa5c4d81197", "grant_approver": "icarus-b1-approver", "ledger_at_start": {"trials": 0, "probes": 0, "erasure_stages": 0, "attempts": 1}, "lock_holder_pid": 59260, "started": "2026-12-19T06:08:38.295472+00:00"}
+{"event": "rep_complete", "rep": "calibration_r0", "axes": {"D1": false, "D2": true, "D3": true, "D4": true}, "ledger": {"trials": 20, "probes": 58, "erasure_stages": 2, "attempts": 1}}
+{"event": "rep_complete", "rep": "calibration_r1", "axes": {"D1": false, "D2": true, "D3": true, "D4": true}, "ledger": {"trials": 40, "probes": 116, "erasure_stages": 4, "attempts": 1}}
+{"event": "rep_complete", "rep": "calibration_r2", "axes": {"D1": false, "D2": true, "D3": true, "D4": true}, "ledger": {"trials": 60, "probes": 174, "erasure_stages": 6, "attempts": 1}}
+{"event": "rep_complete", "rep": "calibration_r3", "axes": {"D1": false, "D2": true, "D3": true, "D4": true}, "ledger": {"trials": 80, "probes": 232, "erasure_stages": 8, "attempts": 1}}
+{"event": "rep_complete", "rep": "validation_r0", "axes": {"D1": false, "D2": true, "D3": true, "D4": true}, "ledger": {"trials": 100, "probes": 290, "erasure_stages": 10, "attempts": 1}}
+{"event": "rep_complete", "rep": "validation_r1", "axes": {"D1": false, "D2": true, "D3": true, "D4": true}, "ledger": {"trials": 120, "probes": 348, "erasure_stages": 12, "attempts": 1}}
+{"event": "rep_complete", "rep": "validation_r2", "axes": {"D1": false, "D2": true, "D3": true, "D4": true}, "ledger": {"trials": 140, "probes": 406, "erasure_stages": 14, "attempts": 1}}
+{"event": "rep_complete", "rep": "validation_r3", "axes": {"D1": false, "D2": true, "D3": true, "D4": true}, "ledger": {"trials": 160, "probes": 464, "erasure_stages": 16, "attempts": 1}}
+{"event": "execution_complete", "ledger": {"trials": 160, "probes": 464, "erasure_stages": 16, "attempts": 1}}
