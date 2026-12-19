@@ -1,0 +1,44 @@
+{
+ "package": "ICARUS-ARC 2.0 / BRIDGE-TRAINING PROBE",
+ "status": "FROZEN - NOT EXECUTED; execution requires a separate explicit authorization naming THIS combined binding digest",
+ "combined_binding_digest": "940c04fa82991dea941b3498620a2c5367e0f06dbaf05fb08fb74e0804ae9424",
+ "markdown_sha256": "18d363b9b8fa186265d1d5421a77afa48545ca43d0d445c53073a5c9c9d11355",
+ "json_sha256": "9cee42a6d1327e5db04b66dc3cc65042f324219279a13b321335cbaf6bd52f99",
+ "protocol_doc": "docs/arc_wp01/BRIDGE_TRAINING_PREREG.md",
+ "controlling_json": "results/arc_wp01/bridge_probe_protocol.json",
+ "frozen_commit_note": "artifacts committed on arc-wp01-readout-consolidation; digests computed from the committed bytes",
+ "substrate_identity": {
+  "run007_raw_npz_sha256": "48d01c780b07d3dd8d5bc6e8d86cc8bd224d82e74cd026ec42e286aef639dfc1",
+  "run007_pristine_sha256_recipe_FULL": "384406e9278ae0c06a6dbb26e5aef9b8dc2bf1b008f436d521a5c002cdde0b9e",
+  "run007_pristine_sha_prefix_LEGACY_ONLY": "384406e9278ae0c0 (truncated - NOT an adequate execution identity)",
+  "r1ck_checkpoint_dir_digest": "558c2ce6209e2cf482c3744bc09f928a29a5d337f61ad2f270bc39ebb9ce4ade",
+  "r1ck_n_files": 32
+ },
+ "seed_space": {
+  "generator": "random.Random(20261226)",
+  "rep_seeds": [
+   34460461,
+   34671400,
+   35805038,
+   36728676,
+   36958875,
+   37262981,
+   37380419,
+   37569964
+  ],
+  "assignment": "sorted; first 4 = calibration, last 4 = validation",
+  "disjointness_note": "range 34-38M disjoint from Replay 20261223 (20-24M) and B1 20261224 (26-30M)"
+ },
+ "supersedes": [],
+ "builds_on": [
+  "docs/arc_wp01/D1_DIAGNOSTIC.md commit 2d30859 (qualified D1 diagnosis - accepted with qualification)",
+  "B1 execution 5467faf (closed; terminal D1 negative; this probe does not reopen it)"
+ ],
+ "review_lineage": [
+  "draft v1 ff44b35 (central question verbatim; three-arm design)",
+  "v2 8ec18ae (probe schedule reconciled 96<=160; matched-exposure stopping; P4 operationalized)",
+  "v3 d2808a7 (min-statistic terminology corrected; pooled 7/8 removed)",
+  "v4 cf36fc0 (bounded interpretation table) - FREEZE APPROVAL at v4"
+ ],
+ "execution_authorized": false
+}

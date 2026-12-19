@@ -1,8 +1,12 @@
-# Bridge-Training Probe — Protocol DRAFT for review
+# Bridge-Training Probe — Frozen Preregistration
 
-**Status: DRAFT — NOT FROZEN, NOT AUTHORIZED. No simulations have been run. Nothing launched.
-B1 remains closed; the qualified D1 diagnosis is the operative scientific conclusion
-(commit 2d30859). This draft exists solely to be reviewed as a separate proposal.**
+**Status: FROZEN — NOT EXECUTED; execution requires a separate explicit authorization
+naming THIS combined binding digest. Freezing was approved by the reviewer at draft v4
+(cf36fc0); no simulations, launches, or substrate changes are authorized by the freeze.
+The controlling representation is `results/arc_wp01/bridge_probe_protocol.json` (JSON
+controls on any disagreement; disagreement = protocol INVALID, re-freeze required, no
+execution under either representation). B1 remains closed; the qualified D1 diagnosis
+(2d30859) is the accepted scientific conclusion this probe builds on.**
 
 ---
 
