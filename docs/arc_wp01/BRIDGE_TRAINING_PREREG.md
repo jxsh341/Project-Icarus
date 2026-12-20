@@ -1,11 +1,13 @@
 # Bridge-Training Probe — Frozen Preregistration
 
-**Status: FROZEN — NOT EXECUTED; execution requires a separate explicit authorization
-naming THIS combined binding digest. Freezing was approved by the reviewer at draft v4
-(cf36fc0); no simulations, launches, or substrate changes are authorized by the freeze.
-The controlling representation is `results/arc_wp01/bridge_probe_protocol.json` (JSON
-controls on any disagreement; disagreement = protocol INVALID, re-freeze required, no
-execution under either representation). B1 remains closed; the qualified D1 diagnosis
+**Status: FROZEN v5 (AMENDED) — NOT EXECUTED; execution requires a separate explicit
+authorization naming THIS combined binding digest. v4 (cf36fc0) was frozen and verified;
+v5 implements the reviewer's approved-in-principle amendment (P3 shuffled-control budget
+3,840 → 4,000 trials + arm-construction correction) and SUPERSEDES the v4 combined digest
+`940c04fa…e424`. No simulations, launches, or substrate changes are authorized by the
+freeze. The controlling representation is `results/arc_wp01/bridge_probe_protocol.json`
+(JSON controls on any disagreement; disagreement = protocol INVALID, re-freeze required,
+no execution under either representation). B1 remains closed; the qualified D1 diagnosis
 (2d30859) is the accepted scientific conclusion this probe builds on.**
 
 ---
@@ -59,7 +61,22 @@ runs three matched arms with identical B-presentation schedules and seeds:
   individual probe values are reported wherever the statistic is used.
 - The ONLY difference between T and C2 is the bridge's freedom to change; therefore a
   T-vs-C2 response difference is attributable to the bridge. The ONLY difference between
-  T and C1 is plasticity itself.
+  T and C1 is plasticity itself. **Arm construction (v5):** T and C2 are constructed with
+  the frozen plasticity rule (η = 1e-4, V_CLIP, w_max = 766); C1 is constructed with
+  plasticity = None. C2's clamp to 7.0 is applied after EVERY C2 trial and verified; C1's
+  unchanged weight is checked separately (a deviation is an incident, never silently
+  clamped).
+- **Shuffled-presentation control (v5, P3):** ONE 20-trial episode per repetition
+  (8 total, 160 trials) on a THROWAWAY copy of the base matrix — never merged into any
+  arm — with plasticity ENABLED and the cue replaced by a deterministic shuffled
+  selection (random.Random(rep_seed + 777)) that excludes the protected structures
+  (CUE_B 14094, bridge pre/post 919942/12364, readout 10331, and every endpoint of the
+  25 A1 edges). Verification is MEASURED, never hardcoded: after the control episode the
+  harness requires (a) w(919942→12364) bit-identical to baseline, (b) all 25 A1 edges
+  bit-identical to baseline, and records (c) the FULL engine diff vs baseline (every
+  changed/added/removed edge with both weights) in the verdict for review. Any (a)/(b)
+  deviation is an incident (suspend, no silent continuation). The control's trials count
+  toward the 4,000-trial ceiling.
 - **Honest attribution note (recorded up front):** engine trials strengthen ALL co-firing
   synapses, not only the bridge. A positive T result with a negative C2 result attributes
   expression to the bridge's change; if T and C2 both express, the bridge is NOT necessary
@@ -77,8 +94,9 @@ runs three matched arms with identical B-presentation schedules and seeds:
 3. **Invariance checks (all arms, all reps):**
    - A1 footprint (25 rank_a edges) bit-identical to R1CK at start and end;
    - the set of edges modified by training is reported in full (engine diff vs base);
-   - shuffled-presentation control branch (C1-style trials on a fresh engine state)
-     bit-identity check as in B1;
+   - shuffled-presentation control (v5): one 20-trial shuffled-cue episode per repetition
+     on a throwaway copy; MEASURED verification — bridge edge bit-identical, all 25 A1
+     edges bit-identical, full engine diff vs baseline recorded;
    - guard events (spike-count breaches) logged as incidents.
 4. **Provenance:** combined protocol digest + full component SHA-256s frozen BEFORE
    execution (same freeze procedure as B1: controlling JSON + Markdown + manifest with
@@ -129,11 +147,12 @@ runs three matched arms with identical B-presentation schedules and seeds:
 
 ## 6. Ceilings, isolation, incidents
 
-- Trials ≤ 160/arm/repetition × 3 arms × 8 reps = **3,840 trials**; probes: schedule is
-  12 per repetition (2 decision points × 3 arms × 2 probes) = **96 worst-case total**,
-  against a hard ceiling of **160** that the ledger enforces — the schedule can never
-  exceed it; erasure stages 0; single attempt per repetition beyond L0; dedicated output
-  root `results/arc_wp01/bridge_probe/`; cumulative ledger with the same atomic,
+- Trials ≤ 160/arm/repetition × 3 arms × 8 reps = **3,840 trials** (unchanged from v4)
+  **+ 8 × 20 = 160 shuffled-control trials (v5 amendment) = 4,000 trials total**; probes:
+  schedule is 12 per repetition (2 decision points × 3 arms × 2 probes) = **96 worst-case
+  total**, against a hard ceiling of **160** that the ledger enforces — the schedule can
+  never exceed it; erasure stages 0; single attempt per repetition beyond L0; dedicated
+  output root `results/arc_wp01/bridge_probe/`; cumulative ledger with the same atomic,
   lock-protected accounting as B1; execution lock and grant gate reused unmodified.
 - Review may adjust the episode cap and probe schedule; the 41.5 Hz criterion is NOT
   adjustable.

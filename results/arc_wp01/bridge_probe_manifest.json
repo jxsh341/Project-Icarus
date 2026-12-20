@@ -1,9 +1,9 @@
 {
  "package": "ICARUS-ARC 2.0 / BRIDGE-TRAINING PROBE",
- "status": "FROZEN - NOT EXECUTED; execution requires a separate explicit authorization naming THIS combined binding digest",
- "combined_binding_digest": "940c04fa82991dea941b3498620a2c5367e0f06dbaf05fb08fb74e0804ae9424",
- "markdown_sha256": "18d363b9b8fa186265d1d5421a77afa48545ca43d0d445c53073a5c9c9d11355",
- "json_sha256": "9cee42a6d1327e5db04b66dc3cc65042f324219279a13b321335cbaf6bd52f99",
+ "status": "FROZEN v5 (AMENDED) - NOT EXECUTED; execution requires a separate explicit authorization naming THIS combined binding digest",
+ "combined_binding_digest": "630ddfe7d035f3194c12d821747983a43e465a183ace85ef1b75b76514ef6fcd",
+ "markdown_sha256": "bc01eff7cf346fb4d589610abf2f2c7a731f5a21f01eb2993af28519c3f137a3",
+ "json_sha256": "7559822d11f8e89a8935bb9ffb46489060c422d11a9ef5602c30e4d8adc30fe8",
  "protocol_doc": "docs/arc_wp01/BRIDGE_TRAINING_PREREG.md",
  "controlling_json": "results/arc_wp01/bridge_probe_protocol.json",
  "frozen_commit_note": "artifacts committed on arc-wp01-readout-consolidation; digests computed from the committed bytes",
@@ -29,7 +29,14 @@
   "assignment": "sorted; first 4 = calibration, last 4 = validation",
   "disjointness_note": "range 34-38M disjoint from Replay 20261223 (20-24M) and B1 20261224 (26-30M)"
  },
- "supersedes": [],
+ "supersedes": [
+  {
+   "combined_binding_digest": "940c04fa82991dea941b3498620a2c5367e0f06dbaf05fb08fb74e0804ae9424",
+   "markdown_sha256": "18d363b9b8fa186265d1d5421a77afa48545ca43d0d445c53073a5c9c9d11355",
+   "json_sha256": "9cee42a6d1327e5db04b66dc3cc65042f324219279a13b321335cbaf6bd52f99",
+   "reason": "v5 amendment (approved-in-principle by the reviewer): P3 shuffled-control budget (trials 3,840 -> 4,000, one 20-trial control episode per repetition on a throwaway copy) + arm-construction correction (T and C2 receive the frozen plasticity rule; C1 receives None)"
+  }
+ ],
  "builds_on": [
   "docs/arc_wp01/D1_DIAGNOSTIC.md commit 2d30859 (qualified D1 diagnosis - accepted with qualification)",
   "B1 execution 5467faf (closed; terminal D1 negative; this probe does not reopen it)"
@@ -38,7 +45,8 @@
   "draft v1 ff44b35 (central question verbatim; three-arm design)",
   "v2 8ec18ae (probe schedule reconciled 96<=160; matched-exposure stopping; P4 operationalized)",
   "v3 d2808a7 (min-statistic terminology corrected; pooled 7/8 removed)",
-  "v4 cf36fc0 (bounded interpretation table) - FREEZE APPROVAL at v4"
+  "v4 cf36fc0 (bounded interpretation table) - FREEZE APPROVAL at v4",
+  "v5 amendment (re-freeze under the approved-in-principle P3 amendment + arm-construction correction; supersedes v4 digest 940c04fa...) - REQUIRES FRESH REVIEW before any execution authorization"
  ],
  "execution_authorized": false
 }

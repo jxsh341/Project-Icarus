@@ -1,14 +1,16 @@
 {
  "package": "ICARUS-ARC 2.0 / BRIDGE-TRAINING PROBE - HARNESS IMPLEMENTATION IDENTITY",
- "status": "FROZEN IMPLEMENTATION IDENTITY - SUBMITTED FOR HARNESS REVIEW; NO EXECUTION AUTHORIZED; execution requires a separate cryptographic grant bound to combined digest 940c04fa82991dea941b3498620a2c5367e0f06dbaf05fb08fb74e0804ae9424",
- "protocol_combined_digest": "940c04fa82991dea941b3498620a2c5367e0f06dbaf05fb08fb74e0804ae9424",
+ "status": "FROZEN IMPLEMENTATION IDENTITY (v5) - SUBMITTED FOR HARNESS REVIEW; NO EXECUTION AUTHORIZED; execution requires a separate cryptographic grant bound to the AMENDED combined digest 630ddfe7d035f3194c12d821747983a43e465a183ace85ef1b75b76514ef6fcd (supersedes 940c04fa82991dea941b3498620a2c5367e0f06dbaf05fb08fb74e0804ae9424)",
+ "protocol_combined_digest": "630ddfe7d035f3194c12d821747983a43e465a183ace85ef1b75b76514ef6fcd",
  "implementation_binding": {
   "files": {
-   "scripts/arc_wp01_bridge_exec.py": "af82df041f41a5c2f2890c7d3444e35ec6f74555221ac5c4828d9e74177a47ce",
+   "scripts/arc_wp01_bridge_exec.py": "6c5ae919682cc357d6e89d16d51e46d0c1c7f7ce6b4ab864811f2b6778167fb2",
    "scripts/arc_wp01_b1_exec.py (imported primitives: ExecutionLock, canonical_grant_body, r1ck_digest, edge_sha, edges_of, Suspend)": "c882558663f59e3b3cccd91f0b25e7c81e9e43a8d2b8e7626e8bad0aa027f312",
-   "tests/test_bridge_probe.py (pure regression tests - no engine, no substrate, no simulate_lif)": "368d636222d5096a9feb850a95bd33b5bb1547939f31ccc7ef343c614eb4b53a"
+   "scripts/arc_wp01_freeze_bridge_probe_amendment.py (v5 re-freeze)": "2504c706a832057d7ee195597c7dcc4b34c7ebcc5cd962cc97645c0a1a08a8ac",
+   "tests/test_bridge_probe.py (pure regression tests - stubs only, no engine, no substrate, no simulate_lif)": "ce94df310153b9d232fc3526850436887a443be39fde5e49d5daf5ca88789bb7"
   },
-  "note": "any changed sha = E1-style suspend; the certified engine (fly/) is UNMODIFIED and enforced via preflight substrate hashes; B1 harness primitives imported unmodified"
+  "note": "any changed sha = E1-style suspend; the certified engine (fly/) is UNMODIFIED and enforced via preflight substrate hashes; B1 harness primitives imported unmodified",
+  "protocol_combined_digest_v5": "630ddfe7d035f3194c12d821747983a43e465a183ace85ef1b75b76514ef6fcd"
  },
  "episode4_shared_probe_point": "EXPLICIT IMPLEMENTATION DECISION (the reviewer's construction question): when a repetition stops at episode 4, the episode-4 probe pair IS the repetition's final probe point - ONE shared probe point, never two separately scheduled pairs; the final-episode pair is executed ONLY when the repetition continues to episode 8; stopped-at-4 reps use 6 probes, continuing reps 12; frozen worst case 12/rep, 96 total, unchanged and under the hard 160 ceiling",
  "grant_gate": "refuses rc=4 without a verified grant; same cryptographic mechanism as B1 (canonical body BINARY-written, ssh-keygen -Y verify against the pinned approver key, body-hash + protocol-binding + frozen-scope + status checks)",
@@ -19,5 +21,13 @@
   "blocker_2_c2_clamp": "FIXED - the frozen C2 intervention is now IMPLEMENTED: apply_c2_clamp() restores 919942->12364 to EXACTLY 7.0 after every C2 trial, records the pre-clamp value, and verifies the restoration (clamp failure = Suspend); C1 keeps a SEPARATE unchanged-weight check (changed bridge = violation, never silently clamped); regression tests cover restore, idempotence, and the C1/clamp separation",
   "blocker_3_p3_shuffled_control": "NOT SILENTLY WAIVED - returned for explicit protocol review: the frozen trial ceiling (3,840) is EXACTLY consumed by the three arms (160 x 3 x 8), so implementing the shuffled control requires additional trials = a PROTOCOL AMENDMENT (new combined digest, re-freeze, fresh authorization chain). The harness now REFUSES to run (raise Suspend before the repetition loop) with the amendment spelled out (proposed: trial ceiling 3,840 -> 4,000; control = one 20-trial shuffled-cue episode per repetition, plasticity ENABLED, on a throwaway copy; bridge edge + A1 footprint required bit-identical to base; full engine diff reported). The old waiver string is gone; a regression test asserts the refusal stance and the budget arithmetic",
   "regression_tests": "tests/test_bridge_probe.py - 11 PURE tests (tiny in-memory matrices and plain arithmetic; NO simulate_lif, NO substrate, NO engine runs - the no-simulations boundary respected), all passing: 11 passed in 0.32s"
- }
+ },
+ "protocol_combined_digest_superseded_v4": "940c04fa82991dea941b3498620a2c5367e0f06dbaf05fb08fb74e0804ae9424",
+ "v5_implementation": {
+  "arm_construction": "CORRECTED - arm_plasticity(): T and C2 receive the frozen plasticity rule, C1 receives None; construct_arm() is module-level and test-verified with a stub run (each arm also gets its own copy of the base matrix); run_repetition delegates to the same module-level run_arm_trials() the tests exercise",
+  "c2_clamp": "apply_c2_clamp() restores 919942->12364 to EXACTLY 7.0 after EVERY C2 trial inside run_arm_trials, records the pre-clamp value, and verifies (failure = Suspend); C1 keeps a SEPARATE unchanged-weight check (deviation = incident, never clamped)",
+  "p3_shuffled_control": "IMPLEMENTED per amended protocol v5 - run_shuffled_control(): one 20-trial episode per repetition, plasticity ENABLED, throwaway copy, deterministic shuffled cue (Random(rep_seed+777)) excluding the protected structures; MEASURED verification: bridge edge bit-identical, all 25 A1 edges bit-identical, FULL engine diff vs baseline (every changed/added/removed edge with both weights) recorded; any bridge/A1 deviation = incident (Suspend); VERDICT no longer hardcodes invariance (A1 reported as measured-checkpoint-verified, guard incidents counted from the exec log)",
+  "grant_scope_binding": "GRANT_SCOPE_FROZEN updated to trials=4000 (probes 160, erasure 0, repetitions 8); grant gate refuses rc=4 unless the verified grant names the v5 digest 630ddfe7... and the frozen scope"
+ },
+ "regression_tests": "tests/test_bridge_probe.py - 15 PURE tests (tiny in-memory matrices and stub runs; deterministic mutations only - NO simulate_lif, NO substrate, NO engine runs), all passing: 15 passed in 0.37s; cover: actual arm construction (T/C2 frozen rule vs C1 None at the construction site), the C2 clamp applied+verified after every trial in the REAL trial loop (including a trained-bridge restore), C1/C2 separation (C1 never clamped, deviation raises), pair statistic = minimum, stop decision, shuffled-cue exclusion+determinism, measured control verification (engine diff recorded; bridge-change and A1-change both raise), v5 identities, budget arithmetic 3,840+160=4,000"
 }
