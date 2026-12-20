@@ -150,11 +150,31 @@ def collect_seed_sets(rep_seeds):
     return arms, probes, controls
 
 
+# Expected UNIQUE seed counts PER REPETITION (review-3 cardinality guard):
+# sets silently drop duplicates, so cross-category intersection checks alone
+# cannot detect an intra-domain collision between repetitions - the counts
+# must be enforced as well.
+PER_REP_SEED_COUNTS = {"arms": EPISODES_MAX * TRIALS_PER_EPISODE,   # 160
+                       "probes": 2 * PROBES_PER_PAIR,               # 4
+                       "controls": TRIALS_PER_EPISODE}              # 20
+
+
 def assert_seed_disjointness(rep_seeds):
-    """Review correction #1: verify ALL control seeds are disjoint from ALL
-    experimental-arm seeds and probe seeds across the frozen repetitions
-    (pure set arithmetic over the complete deterministic domains)."""
+    """Review correction #1 (+ review-3 cardinality guard): verify ALL
+    control seeds are disjoint from ALL experimental-arm seeds and probe
+    seeds across the frozen repetitions AND that every domain has EXACTLY
+    its expected unique cardinality (arms 160/rep, probes 4/rep, controls
+    20/rep - for the 8 frozen reps: 1,280 / 32 / 160). A duplicate seed
+    WITHIN a domain (e.g. two repetitions with overlapping arm sequences)
+    collapses silently in a set - the cardinality check suspends on it."""
     arms, probes, controls = collect_seed_sets(rep_seeds)
+    expected = {k: v * len(rep_seeds) for k, v in PER_REP_SEED_COUNTS.items()}
+    actual = {"arms": len(arms), "probes": len(probes),
+              "controls": len(controls)}
+    if actual != expected:
+        raise Suspend(
+            "seed cardinality mismatch - duplicate seeds WITHIN a domain: "
+            f"expected {expected}, got {actual}")
     ap, ac, pc = arms & probes, arms & controls, probes & controls
     if ap or ac or pc:
         raise Suspend(
@@ -162,7 +182,8 @@ def assert_seed_disjointness(rep_seeds):
             f"arms&probes={sorted(ap)[:5]} arms&control={sorted(ac)[:5]} "
             f"probes&control={sorted(pc)[:5]}")
     return {"n_arm_seeds": len(arms), "n_probe_seeds": len(probes),
-            "n_control_seeds": len(controls), "disjoint": True}
+            "n_control_seeds": len(controls),
+            "expected_cardinality": expected, "disjoint": True}
 
 
 def full_recipe_sha(m) -> str:

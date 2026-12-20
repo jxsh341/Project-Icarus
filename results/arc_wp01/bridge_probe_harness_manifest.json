@@ -4,10 +4,10 @@
  "protocol_combined_digest": "630ddfe7d035f3194c12d821747983a43e465a183ace85ef1b75b76514ef6fcd",
  "implementation_binding": {
   "files": {
-   "scripts/arc_wp01_bridge_exec.py": "799f6cb05a9efe511331eed3e1a87590598d643f79f62059049ff57aadd29bb0",
+   "scripts/arc_wp01_bridge_exec.py": "0a39f53788bfd90aba7ccc85bbe868cdc64920c7fe72037c59748a7737ff9b3e",
    "scripts/arc_wp01_b1_exec.py (imported primitives: ExecutionLock, canonical_grant_body, r1ck_digest, edge_sha, edges_of, Suspend)": "c882558663f59e3b3cccd91f0b25e7c81e9e43a8d2b8e7626e8bad0aa027f312",
    "scripts/arc_wp01_freeze_bridge_probe_amendment.py (v5 re-freeze)": "2504c706a832057d7ee195597c7dcc4b34c7ebcc5cd962cc97645c0a1a08a8ac",
-   "tests/test_bridge_probe.py (pure regression tests - stubs only, no engine, no substrate, no simulate_lif)": "4f4e9acfe283e0b630855fe10daa6e26cc12264c31fd5b2879f54d6bdc9f1f99"
+   "tests/test_bridge_probe.py (pure regression tests - stubs only, no engine, no substrate, no simulate_lif)": "13a8da2d58ca9655d212792974626234b875261a8c8d299671981275c5ac5a85"
   },
   "note": "any changed sha = E1-style suspend; the certified engine (fly/) is UNMODIFIED and enforced via preflight substrate hashes; B1 harness primitives imported unmodified",
   "protocol_combined_digest_v5": "630ddfe7d035f3194c12d821747983a43e465a183ace85ef1b75b76514ef6fcd"
@@ -25,7 +25,7 @@
   "review2_engine_diffs": "CORRECTED - engine_diff() extracted and record_arm_engine_diff() now records the FULL changed/added/removed edge diff with baseline AND final weights for T, C2 AND C1 in every repetition (measured against the baseline matrix; C1 measured-empty); the shuffled-control report is preserved unchanged (final_key=control); per-arm diff counts are in the per-repetition summary and the P3 verdict states all-arm diffs are measured.",
   "review2_manifest_consistency": "CORRECTED - the stale v4 tests_note (claiming the suite was not included/run) is REMOVED and the v4 review_corrections moved under superseded_v4_history with an explicit SUPERSEDED note pointing to v5_implementation and the passing regression_tests; the v5 manifest now unambiguously describes the current implementation and test status."
  },
- "regression_tests": "tests/test_bridge_probe.py - 22 PURE tests (tiny in-memory matrices and stub runs; deterministic mutations only - NO simulate_lif, NO substrate, NO engine runs), all passing: 22 passed in 1.09s. New for review-2: complete seed-set disjointness over the FROZEN manifest rep seeds (arms 1,280 / probes 32 / control 160, pairwise disjoint, with a regression guard proving the OLD control domain WAS inside the arm domain and a verifier collision test), and full per-arm engine diffs (T/C2 trained-edge base->final recorded, C1 measured-empty, added/removed edges reported). Existing coverage retained: arm construction, real-loop C2 clamp, C1/C2 separation, min statistic, stop rule, shuffled-cue exclusion/determinism, measured control verification, v5 identities, budget arithmetic.",
+ "regression_tests": "tests/test_bridge_probe.py - 27 PURE tests (tiny in-memory matrices and stub runs; deterministic mutations only - NO simulate_lif, NO substrate, NO engine runs), all passing: 27 passed in 0.59s. Review-3 additions: cardinality guard pass on the FROZEN seeds (1,280/32/160 exact), intra-arm + probe + control collision suspension tests, single-rep scaling. All prior coverage retained.",
  "superseded_v4_history": {
   "note": "v4 review corrections and test status - SUPERSEDED by v5_implementation and regression_tests; retained only as history. The v4 P3 stance (refuse-pending-amendment) was resolved by the approved-in-principle amendment and the v5 re-freeze (630ddfe7...).",
   "v4_review_corrections": {
@@ -36,5 +36,6 @@
   },
   "v4_tests_note_superseded_by": "regression_tests (v5): 22 pure tests exist and pass (the stale v4 tests_note - suite not included/not run - is removed)"
  },
- "current_status": "v5 implementation identity WITH review-2 corrections (seed separation, full arm engine diffs, manifest consistency) submitted for review; protocol digest UNCHANGED 630ddfe7d035f3194c12d821747983a43e465a183ace85ef1b75b76514ef6fcd (no protocol content change was required); 22/22 pure regression tests pass; no simulations, no execution, no grant; B1 closed"
+ "current_status": "v5 implementation identity WITH review-2 AND review-3 corrections submitted for review; protocol digest UNCHANGED 630ddfe7d035f3194c12d821747983a43e465a183ace85ef1b75b76514ef6fcd (no protocol content change); 27/27 pure regression tests pass; live frozen-seed check: cardinality exact + disjoint; no simulations, no execution, no grant; B1 closed",
+ "review3_cardinality_guard": "CORRECTED (final implementation-review item) - assert_seed_disjointness() now ENFORCES the expected UNIQUE seed cardinality per domain, not only cross-category intersections: arms exactly 1,280 (160/rep x 8), probes exactly 32 (4/rep x 8), controls exactly 160 (20/rep x 8); any count mismatch = Suspend (a duplicate seed WITHIN a domain collapses silently in a set - the cardinality check catches it). Regression tests: two rep seeds one episode-block apart (intra-arm collision), 400 apart (probe collision), 5 apart (control collision), plus frozen-seed pass and single-rep scaling - all suspending/passing as required. The frozen seed list itself was verified correct (this was a guard weakness, not a list defect)."
 }

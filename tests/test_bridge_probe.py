@@ -332,6 +332,52 @@ def test_probe_seeds_use_their_own_domain():
         assert 50_001 > s or s > 80_020 or s % 10_000 not in range(1, 21)
 
 
+# ---- review-3 cardinality guard: duplicates WITHIN a domain must suspend ----
+def test_cardinality_guard_passes_on_frozen_seeds():
+    man = json.loads((ROOT / "results/arc_wp01/bridge_probe_manifest.json")
+                     .read_text())
+    rep_seeds = man["seed_space"]["rep_seeds"]
+    report = H.assert_seed_disjointness(rep_seeds)
+    assert report["expected_cardinality"] == {"arms": 1_280, "probes": 32,
+                                              "controls": 160}
+    assert report["n_arm_seeds"] == 1_280
+    assert report["n_probe_seeds"] == 32
+    assert report["n_control_seeds"] == 160
+    assert report["disjoint"] is True
+
+
+def test_cardinality_guard_suspends_on_intra_arm_collision():
+    # two repetitions exactly one episode-block apart: rep2's episode-1 arm
+    # seeds (R+10_000+10_001..10_020) coincide with rep1's episode-2 arm
+    # seeds (R+20_001..20_020) -> 20 duplicates INSIDE the arm domain.
+    # Cross-category intersection checks would still pass; the cardinality
+    # guard must suspend (2,540 unique != expected 2,560).
+    with pytest.raises(Suspend, match="seed cardinality mismatch"):
+        H.assert_seed_disjointness([1_000_000, 1_000_000 + 10_000])
+
+
+def test_cardinality_guard_suspends_on_probe_collision():
+    # rep seeds 400 apart: rep2's episode-4 probe seeds equal rep1's
+    # episode-8 probe seeds (2 duplicates inside the probe domain:
+    # 6 unique != expected 8)
+    with pytest.raises(Suspend, match="seed cardinality mismatch"):
+        H.assert_seed_disjointness([2_000_000, 2_000_000 + 400])
+
+
+def test_cardinality_guard_suspends_on_control_collision():
+    # rep seeds 5 apart: the control blocks overlap by 15 (305 unique
+    # != expected 320)
+    with pytest.raises(Suspend, match="seed cardinality mismatch"):
+        H.assert_seed_disjointness([3_000_000, 3_000_000 + 5])
+
+
+def test_cardinality_guard_counts_scale_with_rep_count():
+    # a single repetition must expect exactly its own domain sizes
+    report = H.assert_seed_disjointness([7_000_000])
+    assert report["expected_cardinality"] == {"arms": 160, "probes": 4,
+                                              "controls": 20}
+
+
 # ---- full engine diffs for ALL arms (review correction #2) ----
 def test_arm_engine_diff_recorded_for_t_c2_and_c1():
     base = _tiny()
