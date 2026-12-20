@@ -276,6 +276,110 @@ def test_shuffled_control_raises_when_a1_edge_changes(monkeypatch):
                                object(), None, None, led, commit, _noop_log)
 
 
+# ---- seed domains: distinct, verified-disjoint (review correction #1) ----
+def test_control_seed_domain_disjoint_from_arms_and_probes():
+    # the FROZEN rep seeds from the manifest - the complete deterministic
+    # domains across ALL 8 frozen repetitions
+    man = json.loads((ROOT / "results/arc_wp01/bridge_probe_manifest.json")
+                     .read_text())
+    rep_seeds = man["seed_space"]["rep_seeds"]
+    assert len(rep_seeds) == 8
+    rep = assert_disjoint_and_return(rep_seeds)
+    # sanity on the domain sizes: 3 arms share the matched schedule, so
+    # arm seeds are per (episode, trial); control has its own 20/rep
+    assert rep["n_arm_seeds"] == 8 * 8 * 20
+    assert rep["n_probe_seeds"] == 8 * 2 * 2
+    assert rep["n_control_seeds"] == 8 * 20
+
+
+def assert_disjoint_and_return(rep_seeds):
+    arms, probes, controls = H.collect_seed_sets(rep_seeds)
+    assert not (arms & probes), "arm/probe seed collision"
+    assert not (arms & controls), "arm/control seed collision"
+    assert not (probes & controls), "probe/control seed collision"
+    report = H.assert_seed_disjointness(rep_seeds)
+    assert report["disjoint"] is True
+    return report
+
+
+def test_control_offset_collides_with_nothing_in_arm_domain():
+    # the arm domain spans rep_seed + 10_001 .. rep_seed + 80_020 and the
+    # probe domain is rep_seed + 50_4xx/50_8xx; the control domain
+    # rep_seed + 90_001..90_020 must clear both
+    for t in range(1, 21):
+        assert H.control_trial_seed(0, t) == 90_000 + t
+        assert H.control_trial_seed(0, t) > 80_020          # clear of arms
+        assert H.control_trial_seed(0, t) not in {50_400, 50_401,
+                                                  50_800, 50_801}
+    # the OLD domain (rep_seed + 20_000 + t) DID collide - regression guard:
+    old = {20_000 + t for t in range(1, 21)}
+    arms, _, _ = H.collect_seed_sets([0])
+    assert old <= arms  # proves the old domain was inside the arm domain
+
+
+def test_seed_disjointness_verifier_raises_on_collision(monkeypatch):
+    monkeypatch.setattr(H, "CONTROL_SEED_OFFSET", 20_000)  # the old collision
+    with pytest.raises(Suspend, match="seed domain collision"):
+        H.assert_seed_disjointness([0])
+
+
+def test_probe_seeds_use_their_own_domain():
+    # probe seeds sit at +50_4xx/+50_8xx - inside neither the arm-block
+    # arithmetic nor the control domain
+    for ep, k in ((4, 0), (4, 1), (8, 0), (8, 1)):
+        s = H.probe_seed(0, ep, k)
+        assert s == 50_000 + 100 * ep + k
+        assert 50_001 > s or s > 80_020 or s % 10_000 not in range(1, 21)
+
+
+# ---- full engine diffs for ALL arms (review correction #2) ----
+def test_arm_engine_diff_recorded_for_t_c2_and_c1():
+    base = _tiny()
+    rule = object()
+    diffs = {}
+    for arm in ("T", "C2", "C1"):
+        stub = StubRun(_tiny(), NODES, H.arm_plasticity(arm, rule), None,
+                       H.MN9_L, f"rep-{arm}", None)
+        _run_arm(arm, stub, *_ledger())
+        d = H.record_arm_engine_diff(stub, base)
+        diffs[arm] = d
+    # T and C2 trained the non-bridge edge: full diff shows base -> final
+    for arm in ("T", "C2"):
+        assert diffs[arm]["n_edges"] == 1
+        e = diffs[arm]["edges"][0]
+        assert (e["row"], e["col"]) == (0, 1)
+        assert e["base"] == pytest.approx(5.0)
+        assert e["final"] == pytest.approx(25.0)  # +1.0 x 20 trials
+    # C1 (plasticity None): EMPTY diff - measured, not assumed
+    assert diffs["C1"]["n_edges"] == 0
+    assert diffs["C1"]["edges"] == []
+
+
+def test_engine_diff_reports_added_and_removed_edges():
+    base = sparse.lil_matrix((4, 4))
+    base[0, 1] = 5.0
+    base[2, 3] = 1.0
+    base = base.tocsr()
+    now = sparse.lil_matrix((4, 4))
+    now[0, 1] = 9.0      # changed
+    now[1, 2] = 3.0      # added
+    # (2,3) removed entirely
+    now = now.tocsr()
+    d = H.engine_diff(now, base)
+    got = {(e["row"], e["col"]): (e["base"], e["final"]) for e in d}
+    assert got[(0, 1)] == (pytest.approx(5.0), pytest.approx(9.0))
+    assert got[(1, 2)] == (pytest.approx(0.0), pytest.approx(3.0))
+    assert got[(2, 3)] == (pytest.approx(1.0), pytest.approx(0.0))
+    assert len(d) == 3
+
+
+def test_run_repetition_records_diffs_for_every_arm():
+    src = (ROOT / "scripts/arc_wp01_bridge_exec.py").read_text()
+    # the wiring must record a diff per arm via the measured helper
+    assert "record_arm_engine_diff(" in src
+    assert 'for arm in ARMS:\n        out["arms"][arm]["engine_diff"]' in src
+
+
 # ---- amended v5 identities and budget arithmetic ----
 def test_amended_ceiling_and_budget():
     assert H.CEILING["trials"] == 4000

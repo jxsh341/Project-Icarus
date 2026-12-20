@@ -112,6 +112,58 @@ SHARED_EPISODE4_FINAL_PROBE_POINT = True
 GRANT_SCOPE_FROZEN = {"trials": 4000, "probes": 160, "erasure_stages": 0,
                       "repetitions": 8}
 
+# ---- seed domains (REVIEW CORRECTION: distinct, verified-disjoint) ----
+# arms:      rep_seed + 10_000*episode + trial          (protocol formula)
+# probes:    rep_seed + 50_000 + 100*episode + k        (k = 0..1)
+# control:   rep_seed + 90_000 + trial                  (DISTINCT domain - the
+#             former rep_seed + 20_000 + t collided exactly with arm
+#             episode-2 seeds; arm seeds end at +80_020, so +90_0xx is
+#             disjoint from arms AND probes)
+CONTROL_SEED_OFFSET = 90_000
+
+
+def arm_trial_seed(rep_seed, episode, trial):
+    return rep_seed + 10_000 * episode + trial
+
+
+def probe_seed(rep_seed, episode, k):
+    return rep_seed + 50_000 + 100 * episode + k
+
+
+def control_trial_seed(rep_seed, trial):
+    return rep_seed + CONTROL_SEED_OFFSET + trial
+
+
+def collect_seed_sets(rep_seeds):
+    """Complete deterministic seed sets across the frozen repetitions:
+    (arm seeds, probe seeds, shuffled-control seeds)."""
+    arms, probes, controls = set(), set(), set()
+    for s in rep_seeds:
+        for e in range(1, EPISODES_MAX + 1):
+            for t in range(1, TRIALS_PER_EPISODE + 1):
+                arms.add(arm_trial_seed(s, e, t))
+        for ep in (DECISION_EPISODE, EPISODES_MAX):
+            for k in range(PROBES_PER_PAIR):
+                probes.add(probe_seed(s, ep, k))
+        for t in range(1, TRIALS_PER_EPISODE + 1):
+            controls.add(control_trial_seed(s, t))
+    return arms, probes, controls
+
+
+def assert_seed_disjointness(rep_seeds):
+    """Review correction #1: verify ALL control seeds are disjoint from ALL
+    experimental-arm seeds and probe seeds across the frozen repetitions
+    (pure set arithmetic over the complete deterministic domains)."""
+    arms, probes, controls = collect_seed_sets(rep_seeds)
+    ap, ac, pc = arms & probes, arms & controls, probes & controls
+    if ap or ac or pc:
+        raise Suspend(
+            "seed domain collision: "
+            f"arms&probes={sorted(ap)[:5]} arms&control={sorted(ac)[:5]} "
+            f"probes&control={sorted(pc)[:5]}")
+    return {"n_arm_seeds": len(arms), "n_probe_seeds": len(probes),
+            "n_control_seeds": len(controls), "disjoint": True}
+
 
 def full_recipe_sha(m) -> str:
     """FULL untruncated sha256 over the weight_matrix_hash byte recipe
@@ -211,6 +263,24 @@ def verify_grant(grant_path: Path):
         return False, ("grant signature verification FAILED "
                        f"({r.stderr.decode(errors='replace').strip()[:200]})")
     return True, grant
+
+
+def engine_diff(matrix, base_m, final_key="final"):
+    """FULL engine diff vs baseline (measured, never hardcoded): every
+    changed/added/removed edge with its baseline and final weight."""
+    delta = (matrix != base_m).tocoo()
+    return sorted(
+        ({"row": int(r), "col": int(c),
+          "base": float(base_m[r, c]), final_key: float(matrix[r, c])}
+         for r, c in zip(delta.row, delta.col)),
+        key=lambda d: (d["row"], d["col"]))
+
+
+def record_arm_engine_diff(tr, base_m):
+    """P3 (review correction #2): complete changed/added/removed edge diff
+    with baseline and final weights, recorded for EVERY experimental arm."""
+    edges = engine_diff(tr.matrix, base_m, final_key="final")
+    return {"n_edges": len(edges), "edges": edges}
 
 
 def pair_statistic(vals):
@@ -330,7 +400,7 @@ def run_shuffled_control(rep_name, rep_seed, node_ids, base_m, rank_a, rule0,
         ledger["trials"] += 1
         commit_ledger()
         spec = (dataclasses.replace(
-            spec_template, trial=t, seed=rep_seed + 20_000 + t,
+            spec_template, trial=t, seed=control_trial_seed(rep_seed, t),
             cue_body_ids=(node_ids[cue_idx],))
             if spec_template is not None else None)
         rec = tr.run_trial(spec)
@@ -345,26 +415,21 @@ def run_shuffled_control(rep_name, rep_seed, node_ids, base_m, rank_a, rule0,
     a1_now = {e: float(tr.matrix[e]) for e in rank_a}
     a1_base = {e: float(base_m[e]) for e in rank_a}
     a1_ok = a1_now == a1_base
-    # full engine diff: every edge whose weight differs (changed/added/removed)
-    delta = (tr.matrix != base_m).tocoo()
-    engine_diff = sorted(
-        ({"row": int(r), "col": int(c),
-          "base": float(base_m[r, c]), "control": float(tr.matrix[r, c])}
-         for r, c in zip(delta.row, delta.col)),
-        key=lambda d: (d["row"], d["col"]))
+    # full engine diff (measured): every edge whose weight differs
+    diff_edges = engine_diff(tr.matrix, base_m, final_key="control")
     result = {"cue_presented_body": node_ids[cue_idx],
               "bridge_weight_after": bridge_now,
               "bridge_bit_identical": bridge_ok,
               "a1_bit_identical": a1_ok,
-              "engine_diff_n_edges": len(engine_diff),
-              "engine_diff_edges": engine_diff}
+              "engine_diff_n_edges": len(diff_edges),
+              "engine_diff_edges": diff_edges}
     log({"event": "p3_shuffled_control", "rep": rep_name,
          "bridge_ok": bridge_ok, "a1_ok": a1_ok,
-         "engine_diff_n": len(engine_diff)})
+         "engine_diff_n": len(diff_edges)})
     if not (bridge_ok and a1_ok):
         raise Suspend(f"shuffled-control invariance violation in {rep_name}: "
                       f"bridge_ok={bridge_ok} a1_ok={a1_ok} "
-                      f"engine_diff_n={len(engine_diff)} (measured, not "
+                      f"engine_diff_n={len(diff_edges)} (measured, not "
                       f"hardcoded - suspension pending adjudication)")
     return result
 
@@ -384,7 +449,7 @@ def run_arm_trials(tr, arm, stats, rep_name, rep_seed, ep_lo, ep_hi,
             commit_ledger()
             spec = (dataclasses.replace(
                 spec_template, trial=(e - 1) * TRIALS_PER_EPISODE + t,
-                seed=rep_seed + 10_000 * e + t)
+                seed=arm_trial_seed(rep_seed, e, t))
                 if spec_template is not None else None)
             rec = tr.run_trial(spec)
             w_bridge = float(tr.matrix[bridge_edge])
@@ -454,7 +519,7 @@ def run_repetition(rep_name, rep_seed, node_ids, base_m, rank_a, rule0,
         tr = kept[arm]
         stat, both = probe_pair(
             tr.matrix, node_ids, lif_params, arm,
-            rep_seed + 50_000 + 100 * episode, f"e{episode}",
+            probe_seed(rep_seed, episode, 0), f"e{episode}",
             ledger, commit_ledger, log)
         out["arms"][arm]["probe_points"][f"e{episode}"] = both
         out["arms"][arm]["bridge_weight_final"] = float(tr.matrix[bridge_edge])
@@ -490,6 +555,12 @@ def run_repetition(rep_name, rep_seed, node_ids, base_m, rank_a, rule0,
     out["stopped_at_decision"] = final_point == f"e{DECISION_EPISODE}"
     out["final_probe_point"] = final_point
     out["final_stats"] = final_stats  # pair-minimum per arm (P2/P4 statistic)
+    # ---- P3 full engine diffs for ALL THREE experimental arms (review
+    # correction #2): complete changed/added/removed edge diffs with baseline
+    # and final weights, measured against the baseline matrix ----
+    for arm in ARMS:
+        out["arms"][arm]["engine_diff"] = record_arm_engine_diff(
+            kept[arm], base_m)
     # ---- P3 shuffled-presentation control (amended protocol v5) ----
     out["shuffled_control"] = run_shuffled_control(
         rep_name, rep_seed, node_ids, base_m, rank_a, rule0,
@@ -555,10 +626,17 @@ def main() -> int:
     # verification, nothing hardcoded.
 
     seeds = load_frozen_seeds()
+    # ---- seed-domain disjointness (review correction #1): verified over the
+    # COMPLETE deterministic domains of ALL frozen repetitions before any
+    # trial launches ----
+    seed_report = assert_seed_disjointness(
+        seeds["calibration"] + seeds["validation"])
+    print("seed disjointness:", seed_report, flush=True)
     verdict = {
         "package": "ICARUS-ARC 2.0 / BRIDGE-TRAINING PROBE",
         "combined_digest": BRIDGE_COMBINED,
         "supersedes_combined_digest": V4_SUPERSEDED_COMBINED,
+        "seed_disjointness": seed_report,
         "ceiling": CEILING, "per_rep": [], "per_repetition": []}
     try:
         for split in ("calibration", "validation"):
@@ -579,7 +657,9 @@ def main() -> int:
                                           rep["shuffled_control"].items()
                                           if k != "engine_diff_edges"},
                      "shuffled_control_engine_diff_n":
-                         rep["shuffled_control"]["engine_diff_n_edges"]})
+                         rep["shuffled_control"]["engine_diff_n_edges"],
+                     "arm_engine_diff_n": {a: rep["arms"][a]["engine_diff"]["n_edges"]
+                                           for a in ARMS}})
                 print(f"{rep_name} complete: "
                       f"final={rep['final_stats']} "
                       f"stopped_at_decision={rep['stopped_at_decision']} "
@@ -627,7 +707,11 @@ def main() -> int:
                                         "REQUIRED, full engine diff vs "
                                         "baseline recorded in each rep "
                                         "record; any deviation is an "
-                                        "incident, never hardcoded")},
+                                        "incident, never hardcoded"),
+                   "arm_engine_diffs": ("FULL changed/added/removed edge "
+                                        "diffs with baseline and final "
+                                        "weights recorded for T, C2 and C1 "
+                                        "in every repetition (measured)")},
             "P4": p4}
         verdict["interpretation_table"] = {
             "P2_passes": "B expression is demonstrated under the tested training conditions",
