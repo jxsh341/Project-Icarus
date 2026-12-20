@@ -65,10 +65,28 @@ from fly.plasticity import (HebbianRule, PlasticityConfig, PlasticityGuard,  # n
                             Semantics, StabilityThresholds)
 from fly.training import TrainingRun  # noqa: E402
 
-# reusable, already-reviewed primitives from the B1 harness (unmodified)
+# reusable, already-reviewed primitives from the B1 harness (unmodified).
+# NOTE: b1_exec.r1ck_digest is deliberately NOT imported - it uses a
+# DIFFERENT recipe (pipe-joined, OS-native paths) than the bridge freeze
+# script (newline-joined, POSIX paths). Verify against the bridge frozen
+# record with r1ck_digest_freeze() below ONLY.
 from arc_wp01_b1_exec import (ExecutionLock, Suspend, _pid_alive,  # noqa: E402
-                              canonical_grant_body, edge_sha, edges_of,
-                              r1ck_digest)
+                              canonical_grant_body, edge_sha, edges_of)
+
+
+def r1ck_digest_freeze(r1ck: Path) -> str:
+    """R1CK directory digest in EXACTLY the bridge freeze script's recipe
+    (newline-joined 'relative_posix_path:sha256' per file). The recorded
+    frozen manifest value (558c2ce6...e4ade) was computed with THIS recipe;
+    b1_exec.r1ck_digest (pipe-joined, OS-native paths) yields a different
+    digest over IDENTICAL content and must never be used against the
+    bridge frozen record (dry-run finding, fixed)."""
+    parts = []
+    for p in sorted(r1ck.rglob("*")):
+        if p.is_file():
+            parts.append(f"{p.relative_to(r1ck).as_posix()}:"
+                         f"{hashlib.sha256(p.read_bytes()).hexdigest()}")
+    return hashlib.sha256("\n".join(parts).encode("utf-8")).hexdigest()
 
 MAIN = ROOT.parent / "fly-cognition"
 if not MAIN.exists():
@@ -210,7 +228,7 @@ def preflight(strict: bool = True) -> dict:
     raw_ok = (hashlib.sha256((RUN007 / "connectivity_matrix_signed.npz")
                              .read_bytes()).hexdigest() == RUN007_RAW_NPZ_SHA)
     recipe_ok = full_recipe_sha(pristine) == RUN007_RECIPE_FULL
-    r1ck_ok = r1ck_digest(R1CK) == R1CK_DIR_DIGEST
+    r1ck_ok = r1ck_digest_freeze(R1CK) == R1CK_DIR_DIGEST
     node_ids = np.load(RUN007 / "connectivity_nodes.npy").tolist()
     rule0 = HebbianRule(PlasticityConfig(eta=1e-4, semantics=Semantics.V_CLIP,
                                          w_max=766.0))

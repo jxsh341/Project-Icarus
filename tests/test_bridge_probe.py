@@ -461,3 +461,20 @@ def test_no_undefined_names_or_hardcoded_invariance():
     assert "_spec_template" not in src
     assert "not run in this probe" not in src   # the old waiver stays gone
     assert '"a1_bit_identical": True' not in src  # no hardcoded invariance
+
+
+# ---- dry-run finding: R1CK preflight must use the BRIDGE freeze recipe ----
+def test_preflight_r1ck_recipe_matches_the_freeze_recipe():
+    src = (ROOT / "scripts/arc_wp01_bridge_exec.py").read_text()
+    assert "r1ck_digest_freeze(" in src
+    assert "r1ck_digest(R1CK)" not in src, (
+        "b1_exec.r1ck_digest uses a DIFFERENT recipe (pipe-joined, "
+        "OS-native paths) and must never be used against the bridge "
+        "frozen record (dry-run finding)")
+    # live (read-only hashing): the freeze recipe reproduces the recorded
+    # frozen manifest digest over the CURRENT on-disk content
+    main_dir = ROOT.parent / "fly-cognition"
+    if not main_dir.exists():
+        main_dir = ROOT
+    r1ck = main_dir / "results/phase2/taskB_r1/ckpt_l1_gng521_feed_0"
+    assert H.r1ck_digest_freeze(r1ck) == H.R1CK_DIR_DIGEST

@@ -1,0 +1,221 @@
+{
+ "authorization": "dry-run validation ONLY; no experimental execution; no substrate change; B1 closed",
+ "protocol_digest": "630ddfe7d035f3194c12d821747983a43e465a183ace85ef1b75b76514ef6fcd",
+ "preflight_real_readonly": {
+  "protocol": "OK",
+  "run007_raw_npz": "OK",
+  "run007_recipe_full": "OK",
+  "r1ck": "OK",
+  "rank_a": "OK"
+ },
+ "seed_domains_frozen": {
+  "n_arm_seeds": 1280,
+  "n_probe_seeds": 32,
+  "n_control_seeds": 160,
+  "expected_cardinality": {
+   "arms": 1280,
+   "probes": 32,
+   "controls": 160
+  },
+  "disjoint": true
+ },
+ "window_finding": {
+  "finding": "PROTOCOL GAP: the frozen bridge protocol does not pin TrialSpec.window_hops; the engine default (1) restricts observation to cue-incident edges, under which the bridge 919942->12364 is NOT eligible and P1 (bridge strengthening) is impossible by mechanism. window_hops=2 (the registered mechanism-experiment arm) makes the bridge leg-2 eligible (cue-gated). Adjudication REQUIRED before any execution; the frozen protocol was NOT modified.",
+  "window1_bridge_moved": false,
+  "window1_diff": [
+   {
+    "row": 0,
+    "col": 1,
+    "base": 40.0,
+    "final": 40.6882
+   },
+   {
+    "row": 0,
+    "col": 2,
+    "base": 40.0,
+    "final": 40.6882
+   },
+   {
+    "row": 0,
+    "col": 14,
+    "base": 40.0,
+    "final": 40.6882
+   }
+  ],
+  "window2_bridge_base_final": [
+   7.0,
+   7.666
+  ],
+  "window2_diff_n": 8
+ },
+ "synthetic_pipeline": {
+  "completed": true,
+  "stopped_at_decision": false,
+  "final_probe_point": "e8",
+  "episodes_per_arm": {
+   "T": 8,
+   "C2": 8,
+   "C1": 8
+  },
+  "matched_exposure_identical_schedules": true,
+  "final_stats": {
+   "T": 41.0,
+   "C2": 41.0,
+   "C1": 5.0
+  },
+  "probes_used": 12,
+  "trials_used": 500,
+  "per_arm_engine_diff_n": {
+   "T": 8,
+   "C2": 7,
+   "C1": 0
+  },
+  "c2_clamp_restored_nonzero_pre": true,
+  "c1_bridge_untouched": true,
+  "shuffled_control": {
+   "cue_presented_body": 802,
+   "bridge_weight_after": 7.0,
+   "bridge_bit_identical": true,
+   "a1_bit_identical": true,
+   "engine_diff_n_edges": 0
+  },
+  "shuffled_control_engine_diff_n": 0,
+  "wall_seconds": 227.8
+ },
+ "negative_control_c1_unchanged": {
+  "suspended": true
+ },
+ "negative_control_a1_incident": {
+  "suspended": true
+ },
+ "negative_control_shuffled_control_violation": {
+  "suspended": true
+ },
+ "negative_control_trial_ceiling": {
+  "suspended": true
+ },
+ "probe_pre_launch_ledger_durability": {
+  "counted_and_committed_before_launch": true,
+  "pair_statistic_min": 50.0
+ },
+ "negative_control_execution_gate": {
+  "refused": true,
+  "rc": 4
+ },
+ "negative_control_forged_grant": {
+  "refused": true,
+  "reason": "grant body hash mismatch (grant modified after signing)"
+ },
+ "grant_signature_mechanics": {
+  "honest_signature_verifies": true,
+  "tampered_body_refused": true,
+  "note": "mechanics demonstrated with a LOCALLY generated demo keypair; the REAL gate uses the approver's key pinned at authorization time - PINNED_SIGNER is None until then and the gate REFUSES without a pinned key"
+ },
+ "negative_control_concurrent_lock": {
+  "second_holder_refused": true
+ },
+ "negative_control_stale_lock": {
+  "stolen": true,
+  "dead_pid_was": 28544
+ },
+ "negative_control_stale_lock_race": {
+  "rounds": 10,
+  "all_rounds_exactly_one_winner": true,
+  "loser_refusal_names_winner_pid_all_rounds": true,
+  "PASS": true,
+  "rounds_detail": [
+   {
+    "round": 0,
+    "exactly_one_acquirer": true,
+    "winner_token_retained": true,
+    "loser_refusal_names_winner_pid": true
+   },
+   {
+    "round": 1,
+    "exactly_one_acquirer": true,
+    "winner_token_retained": true,
+    "loser_refusal_names_winner_pid": true
+   },
+   {
+    "round": 2,
+    "exactly_one_acquirer": true,
+    "winner_token_retained": true,
+    "loser_refusal_names_winner_pid": true
+   },
+   {
+    "round": 3,
+    "exactly_one_acquirer": true,
+    "winner_token_retained": true,
+    "loser_refusal_names_winner_pid": true
+   },
+   {
+    "round": 4,
+    "exactly_one_acquirer": true,
+    "winner_token_retained": true,
+    "loser_refusal_names_winner_pid": true
+   },
+   {
+    "round": 5,
+    "exactly_one_acquirer": true,
+    "winner_token_retained": true,
+    "loser_refusal_names_winner_pid": true
+   },
+   {
+    "round": 6,
+    "exactly_one_acquirer": true,
+    "winner_token_retained": true,
+    "loser_refusal_names_winner_pid": true
+   },
+   {
+    "round": 7,
+    "exactly_one_acquirer": true,
+    "winner_token_retained": true,
+    "loser_refusal_names_winner_pid": true
+   },
+   {
+    "round": 8,
+    "exactly_one_acquirer": true,
+    "winner_token_retained": true,
+    "loser_refusal_names_winner_pid": true
+   },
+   {
+    "round": 9,
+    "exactly_one_acquirer": true,
+    "winner_token_retained": true,
+    "loser_refusal_names_winner_pid": true
+   }
+  ]
+ },
+ "negative_control_guard_timeout_cleanup": {
+  "child_outcome": "refused_busy",
+  "refused_with_intended_Suspend": true,
+  "not_masked_by_OSError": true,
+  "reason": "guard lock busy: C:\\Users\\user\\arc-wp01-worktree\\results\\arc_wp01\\bridge_probe_dryrun_artifacts\\busy_guard.lock.guard"
+ },
+ "real_ledger_isolation": {
+  "real_exec_root_created_by_dryrun": false,
+  "dryrun_ledger": {
+   "trials": 541,
+   "probes": 12,
+   "erasure_stages": 0,
+   "attempts": 1
+  },
+  "ceiling_respected": true
+ },
+ "harness_mechanics": {
+  "preflight_real_readonly_all_ok": true,
+  "seed_domains_exact_and_disjoint": true,
+  "pipeline_completed_matched_exposure": true,
+  "per_arm_engine_diffs_recorded": true,
+  "c2_clamp_demonstrated_with_real_dynamics": true,
+  "window_finding_demonstrated_and_recorded": true,
+  "c1_bridge_untouched": true,
+  "shuffled_control_measured_pass": true,
+  "negative_controls_fail_closed": true,
+  "probe_pre_launch_durability": true,
+  "grant_signature_mechanics": true,
+  "ledger_isolation_and_ceiling": true
+ },
+ "harness_mechanics_PASS": true,
+ "DRYRUN_VERDICT": "HARNESS MECHANICS VALIDATED for the bridge-training probe (protocol v5 630ddfe7d035f319...): synthetic repetition pipeline complete with matched exposure and the episode-4 shared-probe-point logic; per-arm engine diffs and the measured shuffled control demonstrated; all fail-closed negative controls fired; grant-gate refusal re-confirmed. ONE PROTOCOL GAP FOUND AND RECORDED (window_finding): the frozen protocol does not pin TrialSpec.window_hops - at the engine default (1) the bridge is NOT eligible for strengthening and P1 is impossible by mechanism; window_hops=2 (registered mechanism arm) makes it leg-2 eligible. Explicit protocol adjudication REQUIRED before any execution; the frozen protocol was NOT modified. A mechanics PASS here does NOT authorize the experiment - execution requires a separate cryptographically verified grant binding the v5 digest and frozen scope."
+}
