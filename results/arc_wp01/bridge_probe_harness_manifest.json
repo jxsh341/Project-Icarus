@@ -1,6 +1,6 @@
 {
  "package": "ICARUS-ARC 2.0 / BRIDGE-TRAINING PROBE - HARNESS IMPLEMENTATION IDENTITY",
- "status": "FROZEN IMPLEMENTATION IDENTITY (v5) - SUBMITTED FOR HARNESS REVIEW; NO EXECUTION AUTHORIZED; execution requires a separate cryptographic grant bound to the AMENDED combined digest 630ddfe7d035f3194c12d821747983a43e465a183ace85ef1b75b76514ef6fcd (supersedes 940c04fa82991dea941b3498620a2c5367e0f06dbaf05fb08fb74e0804ae9424)",
+ "status": "FROZEN IMPLEMENTATION IDENTITY (v6) - SUBMITTED FOR FINAL MANIFEST CONSISTENCY CHECK; NO EXECUTION AUTHORIZED; execution requires a separate cryptographic grant bound to the v6 combined digest 4e55ac1ea17eab559362ea9f9b65a7cd03433884d885dd8e41179bcd9134e7fd (supersedes v5 630ddfe7d035f3194c12d821747983a43e465a183ace85ef1b75b76514ef6fcd, which superseded v4 940c04fa82991dea941b3498620a2c5367e0f06dbaf05fb08fb74e0804ae9424)",
  "protocol_combined_digest": "4e55ac1ea17eab559362ea9f9b65a7cd03433884d885dd8e41179bcd9134e7fd",
  "implementation_binding": {
   "files": {
