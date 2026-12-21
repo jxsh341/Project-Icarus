@@ -1,13 +1,14 @@
 # Bridge-Training Probe — Frozen Preregistration
 
-**Status: FROZEN v5 (AMENDED) — NOT EXECUTED; execution requires a separate explicit
-authorization naming THIS combined binding digest. v4 (cf36fc0) was frozen and verified;
-v5 implements the reviewer's approved-in-principle amendment (P3 shuffled-control budget
-3,840 → 4,000 trials + arm-construction correction) and SUPERSEDES the v4 combined digest
-`940c04fa…e424`. No simulations, launches, or substrate changes are authorized by the
-freeze. The controlling representation is `results/arc_wp01/bridge_probe_protocol.json`
-(JSON controls on any disagreement; disagreement = protocol INVALID, re-freeze required,
-no execution under either representation). B1 remains closed; the qualified D1 diagnosis
+**Status: FROZEN v6 (AMENDED) — NOT EXECUTED; execution requires a separate explicit
+authorization naming THIS combined binding digest. v6 (this freeze) implements the
+reviewer's window ruling: `TrialSpec.window_hops = 2` is EXPLICITLY PINNED for ALL
+THREE arms, with the dry-run window finding recorded as the rationale. It SUPERSEDES
+the v5 combined digest `630ddfe7…ef6fcd` (which superseded v4 `940c04fa…e424`). No
+simulations, launches, or substrate changes are authorized by the freeze. The
+controlling representation is `results/arc_wp01/bridge_probe_protocol.json` (JSON
+controls on any disagreement; disagreement = protocol INVALID, re-freeze required, no
+execution under either representation). B1 remains closed; the qualified D1 diagnosis
 (2d30859) is the accepted scientific conclusion this probe builds on.**
 
 ---
@@ -66,6 +67,18 @@ runs three matched arms with identical B-presentation schedules and seeds:
   plasticity = None. C2's clamp to 7.0 is applied after EVERY C2 trial and verified; C1's
   unchanged weight is checked separately (a deviation is an incident, never silently
   clamped).
+- **Observation window (v6, pinned):** `TrialSpec.window_hops = 2` for **all three
+  arms** — identical observation window everywhere; matched exposure unaffected.
+  Mechanism: leg-1 (cue-incident) observations exactly as at window 1, PLUS the
+  certified engine's registered **cue-gated leg-2** eligibility — edges (m → n) where
+  m is a cue 1-hop target and n is a 1-hop target of m, potentiated at the CUE's firing
+  rate (not open-ended 2-hop eligibility). Rationale (dry-run finding, reviewer ruling
+  2026-12-19): the central hypothesis requires strengthening the EXISTING bridge
+  919942 → 12364; that edge is leg 2 from the cue (D1 route 14094 → 919942 → 12364 →
+  10331), and at window_hops = 1 (engine default, previously unpinned) the bridge is
+  NOT eligible — P1 would be impossible by mechanism (synthetic demonstration:
+  window-1 bridge unchanged, window-2 bridge 7.0 → 7.666 in one trial). Engine
+  machinery otherwise unmodified; the 41.5 Hz criterion remains untuned.
 - **Shuffled-presentation control (v5, P3):** ONE 20-trial episode per repetition
   (8 total, 160 trials) on a THROWAWAY copy of the base matrix — never merged into any
   arm — with plasticity ENABLED and the cue replaced by a deterministic shuffled

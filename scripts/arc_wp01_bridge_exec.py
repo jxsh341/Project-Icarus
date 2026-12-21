@@ -1,12 +1,14 @@
-"""BRIDGE-TRAINING PROBE harness - frozen protocol v5 (AMENDED)
-630ddfe7d035f3194c12d821747983a43e465a183ace85ef1b75b76514ef6fcd.
+"""BRIDGE-TRAINING PROBE harness - frozen protocol v6 (AMENDED)
+4e55ac1ea17eab559362ea9f9b65a7cd03433884d885dd8e41179bcd9134e7fd.
 
 IMPLEMENTATION-IDENTITY CANDIDATE (to be frozen at harness review; no
-execution is authorized by this file's existence). v5 supersedes the v4
-combined digest 940c04fa82991dea941b3498620a2c5367e0f06dbaf05fb08fb74e0804ae9424
-per the approved-in-principle amendment (P3 shuffled-control budget + arm
-construction); the amended identity requires fresh review before any
-execution authorization.
+execution is authorized by this file's existence). v6 supersedes the v5
+combined digest 630ddfe7d035f3194c12d821747983a43e465a183ace85ef1b75b76514ef6fcd
+per the reviewer's window ruling: TrialSpec.window_hops=2 EXPLICITLY PINNED
+for ALL arms (the dry-run window finding: at the engine default 1 the
+leg-2 bridge edge is not eligible and P1 is impossible by mechanism).
+The v6 identity requires independent verification before any execution
+authorization.
 
 Design (controlling JSON results/arc_wp01/bridge_probe_protocol.json):
   - 8 repetitions (4 calibration + 4 validation), fresh R1CK start each,
@@ -95,12 +97,15 @@ RUN007 = MAIN / "data/processed/neuprint_snapshots/run-007"
 R1CK = MAIN / "results/phase2/taskB_r1/ckpt_l1_gng521_feed_0"
 OUT = ROOT / "results/arc_wp01/bridge_probe"
 
-# ---- frozen protocol identity (AMENDED v5; supersedes 940c04fa... per the
-# approved-in-principle P3 amendment + arm-construction correction) ----
-BRIDGE_COMBINED = "630ddfe7d035f3194c12d821747983a43e465a183ace85ef1b75b76514ef6fcd"
-BRIDGE_MD = "bc01eff7cf346fb4d589610abf2f2c7a731f5a21f01eb2993af28519c3f137a3"
-BRIDGE_JSON = "7559822d11f8e89a8935bb9ffb46489060c422d11a9ef5602c30e4d8adc30fe8"
+# ---- frozen protocol identity (AMENDED v6; supersedes 630ddfe7... (v5),
+# which superseded 940c04fa... (v4) - per the reviewer's window ruling:
+# TrialSpec.window_hops = 2 EXPLICITLY PINNED for ALL arms) ----
+BRIDGE_COMBINED = "4e55ac1ea17eab559362ea9f9b65a7cd03433884d885dd8e41179bcd9134e7fd"
+BRIDGE_MD = "0fd0105fa389a4e0354ee3ed508ea66315600f369d337245380a16c042e139b7"
+BRIDGE_JSON = "cd583e9f1e8e3464e277f05667735d2d4f56f3342da3ad3e23486ba2dd829241"
+V5_SUPERSEDED_COMBINED = "630ddfe7d035f3194c12d821747983a43e465a183ace85ef1b75b76514ef6fcd"
 V4_SUPERSEDED_COMBINED = "940c04fa82991dea941b3498620a2c5367e0f06dbaf05fb08fb74e0804ae9424"
+WINDOW_HOPS_PINNED = 2  # v6: leg-1 (cue-incident) + cue-gated leg-2; ALL arms
 RUN007_RAW_NPZ_SHA = "48d01c780b07d3dd8d5bc6e8d86cc8bd224d82e74cd026ec42e286aef639dfc1"
 RUN007_RECIPE_FULL = "384406e9278ae0c06a6dbb26e5aef9b8dc2bf1b008f436d521a5c002cdde0b9e"
 R1CK_DIR_DIGEST = "558c2ce6209e2cf482c3744bc09f928a29a5d337f61ad2f270bc39ebb9ce4ade"
@@ -636,9 +641,16 @@ def main() -> int:
     assert edge_sha(rank_a) == RANK_A_SHA_EXPECTED and len(rank_a) == 25
 
     from fly.training import TrialSpec
+    # v6: window_hops=2 EXPLICITLY PINNED for ALL arms (reviewer ruling) -
+    # leg-1 (cue-incident) + cue-gated leg-2 eligibility; the ONLY window
+    # under which the bridge 919942->12364 (leg-2) can strengthen. Never
+    # rely on the engine default (1) - that made P1 impossible by mechanism
+    # (dry-run window finding).
     spec_template = TrialSpec(
         trial=0, seed=0, cue_body_ids=(CUE_B,), drive_body_ids=(),
-        drive2_body_ids=(), r_cue_hz=200.0, r_drive_hz=0.0, r_drive2_hz=0.0)
+        drive2_body_ids=(), r_cue_hz=200.0, r_drive_hz=0.0, r_drive2_hz=0.0,
+        window_hops=WINDOW_HOPS_PINNED)
+    assert spec_template.window_hops == 2
 
     OUT.mkdir(parents=True, exist_ok=True)
     log_path = OUT / "exec_log.jsonl"
@@ -674,7 +686,8 @@ def main() -> int:
     verdict = {
         "package": "ICARUS-ARC 2.0 / BRIDGE-TRAINING PROBE",
         "combined_digest": BRIDGE_COMBINED,
-        "supersedes_combined_digest": V4_SUPERSEDED_COMBINED,
+        "supersedes_combined_digest": V5_SUPERSEDED_COMBINED,
+        "supersede_chain": [V4_SUPERSEDED_COMBINED, V5_SUPERSEDED_COMBINED],
         "seed_disjointness": seed_report,
         "ceiling": CEILING, "per_rep": [], "per_repetition": []}
     try:

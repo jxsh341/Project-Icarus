@@ -1,16 +1,19 @@
 {
  "package": "ICARUS-ARC 2.0 / BRIDGE-TRAINING PROBE",
- "status": "FROZEN v5 (AMENDED: P3 shuffled-control budget + arm-construction correction) - NOT EXECUTED; execution requires a separate explicit authorization naming THIS combined binding digest; supersedes the v4 combined digest 940c04fa82991dea941b3498620a2c5367e0f06dbaf05fb08fb74e0804ae9424",
+ "status": "FROZEN v6 (AMENDED: window_hops=2 explicitly pinned for ALL arms) - NOT EXECUTED; execution requires a separate explicit authorization naming THIS combined binding digest; supersedes the v5 combined digest 630ddfe7d035f3194c12d821747983a43e465a183ace85ef1b75b76514ef6fcd",
  "amendment": {
-   "version": "v5 (amendment 1)",
-   "approved_in_principle": "reviewer directive 2026-12-19: P3 amendment approved-in-principle (trial ceiling 3,840 -> 4,000 with one 20-trial shuffled-presentation control per repetition on a throwaway copy) and the C2/arm-construction correction; THIS re-freeze implements that directive and requires fresh review before any execution authorization",
-   "changes_from_v4": [
-     "ceilings.trials 3840 -> 4000 (adds 8 x 20 = 160 shuffled-control trials; the three arms' budget 160 x 3 x 8 = 3,840 is UNCHANGED)",
-     "P3 shuffled-presentation control is now fully specified and budgeted (design.shuffled_control): deterministic shuffled cue, plasticity ENABLED, throwaway copy, MEASURED verification - bridge edge, all 25 A1 edges, and the full engine diff vs baseline; nothing hardcoded",
-     "arm construction stated explicitly: T and C2 receive the frozen plasticity rule; C1 receives None (construction correction)",
-     "all other criteria, ceilings (probe schedule 96 <= 160 hard), seeds, substrate identity, incidents and isolation UNCHANGED from v4"
+   "version": "v6 (amendment 2)",
+   "approved_by": "reviewer ruling 2026-12-19: window_hops = 2 (adjudicated after the dry-run window finding); the mechanism experiment is intended to test whether training can strengthen the existing 919942->12364 bridge, that edge is leg 2 from the cue, and with window_hops=1 the engine cannot make it eligible - the experiment would be structurally incapable of testing its central hypothesis regardless of the observed readout",
+   "changes_from_v5": [
+     "design.window_hops: TrialSpec.window_hops = 2 EXPLICITLY PINNED for ALL THREE arms (T, C2, C1) - identical observation window everywhere, matched exposure unaffected",
+     "no other mechanism, threshold, seed, substrate, or stopping-rule changes; ceilings 4,000 trials / 160 probes / 0 erasures UNCHANGED; arm construction, P3 shuffled control, and all criteria UNCHANGED from v5",
+     "rationale and dry-run finding recorded (design.window_hops.rationale): at window_hops=1 the engine observes leg-1 (cue-incident) coincidences only, under which the leg-2 bridge edge is NOT eligible and P1 is impossible by mechanism (demonstrated on synthetic during the dry run: window-1 bridge unchanged, window-2 bridge 7.0 -> 7.666 in one trial)"
    ],
-   "supersedes_combined_digest": "940c04fa82991dea941b3498620a2c5367e0f06dbaf05fb08fb74e0804ae9424"
+   "supersedes_combined_digest": "630ddfe7d035f3194c12d821747983a43e465a183ace85ef1b75b76514ef6fcd",
+   "supersede_chain": [
+     "940c04fa82991dea941b3498620a2c5367e0f06dbaf05fb08fb74e0804ae9424 (v4 -> v5: P3 control budget + arm construction)",
+     "630ddfe7d035f3194c12d821747983a43e465a183ace85ef1b75b76514ef6fcd (v5 -> v6: window_hops=2 pinned)"
+   ]
  },
  "execution_authorized": false,
  "protocol_doc": "docs/arc_wp01/BRIDGE_TRAINING_PREREG.md",
@@ -32,6 +35,13 @@
      "C1_sham": "engine plasticity DISABLED; nothing changes",
      "construction_rule": "T and C2 are constructed with the frozen plasticity rule (eta=1e-4 V_CLIP w_max=766); C1 is constructed with plasticity=None; C2's clamp is applied after EVERY C2 trial and verified; C1's unchanged weight is checked separately (a deviation is an incident, never silently clamped)",
      "matched_exposure": "all three arms of a repetition ALWAYS run the identical episode schedule - NO arm-level stopping; exposure histories never diverge within a repetition"
+   },
+   "window_hops": {
+     "value": 2,
+     "pinned": "v6 amendment: TrialSpec.window_hops = 2 EXPLICITLY PINNED for ALL THREE arms (T, C2, C1) - identical observation window everywhere; matched exposure unaffected",
+     "mechanism": "leg-1: cue-incident edges (cue -> its 1-hop targets) exactly as at window 1; leg-2 (ADDED): edges (m -> n) where m is a cue 1-hop target and n is a 1-hop target of m, potentiation gated on the CUE's own firing rate (cue-gated leg-2, NOT open-ended 2-hop eligibility) - the certified engine's registered mechanism-experiment arm, engine machinery otherwise UNMODIFIED",
+     "rationale": "the central hypothesis requires strengthening the EXISTING bridge 919942->12364; that edge is leg 2 from the cue (D1 route 14094->919942->12364->10331, with 919942 a cue 1-hop target in run-007); at window_hops=1 (engine default, previously unpinned in the protocol) the bridge is NOT eligible and P1 is impossible by mechanism (dry-run synthetic demonstration: window-1 bridge unchanged, window-2 bridge 7.0 -> 7.666 in one trial)",
+     "effect_on_controls": "C2 remains identical training except the bridge is clamped to 7.0 after every trial (leg-2 strengthening of the bridge is clamped, all other leg-1/leg-2 strengthening proceeds); C1 plasticity disabled (nothing changes); the shuffled control is unaffected (its cue is not 919942 and its leg-2 set does not touch the bridge or the A1 footprint - verified measured)"
    },
    "shuffled_control": {
      "purpose": "P3 presentation-specificity control: the same engine, plasticity ENABLED, same episode length, but the cue replaced by a deterministic shuffled selection - the bridge and A1 footprint must survive untouched",
@@ -94,7 +104,7 @@
    "requirements": "preserve the certified engine unmodified; enforce all recorded substrate hashes at preflight; enforce ceilings with the cumulative ledger; implement the frozen criteria without interpretation"
  },
  "provenance": {
-   "draft_lineage": "v1 ff44b35 -> corrections 8ec18ae -> statistical corrections d2808a7 -> bounded interpretation table cf36fc0 (freeze approval at v4) -> v5 amendment (P3 control budget 4,000 trials + arm-construction correction; supersedes 940c04fa...)",
+   "draft_lineage": "v1 ff44b35 -> corrections 8ec18ae -> statistical corrections d2808a7 -> bounded interpretation table cf36fc0 (freeze approval at v4) -> v5 amendment (P3 control budget 4,000 trials + arm-construction correction; supersedes 940c04fa...) -> v6 amendment (window_hops=2 explicitly pinned for ALL arms per the reviewer ruling after the dry-run window finding; supersedes 630ddfe7...)",
    "builds_on": "qualified D1 diagnosis 2d30859; B1 execution 5467faf (closed, terminal D1 negative)",
    "b1_status": "CLOSED - complete; terminal D1 negative unchanged; this probe does not reopen it",
    "authorization_boundary": "this freeze authorizes NOTHING except the frozen identity; execution requires a separate explicit authorization naming THIS combined binding digest"

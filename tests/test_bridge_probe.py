@@ -436,9 +436,11 @@ def test_amended_ceiling_and_budget():
                                     "erasure_stages": 0, "repetitions": 8}
 
 
-def test_frozen_identities_v5():
-    assert H.BRIDGE_COMBINED == ("630ddfe7d035f3194c12d821747983a43e465a183"
-                                 "ace85ef1b75b76514ef6fcd")
+def test_frozen_identities_v6():
+    assert H.BRIDGE_COMBINED == ("4e55ac1ea17eab559362ea9f9b65a7cd03433884d"
+                                 "885dd8e41179bcd9134e7fd")
+    assert H.V5_SUPERSEDED_COMBINED == ("630ddfe7d035f3194c12d821747983a43e4"
+                                        "65a183ace85ef1b75b76514ef6fcd")
     assert H.V4_SUPERSEDED_COMBINED == ("940c04fa82991dea941b3498620a2c5367e0"
                                         "f06dbaf05fb08fb74e0804ae9424")
     assert H.SHARED_EPISODE4_FINAL_PROBE_POINT is True
@@ -446,14 +448,28 @@ def test_frozen_identities_v5():
                        .read_text())
     assert proto["execution_authorized"] is False
     assert proto["ceilings"]["trials"] == 4000
+    assert proto["status"].startswith("FROZEN v6")
     assert proto["amendment"]["supersedes_combined_digest"] == \
-        H.V4_SUPERSEDED_COMBINED
+        H.V5_SUPERSEDED_COMBINED
+    # v6: window_hops=2 pinned for ALL arms
+    assert proto["design"]["window_hops"]["value"] == 2
+    assert "ALL THREE arms" in proto["design"]["window_hops"]["pinned"]
     man = json.loads((ROOT / "results/arc_wp01/bridge_probe_manifest.json")
                      .read_text())
     assert man["combined_binding_digest"] == H.BRIDGE_COMBINED
-    assert man["supersedes"][0]["combined_binding_digest"] == \
-        H.V4_SUPERSEDED_COMBINED
+    assert man["supersedes"][-1]["combined_binding_digest"] == \
+        H.V5_SUPERSEDED_COMBINED
     assert man["execution_authorized"] is False
+
+
+def test_v6_window_hops_pinned_in_the_harness():
+    src = (ROOT / "scripts/arc_wp01_bridge_exec.py").read_text()
+    assert "window_hops=WINDOW_HOPS_PINNED" in src
+    assert "WINDOW_HOPS_PINNED = 2" in src
+    assert "assert spec_template.window_hops == 2" in src
+    assert H.WINDOW_HOPS_PINNED == 2
+    # the pin must come from the protocol ruling, not the engine default
+    assert "r_cue_hz=200.0" in src and "window_hops=WINDOW_HOPS_PINNED" in src
 
 
 def test_no_undefined_names_or_hardcoded_invariance():

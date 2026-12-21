@@ -1,17 +1,19 @@
 {
  "package": "ICARUS-ARC 2.0 / BRIDGE-TRAINING PROBE - HARNESS IMPLEMENTATION IDENTITY",
  "status": "FROZEN IMPLEMENTATION IDENTITY (v5) - SUBMITTED FOR HARNESS REVIEW; NO EXECUTION AUTHORIZED; execution requires a separate cryptographic grant bound to the AMENDED combined digest 630ddfe7d035f3194c12d821747983a43e465a183ace85ef1b75b76514ef6fcd (supersedes 940c04fa82991dea941b3498620a2c5367e0f06dbaf05fb08fb74e0804ae9424)",
- "protocol_combined_digest": "630ddfe7d035f3194c12d821747983a43e465a183ace85ef1b75b76514ef6fcd",
+ "protocol_combined_digest": "4e55ac1ea17eab559362ea9f9b65a7cd03433884d885dd8e41179bcd9134e7fd",
  "implementation_binding": {
   "files": {
-   "scripts/arc_wp01_bridge_exec.py": "2b7e39cbfeaf5c97b2372c78f5e8cff94f668c8d25dbb8bd76c5164851c9ad1e",
+   "scripts/arc_wp01_bridge_exec.py": "929491d5dff4e40c743ae0c63e588f1141640c40eadc1a4fc796a0c8cc52fb49",
    "scripts/arc_wp01_b1_exec.py (imported primitives: ExecutionLock, canonical_grant_body, r1ck_digest, edge_sha, edges_of, Suspend)": "c882558663f59e3b3cccd91f0b25e7c81e9e43a8d2b8e7626e8bad0aa027f312",
    "scripts/arc_wp01_freeze_bridge_probe_amendment.py (v5 re-freeze)": "2504c706a832057d7ee195597c7dcc4b34c7ebcc5cd962cc97645c0a1a08a8ac",
-   "tests/test_bridge_probe.py (pure regression tests - stubs only, no engine, no substrate, no simulate_lif)": "55f7bdde2fc81c857b9dc6b041569d82febf98407785af32a03d3295f308eed6",
-   "scripts/arc_wp01_bridge_dryrun.py (dry-run validation harness - synthetic substrate + fail-closed negative controls)": "2cc7d25e8d78f8abcddb1aaa08bfb29039d05627bde9d9d59d0d05e8180d7c5b"
+   "tests/test_bridge_probe.py (pure regression tests - stubs only, no engine, no substrate, no simulate_lif)": "0b8fa7fb26bc01fbb33dd22a651c179000e7a29a2e1909534b64aa206b8bfaae",
+   "scripts/arc_wp01_bridge_dryrun.py (dry-run validation harness - synthetic substrate + fail-closed negative controls)": "2cc7d25e8d78f8abcddb1aaa08bfb29039d05627bde9d9d59d0d05e8180d7c5b",
+   "scripts/arc_wp01_freeze_bridge_probe_v6.py (v6 re-freeze)": "6d76045b156ebb182d6a5982556b45276cf1e7a01120f9b60c466ae8cad9a26a"
   },
   "note": "any changed sha = E1-style suspend; the certified engine (fly/) is UNMODIFIED and enforced via preflight substrate hashes; B1 harness primitives imported unmodified",
-  "protocol_combined_digest_v5": "630ddfe7d035f3194c12d821747983a43e465a183ace85ef1b75b76514ef6fcd"
+  "protocol_combined_digest_v5": "630ddfe7d035f3194c12d821747983a43e465a183ace85ef1b75b76514ef6fcd",
+  "protocol_combined_digest_v6": "4e55ac1ea17eab559362ea9f9b65a7cd03433884d885dd8e41179bcd9134e7fd"
  },
  "episode4_shared_probe_point": "EXPLICIT IMPLEMENTATION DECISION (the reviewer's construction question): when a repetition stops at episode 4, the episode-4 probe pair IS the repetition's final probe point - ONE shared probe point, never two separately scheduled pairs; the final-episode pair is executed ONLY when the repetition continues to episode 8; stopped-at-4 reps use 6 probes, continuing reps 12; frozen worst case 12/rep, 96 total, unchanged and under the hard 160 ceiling",
  "grant_gate": "refuses rc=4 without a verified grant; same cryptographic mechanism as B1 (canonical body BINARY-written, ssh-keygen -Y verify against the pinned approver key, body-hash + protocol-binding + frozen-scope + status checks)",
@@ -37,7 +39,7 @@
   },
   "v4_tests_note_superseded_by": "regression_tests (v5): 22 pure tests exist and pass (the stale v4 tests_note - suite not included/not run - is removed)"
  },
- "current_status": "v5 implementation identity WITH review-2/3 corrections AND the completed DRY-RUN (mechanics PASS) returned for adjudication; ONE protocol gap (window_hops unpinned) requires explicit reviewer adjudication before any execution authorization; 28/28 pure regression tests pass; protocol digest UNCHANGED 630ddfe7d035f3194c12d821747983a43e465a183ace85ef1b75b76514ef6fcd; no experimental execution; B1 closed",
+ "current_status": "v6 FROZEN (window_hops=2 pinned for all arms per the reviewer ruling) with the harness updated to bind the v6 digest and pin the window; returned for INDEPENDENT VERIFICATION of the v6 freeze; 29/29 pure regression tests pass; no experimental execution; the fresh cryptographic grant must bind 4e55ac1e...34e7fd and the existing frozen execution scope; B1 closed",
  "review3_cardinality_guard": "CORRECTED (final implementation-review item) - assert_seed_disjointness() now ENFORCES the expected UNIQUE seed cardinality per domain, not only cross-category intersections: arms exactly 1,280 (160/rep x 8), probes exactly 32 (4/rep x 8), controls exactly 160 (20/rep x 8); any count mismatch = Suspend (a duplicate seed WITHIN a domain collapses silently in a set - the cardinality check catches it). Regression tests: two rep seeds one episode-block apart (intra-arm collision), 400 apart (probe collision), 5 apart (control collision), plus frozen-seed pass and single-rep scaling - all suspending/passing as required. The frozen seed list itself was verified correct (this was a guard weakness, not a list defect).",
  "dry_run_validation": {
   "status": "DRY-RUN EXECUTED AND PASSED (harness mechanics validated; this does NOT authorize experimental execution)",
@@ -48,5 +50,12 @@
    "FIXED during dry-run: the harness preflight checked the R1CK digest with b1_exec.r1ck_digest (pipe-joined, OS-native paths) against the bridge freeze record (newline-joined, POSIX paths) - guaranteed spurious suspension over identical content. The harness now verifies with r1ck_digest_freeze() (the bridge freeze recipe; the frozen value 558c2ce6... reproduces exactly); b1_exec remains unmodified; regression test pins the recipe.",
    "PROTOCOL GAP - ADJUDICATION REQUIRED (window_finding): the frozen protocol does not pin TrialSpec.window_hops. The certified engine observes leg-1 (cue-incident) coincidences at window_hops=1 (the TrialSpec default the harness implicitly used) and adds cue-gated leg-2 eligibility ONLY at window_hops=2 (the registered mechanism-experiment arm). The bridge 919942->12364 is a leg-2 edge: at window 1 it can NEVER strengthen and P1 is impossible by mechanism (demonstrated on synthetic: window-1 bridge unchanged, window-2 bridge 7.0 -> 7.666 in ONE trial, cue-gated). The protocol central question is only mechanistically reachable at window_hops=2. The frozen protocol was NOT modified; explicit reviewer adjudication of the window is REQUIRED before any execution authorization (a pinned-window change would alter the frozen digest and re-enter freeze -> verify -> grant)."
   ]
+ },
+ "protocol_combined_digest_superseded_v5": "630ddfe7d035f3194c12d821747983a43e465a183ace85ef1b75b76514ef6fcd",
+ "window_ruling": {
+  "ruling": "reviewer 2026-12-19: window_hops = 2",
+  "implementation": "TrialSpec.window_hops=2 EXPLICITLY PINNED for ALL arms via WINDOW_HOPS_PINNED=2 (never the engine default 1, which made P1 impossible by mechanism - the dry-run window finding); asserted at spec construction",
+  "no_other_changes": "no mechanism, threshold, seed, substrate, or stopping-rule changes; ceilings 4,000/160/0 unchanged; matched exposure unaffected",
+  "v6_frozen": "combined digest 4e55ac1e...34e7fd (md 0fd0105f...39b7, json cd583e9f...241) via scripts/arc_wp01_freeze_bridge_probe_v6.py; supersedes 630ddfe7... (v5), which superseded 940c04fa... (v4); execution_authorized false"
  }
 }

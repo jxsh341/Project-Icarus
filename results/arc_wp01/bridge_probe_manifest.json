@@ -1,9 +1,9 @@
 {
  "package": "ICARUS-ARC 2.0 / BRIDGE-TRAINING PROBE",
- "status": "FROZEN v5 (AMENDED) - NOT EXECUTED; execution requires a separate explicit authorization naming THIS combined binding digest",
- "combined_binding_digest": "630ddfe7d035f3194c12d821747983a43e465a183ace85ef1b75b76514ef6fcd",
- "markdown_sha256": "bc01eff7cf346fb4d589610abf2f2c7a731f5a21f01eb2993af28519c3f137a3",
- "json_sha256": "7559822d11f8e89a8935bb9ffb46489060c422d11a9ef5602c30e4d8adc30fe8",
+ "status": "FROZEN v6 (AMENDED) - NOT EXECUTED; execution requires a separate explicit authorization naming THIS combined binding digest",
+ "combined_binding_digest": "4e55ac1ea17eab559362ea9f9b65a7cd03433884d885dd8e41179bcd9134e7fd",
+ "markdown_sha256": "0fd0105fa389a4e0354ee3ed508ea66315600f369d337245380a16c042e139b7",
+ "json_sha256": "cd583e9f1e8e3464e277f05667735d2d4f56f3342da3ad3e23486ba2dd829241",
  "protocol_doc": "docs/arc_wp01/BRIDGE_TRAINING_PREREG.md",
  "controlling_json": "results/arc_wp01/bridge_probe_protocol.json",
  "frozen_commit_note": "artifacts committed on arc-wp01-readout-consolidation; digests computed from the committed bytes",
@@ -35,6 +35,12 @@
    "markdown_sha256": "18d363b9b8fa186265d1d5421a77afa48545ca43d0d445c53073a5c9c9d11355",
    "json_sha256": "9cee42a6d1327e5db04b66dc3cc65042f324219279a13b321335cbaf6bd52f99",
    "reason": "v5 amendment (approved-in-principle by the reviewer): P3 shuffled-control budget (trials 3,840 -> 4,000, one 20-trial control episode per repetition on a throwaway copy) + arm-construction correction (T and C2 receive the frozen plasticity rule; C1 receives None)"
+  },
+  {
+   "combined_binding_digest": "630ddfe7d035f3194c12d821747983a43e465a183ace85ef1b75b76514ef6fcd",
+   "markdown_sha256": "bc01eff7cf346fb4d589610abf2f2c7a731f5a21f01eb2993af28519c3f137a3",
+   "json_sha256": "7559822d11f8e89a8935bb9ffb46489060c422d11a9ef5602c30e4d8adc30fe8",
+   "reason": "v6 amendment (reviewer window ruling): TrialSpec.window_hops=2 explicitly pinned for ALL THREE arms; rationale = the dry-run window finding (the bridge 919942->12364 is leg-2 from the cue - at window_hops=1 it is NOT eligible and P1 is impossible by mechanism; synthetic demonstration window-1 flat vs window-2 7.0->7.666 in one trial). No other mechanism, threshold, seed, substrate, or stopping-rule changes."
   }
  ],
  "builds_on": [
@@ -46,7 +52,8 @@
   "v2 8ec18ae (probe schedule reconciled 96<=160; matched-exposure stopping; P4 operationalized)",
   "v3 d2808a7 (min-statistic terminology corrected; pooled 7/8 removed)",
   "v4 cf36fc0 (bounded interpretation table) - FREEZE APPROVAL at v4",
-  "v5 amendment (re-freeze under the approved-in-principle P3 amendment + arm-construction correction; supersedes v4 digest 940c04fa...) - REQUIRES FRESH REVIEW before any execution authorization"
+  "v5 amendment (re-freeze under the approved-in-principle P3 amendment + arm-construction correction; supersedes v4 digest 940c04fa...) - REQUIRES FRESH REVIEW before any execution authorization",
+  "v6 amendment (window_hops=2 pinned for all arms per the reviewer ruling; supersedes v5 digest 630ddfe7...) - REQUIRES INDEPENDENT VERIFICATION before any execution authorization"
  ],
  "execution_authorized": false
 }
