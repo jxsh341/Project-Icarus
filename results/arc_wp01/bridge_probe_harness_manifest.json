@@ -1,6 +1,6 @@
 {
  "package": "ICARUS-ARC 2.0 / BRIDGE-TRAINING PROBE - HARNESS IMPLEMENTATION IDENTITY",
- "status": "FROZEN IMPLEMENTATION IDENTITY (v6) - SUBMITTED FOR FINAL MANIFEST CONSISTENCY CHECK; NO EXECUTION AUTHORIZED; execution requires a separate cryptographic grant bound to the v6 combined digest 4e55ac1ea17eab559362ea9f9b65a7cd03433884d885dd8e41179bcd9134e7fd (supersedes v5 630ddfe7d035f3194c12d821747983a43e465a183ace85ef1b75b76514ef6fcd, which superseded v4 940c04fa82991dea941b3498620a2c5367e0f06dbaf05fb08fb74e0804ae9424)",
+ "status": "FROZEN IMPLEMENTATION IDENTITY (v6) - MANIFEST CONSISTENCY CHECK COMPLETED (reviewer verified the top-level correction and both metadata clarifications at 4dcbe3b/4b95e9d); NO EXECUTION AUTHORIZED; execution requires a fresh cryptographic grant bound to the v6 combined digest 4e55ac1ea17eab559362ea9f9b65a7cd03433884d885dd8e41179bcd9134e7fd (supersedes v5 630ddfe7d035f3194c12d821747983a43e465a183ace85ef1b75b76514ef6fcd, which superseded v4 940c04fa82991dea941b3498620a2c5367e0f06dbaf05fb08fb74e0804ae9424)",
  "protocol_combined_digest": "4e55ac1ea17eab559362ea9f9b65a7cd03433884d885dd8e41179bcd9134e7fd",
  "implementation_binding": {
   "files": {
@@ -40,7 +40,7 @@
   },
   "v4_tests_note_superseded_by": "regression_tests (v5): 22 pure tests exist and pass (the stale v4 tests_note - suite not included/not run - is removed)"
  },
- "current_status": "v6 FROZEN (window_hops=2 pinned for all arms per the reviewer ruling) with the harness updated to bind the v6 digest and pin the window; returned for INDEPENDENT VERIFICATION of the v6 freeze; 29/29 pure regression tests pass; no experimental execution; the fresh cryptographic grant must bind 4e55ac1e...34e7fd and the existing frozen execution scope; B1 closed",
+ "current_status": "v6 VERIFIED END-TO-END BY THE REVIEWER: protocol content and combined digest 4e55ac1e...34e7fd (independently recomputed at 3f92250), implementation identity hashes, window pin and arm construction, top-level status correction (4dcbe3b), and both metadata clarifications (4b95e9d); manifest consistency now complete. NO EXECUTION AUTHORIZED - the next and only remaining gate is a FRESH cryptographic grant binding 4e55ac1e...34e7fd and the existing frozen execution scope (4,000 trials / 160 probes / 0 erasures / 8 repetitions); B1 closed",
  "review3_cardinality_guard": "CORRECTED (final implementation-review item) - assert_seed_disjointness() now ENFORCES the expected UNIQUE seed cardinality per domain, not only cross-category intersections: arms exactly 1,280 (160/rep x 8), probes exactly 32 (4/rep x 8), controls exactly 160 (20/rep x 8); any count mismatch = Suspend (a duplicate seed WITHIN a domain collapses silently in a set - the cardinality check catches it). Regression tests: two rep seeds one episode-block apart (intra-arm collision), 400 apart (probe collision), 5 apart (control collision), plus frozen-seed pass and single-rep scaling - all suspending/passing as required. The frozen seed list itself was verified correct (this was a guard weakness, not a list defect).",
  "dry_run_validation": {
   "status": "DRY-RUN EXECUTED AND PASSED (harness mechanics validated; this does NOT authorize experimental execution)",
