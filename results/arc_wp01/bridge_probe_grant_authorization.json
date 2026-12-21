@@ -1,0 +1,29 @@
+{
+ "event": "bridge_execution_grant_authorized",
+ "at": "2026-12-21T19:23:54.343898+00:00",
+ "grant_path": "results\\arc_wp01\\bridge_probe_execution_grant.json",
+ "status": "VERIFIED - EXECUTION AUTHORIZED",
+ "grant_body_sha256": "11ac8f5e37651e081a485724e35b8c1c789328e6ca396ff6cdfe22ace90dded0",
+ "prior_pending_body_sha256": "7928dbd3857596c38a4f1f5f25d5deae8e082b569d9c7d6556dc695bd7dc4384",
+ "approver_identity": "icarus-b1-approver",
+ "private_key_location": "host-only: ~/.ssh/icarus_b1_approver_ed25519 (never committed, never exposed)",
+ "signature_directly_verified_against_pinned_pubkey": true,
+ "bound_protocol_combined_digest": "4e55ac1ea17eab559362ea9f9b65a7cd03433884d885dd8e41179bcd9134e7fd",
+ "digest_binding_ok": true,
+ "authorized_scope": {
+  "trials": 4000,
+  "probes": 160,
+  "erasure_stages": 0,
+  "repetitions": 8
+ },
+ "scope_ok": true,
+ "e1_identity_checks": {
+  "scripts/arc_wp01_bridge_exec.py": true,
+  "tests/test_bridge_probe.py": true,
+  "scripts/arc_wp01_b1_exec.py (imported primitives)": true
+ },
+ "e1_ok": true,
+ "harness_gate_accepts": true,
+ "authorization_verbatim": "I explicitly AUTHORIZE execution of the frozen ICARUS-ARC WP01 Bridge-Training Probe v6 experiment. This authorization applies exclusively to: Protocol digest 4e55ac1ea17eab559362ea9f9b65a7cd03433884d885dd8e41179bcd9134e7fd; Scope: 4,000 trials / 160 probes / 0 erasures / 8 repetitions; Protocol configuration: window_hops=2, pinned across T/C2/C1; Verified implementation identities: Harness SHA-256 929491d5dff4e40c743ae0c63e588f1141640c40eadc1a4fc796a0c8cc52fb49, Tests SHA-256 0b8fa7fb26bc01fbb33dd22a651c179000e7a29a2e1909534b64aa206b8bfaae, B1 primitives SHA-256 c882558663f59e3b3cccd91f0b25e7c81e9e43a8d2b8e7626e8bad0aa027f312. Instructions: update the grant status to exactly VERIFIED - EXECUTION AUTHORIZED; recompute the canonical grant-body SHA-256 and generate a new signature using the dedicated host-only approver key (never expose or commit the private key); preserve the exact protocol digest, component hashes, frozen scope, signer identity, namespace, and harness bindings; commit and push; independently verify the newly signed grant and run the authorization/preflight checks; if every gate passes, execute the authorized v6 experiment within the frozen limits; stop immediately on any digest mismatch, changed implementation identity, invalid signature, scope deviation, safety-gate failure, or harness refusal - do not repair or bypass a gate during execution; do not modify the frozen protocol, acceptance criteria, seeds, stopping rules, or implementation to make execution proceed; do not exceed the authorized ceilings or perform additional repetitions. This authorization does not reopen B1 or authorize unrelated experiments, protocol amendments, or substrate changes outside the frozen v6 scope.",
+ "note": "authorization FINALIZATION complete; execution proceeds only through the gated main() of scripts/arc_wp01_bridge_exec.py within the frozen limits; stop on any incident"
+}

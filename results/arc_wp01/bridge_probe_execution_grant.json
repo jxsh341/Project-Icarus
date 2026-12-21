@@ -1,5 +1,5 @@
 {
- "status": "ISSUED - PENDING INDEPENDENT GRANT VERIFICATION",
+ "status": "VERIFIED - EXECUTION AUTHORIZED",
  "approver": "icarus-b1-approver",
  "bound_protocol": {
   "combined_binding_digest": "4e55ac1ea17eab559362ea9f9b65a7cd03433884d885dd8e41179bcd9134e7fd",
@@ -28,6 +28,13 @@
   "window_hops_pinned": 2
  },
  "created": "2026-12-21T18:45:41.012920+00:00",
- "grant_body_sha256": "7928dbd3857596c38a4f1f5f25d5deae8e082b569d9c7d6556dc695bd7dc4384",
- "grant_signature": "LS0tLS1CRUdJTiBTU0ggU0lHTkFUVVJFLS0tLS0KVTFOSVUwbEhBQUFBQVFBQUFETUFBQUFMYzNOb0xXVmtNalUxTVRrQUFBQWdYQmRDcnNNc2xSbGtBSy9oSStDMkdUNjNRMQphclhvWkJrMDJacHE5U0FMUUFBQUFUYVdOaGNuVnpMV0l4TFdWNFpXTjFkR2x2YmdBQUFBQUFBQUFHYzJoaE5URXlBQUFBClV3QUFBQXR6YzJndFpXUXlOVFV4T1FBQUFFQis2dEJ0RGtZbW5vUlQ3eUZBdENXREM0Wm4yTFFVdjE4aXZSQUlIZ0xUdDkKYmVwR0EwdzFyNXBNdHJWQTA3Z1JPMWRUVDNUY1hDa0tueC9NMzk0NHNHCi0tLS0tRU5EIFNTSCBTSUdOQVRVUkUtLS0tLQo="
+ "authorization": {
+  "authorized_by": "reviewer (authorization holder), explicit chat authorization",
+  "authorized_at": "2026-12-21T19:23:54.203848+00:00",
+  "authorization_verbatim": "I explicitly AUTHORIZE execution of the frozen ICARUS-ARC WP01 Bridge-Training Probe v6 experiment. This authorization applies exclusively to: Protocol digest 4e55ac1ea17eab559362ea9f9b65a7cd03433884d885dd8e41179bcd9134e7fd; Scope: 4,000 trials / 160 probes / 0 erasures / 8 repetitions; Protocol configuration: window_hops=2, pinned across T/C2/C1; Verified implementation identities: Harness SHA-256 929491d5dff4e40c743ae0c63e588f1141640c40eadc1a4fc796a0c8cc52fb49, Tests SHA-256 0b8fa7fb26bc01fbb33dd22a651c179000e7a29a2e1909534b64aa206b8bfaae, B1 primitives SHA-256 c882558663f59e3b3cccd91f0b25e7c81e9e43a8d2b8e7626e8bad0aa027f312. Instructions: update the grant status to exactly VERIFIED - EXECUTION AUTHORIZED; recompute the canonical grant-body SHA-256 and generate a new signature using the dedicated host-only approver key (never expose or commit the private key); preserve the exact protocol digest, component hashes, frozen scope, signer identity, namespace, and harness bindings; commit and push; independently verify the newly signed grant and run the authorization/preflight checks; if every gate passes, execute the authorized v6 experiment within the frozen limits; stop immediately on any digest mismatch, changed implementation identity, invalid signature, scope deviation, safety-gate failure, or harness refusal - do not repair or bypass a gate during execution; do not modify the frozen protocol, acceptance criteria, seeds, stopping rules, or implementation to make execution proceed; do not exceed the authorized ceilings or perform additional repetitions. This authorization does not reopen B1 or authorize unrelated experiments, protocol amendments, or substrate changes outside the frozen v6 scope.",
+  "grant_verification_commit": "750871a37380e3a63db6801dc2ada5f338fa6c45",
+  "reviewer_verified_body_hash": "7928dbd3857596c38a4f1f5f25d5deae8e082b569d9c7d6556dc695bd7dc4384"
+ },
+ "grant_body_sha256": "11ac8f5e37651e081a485724e35b8c1c789328e6ca396ff6cdfe22ace90dded0",
+ "grant_signature": "LS0tLS1CRUdJTiBTU0ggU0lHTkFUVVJFLS0tLS0KVTFOSVUwbEhBQUFBQVFBQUFETUFBQUFMYzNOb0xXVmtNalUxTVRrQUFBQWdYQmRDcnNNc2xSbGtBSy9oSStDMkdUNjNRMQphclhvWkJrMDJacHE5U0FMUUFBQUFUYVdOaGNuVnpMV0l4TFdWNFpXTjFkR2x2YmdBQUFBQUFBQUFHYzJoaE5URXlBQUFBClV3QUFBQXR6YzJndFpXUXlOVFV4T1FBQUFFQXIyNkZIaVNSMUVySnJJazV0bHFZQk9hSXo5M1Zva3B4bnNBb2xianY3TloKNDJFRVRpZlk4ZzNZbTdKeDZ5QlZibUFaY2lndnR3VUZ4bmZOclNPUGdGCi0tLS0tRU5EIFNTSCBTSUdOQVRVUkUtLS0tLQo="
 }
