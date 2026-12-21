@@ -1,0 +1,33 @@
+{
+ "status": "ISSUED - PENDING INDEPENDENT GRANT VERIFICATION",
+ "approver": "icarus-b1-approver",
+ "bound_protocol": {
+  "combined_binding_digest": "4e55ac1ea17eab559362ea9f9b65a7cd03433884d885dd8e41179bcd9134e7fd",
+  "markdown_sha256": "0fd0105fa389a4e0354ee3ed508ea66315600f369d337245380a16c042e139b7",
+  "json_sha256": "cd583e9f1e8e3464e277f05667735d2d4f56f3342da3ad3e23486ba2dd829241",
+  "manifest": "results/arc_wp01/bridge_probe_manifest.json"
+ },
+ "authorized_scope": {
+  "trials": 4000,
+  "probes": 160,
+  "erasure_stages": 0,
+  "repetitions": 8
+ },
+ "decision_verbatim": "Final sign-off: PASS. I inspected commit b2928b054d644be6c3844bafbf0744bc5ba78817 in jxsh341/Project-Icarus. v6 protocol and combined digest VERIFIED; harness implementation identity VERIFIED; window_hops=2 across T/C2/C1 VERIFIED; 29 pure regression tests RECORDED PASS; manifest consistency PASS; B1 CLOSED; experimental execution NOT AUTHORIZED. Frozen execution identity: 4e55ac1ea17eab559362ea9f9b65a7cd03433884d885dd8e41179bcd9134e7fd. Frozen scope: 4,000 trials / 160 probes / 0 erasures / 8 repetitions. The review and freeze-verification work is complete. The only remaining gate is a fresh cryptographic grant bound to that exact digest and scope, followed by verification of the grant. No further manifest changes or review loops are required. Acknowledged: the only outstanding step is (1) issue a fresh cryptographic grant bound to that digest and the exact frozen scope, (2) independently verify the grant's signature, signer identity, body hash, digest, scope and harness binding, (3) keep execution blocked until the grant is valid and explicitly authorized. Current authority: execution_authorized = false. B1 stays closed. The v6 freeze stays intact. No execution has occurred. The next milestone is grant verification - not another review cycle.",
+ "approved_protocol_commit": "3f922501d26b093676b14254af90e4f7ada70ee1",
+ "approved_manifest_commits": [
+  "4dcbe3b5671758d9abf4eef68ef56ce443e1943b",
+  "4b95e9de2631a339740a8b06c4e8cacc1eb5ffad",
+  "b2928b054d644be6c3844bafbf0744bc5ba78817"
+ ],
+ "harness_binding": {
+  "note": "the grant binds the EXACT verified implementation identities; any changed sha = E1-style suspend at execution, before any trial",
+  "scripts/arc_wp01_bridge_exec.py": "929491d5dff4e40c743ae0c63e588f1141640c40eadc1a4fc796a0c8cc52fb49",
+  "tests/test_bridge_probe.py": "0b8fa7fb26bc01fbb33dd22a651c179000e7a29a2e1909534b64aa206b8bfaae",
+  "scripts/arc_wp01_b1_exec.py (imported primitives)": "c882558663f59e3b3cccd91f0b25e7c81e9e43a8d2b8e7626e8bad0aa027f312",
+  "window_hops_pinned": 2
+ },
+ "created": "2026-12-21T18:45:41.012920+00:00",
+ "grant_body_sha256": "7928dbd3857596c38a4f1f5f25d5deae8e082b569d9c7d6556dc695bd7dc4384",
+ "grant_signature": "LS0tLS1CRUdJTiBTU0ggU0lHTkFUVVJFLS0tLS0KVTFOSVUwbEhBQUFBQVFBQUFETUFBQUFMYzNOb0xXVmtNalUxTVRrQUFBQWdYQmRDcnNNc2xSbGtBSy9oSStDMkdUNjNRMQphclhvWkJrMDJacHE5U0FMUUFBQUFUYVdOaGNuVnpMV0l4TFdWNFpXTjFkR2x2YmdBQUFBQUFBQUFHYzJoaE5URXlBQUFBClV3QUFBQXR6YzJndFpXUXlOVFV4T1FBQUFFQis2dEJ0RGtZbW5vUlQ3eUZBdENXREM0Wm4yTFFVdjE4aXZSQUlIZ0xUdDkKYmVwR0EwdzFyNXBNdHJWQTA3Z1JPMWRUVDNUY1hDa0tueC9NMzk0NHNHCi0tLS0tRU5EIFNTSCBTSUdOQVRVUkUtLS0tLQo="
+}

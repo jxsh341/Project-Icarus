@@ -1,0 +1,35 @@
+{
+ "event": "bridge_execution_grant_issued_pending_verification",
+ "at": "2026-12-21T18:45:41.125608+00:00",
+ "grant_path": "results\\arc_wp01\\bridge_probe_execution_grant.json",
+ "status": "ISSUED - PENDING INDEPENDENT GRANT VERIFICATION",
+ "grant_body_sha256": "7928dbd3857596c38a4f1f5f25d5deae8e082b569d9c7d6556dc695bd7dc4384",
+ "body_hash_recomputed_match": true,
+ "approver_identity": "icarus-b1-approver",
+ "pinned_public_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFwXQq7DLJUZZACv4SPgthk+t0NWq16GQZNNmaavUgC0 icarus-b1-approver",
+ "private_key_location": "host-only: ~/.ssh/icarus_b1_approver_ed25519 (never committed)",
+ "signature_directly_verified_against_pinned_pubkey": true,
+ "bound_protocol_combined_digest": "4e55ac1ea17eab559362ea9f9b65a7cd03433884d885dd8e41179bcd9134e7fd",
+ "digest_binding_ok": true,
+ "authorized_scope": {
+  "trials": 4000,
+  "probes": 160,
+  "erasure_stages": 0,
+  "repetitions": 8
+ },
+ "scope_ok": true,
+ "harness_binding": {
+  "note": "the grant binds the EXACT verified implementation identities; any changed sha = E1-style suspend at execution, before any trial",
+  "scripts/arc_wp01_bridge_exec.py": "929491d5dff4e40c743ae0c63e588f1141640c40eadc1a4fc796a0c8cc52fb49",
+  "tests/test_bridge_probe.py": "0b8fa7fb26bc01fbb33dd22a651c179000e7a29a2e1909534b64aa206b8bfaae",
+  "scripts/arc_wp01_b1_exec.py (imported primitives)": "c882558663f59e3b3cccd91f0b25e7c81e9e43a8d2b8e7626e8bad0aa027f312",
+  "window_hops_pinned": 2
+ },
+ "harness_gate_state": {
+  "refused": true,
+  "reason": "grant status not authorized: 'ISSUED - PENDING INDEPENDENT GRANT VERIFICATION'",
+  "note": "the gate requires status 'VERIFIED - EXECUTION AUTHORIZED'; this grant is intentionally ISSUED-PENDING - execution BLOCKED exactly as directed"
+ },
+ "execution_authorized": false,
+ "note": "NO experiment launched. Flipping the status to 'VERIFIED - EXECUTION AUTHORIZED' is a separate SIGNED act (new canonical body, re-signed), performed only after independent grant verification and explicit authorization."
+}
