@@ -1,0 +1,32 @@
+{
+ "package": "ICARUS-ARC 2.0 / BRIDGE-TRAINING PROBE",
+ "event": "v6_execution_final_adjudication",
+ "adjudicated_by": "reviewer (authorization holder), scientific assessment of the completed execution",
+ "adjudication_date": "2026-12-22",
+ "adjudicated_commit": "b2810ab57c0a5e56f1b1dbbb6753855ec2765166",
+ "protocol_combined_digest": "4e55ac1ea17eab559362ea9f9b65a7cd03433884d885dd8e41179bcd9134e7fd",
+ "disposition": {
+  "v6_execution_integrity": "PASS",
+  "p3_invariance": "PASS",
+  "p2_functional_expression": "FAIL",
+  "bridge_potentiation": "FAIL",
+  "functional_indirect_pathway_demonstrated": "NO",
+  "b1": "CLOSED",
+  "v6_execution": "COMPLETE",
+  "scientific_conclusion": "NEGATIVE under frozen conditions"
+ },
+ "key_findings": {
+  "p2": "unequivocal failure under the preregistered criterion: 0/4 calibration, 0/4 validation, 0/8 overall; MN9 0.0 Hz vs required 41.5 Hz; T vs C2 vs C1 = 0.0 vs 0.0 vs 0.0",
+  "bridge_potentiation": "the bridge 919942->12364 never strengthened - weight exactly 7.0 throughout all 1,280 T-arm trials; plasticity was NOT globally inactive (T: ~273-309 changed edges per repetition, C1: zero), so the registered cue-gated eligibility mechanism specifically failed to potentiate its intended target",
+  "causal_limitation": "because T never strengthened the bridge, the T/C2/C1 comparison cannot establish whether bridge strengthening contributes to downstream expression - that question was never successfully tested; the frozen interpretation is appropriately narrow: evidence against this bridge under the tested training conditions only; it does not establish that all indirect pathways are incapable of functional learning",
+  "integrity": "cryptographic grant gate accepted; strict preflight 5/5; seed disjointness passed; P3 invariance measured PASS across 8 repetitions (bridge + 25 A1 edges bit-identical in shuffled-presentation controls); C1 unchanged-weight control passed; C2 bridge clamp passed; guard incidents 0; execution attempts 1; execution incidents 0; protocol deviations reported 0"
+ },
+ "accounting_clarification": "the frozen grant authorized ceilings of 4,000 trials and 160 probes; the ledger records 4,000 trials and 96 probes - WITHIN authorized scope, not an overrun; the 96-probe schedule was already reconciled in the protocol history; correctly described as 4,000/4,000 trial capacity used and 96/160 probe capacity used, rather than every ceiling being reached",
+ "directives": [
+  "preserve the v6 freeze and its results without modification",
+  "do NOT immediately launch another experiment",
+  "the next scientific decision should be based on understanding the failure of the registered eligibility mechanism, not simply changing parameters until a positive result appears",
+  "close the v6 execution phase as a terminal negative result under its frozen criteria, retain the complete evidence, and make the next research decision around the failure of targeted bridge potentiation"
+ ],
+ "scientific_assessment_verbatim_summary": "P2 functional expression: FAIL (unequivocal under the preregistered criterion). The most important discovery: the bridge never strengthened - the system underwent substantial plastic changes, but the particular connection needed to strengthen never changed. This makes the result more informative than simply observing downstream activation failure: the proposed cue-gated eligibility mechanism did not successfully potentiate its intended bridge under the tested conditions. What worked: the procedural and integrity apparatus (grant gate, preflight, seed disjointness, P3 invariance, C1/C2 controls, zero incidents, single attempt, complete execution without early stopping or intervention)."
+}
